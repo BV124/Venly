@@ -355,9 +355,12 @@ nav {
      the GPU layer too — without this, a transformed child (the image zoom on
      hover) can bleed past the rounded corners at the top edge. */
   transform: translateZ(0);
-  will-change: transform;
+  /* NOTE: no permanent `will-change` here. Setting it on every card forces the
+     browser to keep a GPU layer for all of them at once, which bloats memory
+     and makes the whole list scroll feel sticky/janky. We only hint will-change
+     transiently on hover (below), which is what it's designed for. */
 }
-.space-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+.space-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); will-change: transform; }
 
 .card-img {
   position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #ddd;
@@ -1107,7 +1110,7 @@ function drawMarkers(list, opts) {
 
     // Highlight the matching venue card (in the list pane) when its pin is clicked
     marker.on('click', function() {
-      highlightVenueCard(s.id);
+      highlightVenueCard(s.id, true);
     });
 
     lMarkers.push(marker);
@@ -1132,7 +1135,10 @@ function drawMarkers(list, opts) {
 // Highlights the single venue card matching this id. Keyed by the unique
 // venue id (not the name) so that venues sharing a name don't all activate
 // together when one is hovered or its map pin is clicked.
-function highlightVenueCard(id) {
+// scrollToCard is only true when triggered by a map-pin click — then we bring
+// the matching card into view. On plain card hover we must NOT scroll (the card
+// is already under the cursor), which otherwise yanked the page around.
+function highlightVenueCard(id, scrollToCard) {
   const target = String(id);
   let activeCard = null;
   document.querySelectorAll('.space-card').forEach(function(card) {
@@ -1140,7 +1146,7 @@ function highlightVenueCard(id) {
     card.classList.toggle('pin-active', match);
     if (match) activeCard = card;
   });
-  if (activeCard) activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (activeCard && scrollToCard) activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 // Hovering a venue card scales up its matching pin on the map (visual cue only)
