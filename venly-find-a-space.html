@@ -339,6 +339,23 @@ nav {
   gap: 24px;
 }
 
+/* ── Pagination (Prev / Next) ── */
+.pager {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin: 32px 0 8px;
+}
+.pager-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 16px; font-size: 14px; font-weight: 600; font-family: inherit;
+  color: var(--text); background: var(--white);
+  border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.pager-btn svg { width: 15px; height: 15px; }
+.pager-btn:hover:not(:disabled) { border-color: var(--text); }
+.pager-btn:disabled { opacity: 0.4; cursor: default; }
+.pager-status { font-size: 13px; color: var(--text-muted); font-weight: 500; min-width: 90px; text-align: center; }
+
 /* List view: fixed 200px image height matches the homepage Trending Spaces
    cards exactly. Map view keeps the aspect-ratio so the narrower 2-column
    cards don't end up too tall. */
@@ -793,6 +810,7 @@ nav {
   <div class="map-split" id="map-split">
     <div class="cards-scroll" id="cards-scroll">
       <div class="cards-grid" id="cards-grid"></div>
+      <div class="pager" id="pager" style="display:none"></div>
       <div class="no-results" id="no-results">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <h3>No spaces found</h3>
@@ -907,35 +925,102 @@ function renderSkeletons() {
 </script>
 
 <script>
+// ── Pagination state ───────────────────────────────────────────────
+// Cap rendered cards per page so the DOM stays light (big win for scroll
+// smoothness as the venue count grows). 15 rows of 4 columns = 60 cards.
+var PAGE_ROWS = 15;
+var CARDS_PER_ROW = 4;
+var VENUES_PER_PAGE = PAGE_ROWS * CARDS_PER_ROW; // 60
+var _currentPage = 1;
+var _pagedList = [];   // the full (ordered, filtered) list currently being paged
+
 function renderCards(list) {
+  // A fresh filter/search/sort always returns to page 1.
+  _currentPage = 1;
   // Order once here (paid tiers above Basic, randomised within each band) so
   // the card grid and the map pins share the same ordered list. Map pan/zoom
   // syncs call renderCardGrid() directly, so they won't re-shuffle.
   var ordered = orderSpacesForDisplay(list);
-  renderMapPins(ordered);
+  window.__lastFilteredList = ordered; // full filtered set (used by map sync / list toggle)
   renderCardGrid(ordered);
+}
+
+// Jump to a page (clamped), re-render, and scroll the list back to the top so
+// the new page starts from the first card rather than mid-scroll.
+function goToPage(n) {
+  var totalPages = Math.max(1, Math.ceil(_pagedList.length / VENUES_PER_PAGE));
+  _currentPage = Math.min(Math.max(1, n), totalPages);
+  renderCardGrid(_pagedList);
+  var scroller = document.getElementById('cards-scroll');
+  if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Renders the Prev / Next pager with "Page X of Y". Hidden when there's only
+// one page (or none).
+function renderPager(totalItems) {
+  var pager = document.getElementById('pager');
+  if (!pager) return;
+  var totalPages = Math.max(1, Math.ceil(totalItems / VENUES_PER_PAGE));
+  if (totalPages <= 1) { pager.style.display = 'none'; pager.innerHTML = ''; return; }
+  var atStart = _currentPage <= 1;
+  var atEnd = _currentPage >= totalPages;
+  pager.style.display = 'flex';
+  pager.innerHTML =
+    '<button class="pager-btn" ' + (atStart ? 'disabled' : '') + ' onclick="goToPage(' + (_currentPage - 1) + ')">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Prev</button>' +
+    '<span class="pager-status">Page ' + _currentPage + ' of ' + totalPages + '</span>' +
+    '<button class="pager-btn" ' + (atEnd ? 'disabled' : '') + ' onclick="goToPage(' + (_currentPage + 1) + ')">' +
+      'Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>';
 }
 
 // Builds the actual card grid HTML and updates the results count / empty
 // state. Split out from renderCards() so the map's pan/zoom sync can update
 // the list without also re-fitting the map (which would fight the user's
 // own pan/zoom).
-function renderCardGrid(list) {
+function renderCardGrid(list, opts) {
+  opts = opts || {};
+  // When the user is browsing by panning/zooming the map, the caller has
+  // already drawn the pins for the visible area and must NOT be re-fit — so it
+  // passes managePins:false and we leave the map alone, only paging the cards.
+  var managePins = opts.managePins !== false;
   const grid = document.getElementById('cards-grid');
   const count = document.getElementById('results-count');
   const noResults = document.getElementById('no-results');
+  const pager = document.getElementById('pager');
+
+  _pagedList = list; // remember the full list so the pager can move through it
 
   if (list.length === 0) {
     grid.innerHTML = '';
+    if (pager) { pager.style.display = 'none'; pager.innerHTML = ''; }
     noResults.classList.add('is-visible');
     count.innerHTML = '<strong>0</strong> spaces found';
+    if (managePins) renderMapPins([]); // clear pins too
     return;
   }
 
   noResults.classList.remove('is-visible');
-  count.innerHTML = `<strong>${list.length}</strong> space${list.length !== 1 ? 's' : ''} found`;
 
-  grid.innerHTML = list.map((s, i) => `
+  // Clamp the page (list may have shrunk since last render) and take this
+  // page's slice. Only this slice is rendered as cards AND drawn as map pins.
+  const totalPages = Math.max(1, Math.ceil(list.length / VENUES_PER_PAGE));
+  if (_currentPage > totalPages) _currentPage = totalPages;
+  const start = (_currentPage - 1) * VENUES_PER_PAGE;
+  const pageItems = list.slice(start, start + VENUES_PER_PAGE);
+
+  // Results count shows the full match total, plus which slice is on screen.
+  var showingFrom = start + 1;
+  var showingTo = start + pageItems.length;
+  count.innerHTML = `<strong>${list.length}</strong> space${list.length !== 1 ? 's' : ''} found` +
+    (totalPages > 1 ? ` <span style="color:var(--text-muted);font-weight:400">· showing ${showingFrom}–${showingTo}</span>` : '');
+
+  // Map shows pins for the current page only (keeps the map light at scale and
+  // keeps map ↔ list in step). Skipped during pan-browse, where the caller owns the pins.
+  if (managePins) renderMapPins(pageItems);
+  renderPager(list.length);
+
+  grid.innerHTML = pageItems.map((s, i) => `
     <div class="space-card" onclick="goToVenueCard(this, event)" data-venue="${encodeURIComponent(s.name)}" data-venue-id="${escAttr(String(s.id))}"
          onmouseenter="previewSpaceOnMap('${escAttr(String(s.id))}')" onmouseleave="clearMapPreview()" style="cursor:pointer">
       <div class="card-img">
@@ -973,7 +1058,8 @@ function setView(view) {
     initLeafletMap();
   } else if (window.__lastFilteredList) {
     // Switching back to list shows the full filtered set, not whatever
-    // narrower subset the map's pan/zoom was showing
+    // narrower subset the map's pan/zoom was showing — from page 1.
+    _currentPage = 1;
     renderCardGrid(window.__lastFilteredList);
   }
 }
@@ -1051,7 +1137,9 @@ function showAllPinsInView() {
   });
 
   drawMarkers(visible, { refit: false });
-  renderCardGrid(visible);
+  // Page the card list but leave the pins/zoom we just set for the panned area.
+  _currentPage = 1;
+  renderCardGrid(visible, { managePins: false });
 }
 
 function clearMarkers() {
@@ -1194,8 +1282,11 @@ function goToVenueCard(card, evt) {
   window.location.href = 'venly-venue.html' + (id ? '?id=' + id : (name ? '?name=' + name : ''));
 }
 
+// Draws map pins for the given list (now the CURRENT PAGE's venues). The full
+// filtered set lives in window.__lastFilteredList, set by renderCards(), so the
+// list/map toggle and pan-sync still know the whole result — this just controls
+// which pins are plotted.
 function renderMapPins(list) {
-  window.__lastFilteredList = list;
   if (!lMap) { return; } // map not loaded yet — will render once initLeafletMap fires
 
   // A fresh filter change always resets manual-browse mode and re-fits to the filtered results
