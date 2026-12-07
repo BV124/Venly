@@ -1009,11 +1009,7 @@ function renderCardGrid(list, opts) {
   const start = (_currentPage - 1) * VENUES_PER_PAGE;
   const pageItems = list.slice(start, start + VENUES_PER_PAGE);
 
-  // Results count shows the full match total, plus which slice is on screen.
-  var showingFrom = start + 1;
-  var showingTo = start + pageItems.length;
-  count.innerHTML = `<strong>${list.length}</strong> space${list.length !== 1 ? 's' : ''} found` +
-    (totalPages > 1 ? ` <span style="color:var(--text-muted);font-weight:400">· showing ${showingFrom} - ${showingTo}</span>` : '');
+  count.innerHTML = `<strong>${list.length}</strong> space${list.length !== 1 ? 's' : ''} found`;
 
   // Map shows pins for the current page only (keeps the map light at scale and
   // keeps map ↔ list in step). Skipped during pan-browse, where the caller owns the pins.
