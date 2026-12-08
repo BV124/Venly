@@ -241,7 +241,17 @@ nav {
   color: #fff;
   font-size: 15px;
   font-weight: 600;
-  text-shadow: 0 1px 10px rgba(0,0,0,0.35);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.55);
+  /* Subtle dark pill so the line stays legible over any part of the photo */
+  background: rgba(0,0,0,0.32);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  padding: 9px 20px;
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 .hero-trust span { white-space: nowrap; }
 .hero-trust .tick {
@@ -249,7 +259,7 @@ nav {
   font-style: normal;
   font-weight: 800;
   margin-right: 6px;
-  text-shadow: none;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
 }
 .hero-trust .trust-dot {
   color: rgba(255,255,255,0.6);
