@@ -7454,7 +7454,18 @@ Promise.resolve(window.venlyReady).then(function() {
   buildVenuesTable();
 }).catch(function(){});
 
-Promise.all([window.venlyReady, adminBootstrapUsers(), adminBootstrapBlog(), adminBootstrapMessages()]).then(function() {
+// The Venues host column resolves each host against the accounts cache
+// (_adminUsersCache). The early render above runs BEFORE accounts load, so until
+// they arrive every row shows "Awaiting signup". Kick off the users bootstrap
+// once here and re-render the venues table the moment it settles — on its own,
+// not gated behind the blog/messages loads below — so the host column fills in
+// reliably even if one of those other loads is slow or fails.
+var _usersBootstrapPromise = adminBootstrapUsers();
+Promise.resolve(_usersBootstrapPromise).then(function() {
+  if (typeof getAllVenues === 'function') buildVenuesTable();
+}).catch(function(){});
+
+Promise.all([window.venlyReady, _usersBootstrapPromise, adminBootstrapBlog(), adminBootstrapMessages()]).then(function() {
 buildUsersTable();
 buildRecentSignups(); buildRecentVenues();
 buildBlogTable();
