@@ -235,7 +235,8 @@ nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 28px;
+  align-items: center;
+  gap: 14px;
   margin-top: 22px;
   color: #fff;
   font-size: 15px;
@@ -243,6 +244,17 @@ nav {
   text-shadow: 0 1px 10px rgba(0,0,0,0.35);
 }
 .hero-trust span { white-space: nowrap; }
+.hero-trust .tick {
+  color: var(--red);
+  font-style: normal;
+  font-weight: 800;
+  margin-right: 6px;
+  text-shadow: none;
+}
+.hero-trust .trust-dot {
+  color: rgba(255,255,255,0.6);
+  font-weight: 400;
+}
 
 /* SECTIONS */
 section { padding: 80px 48px; }
@@ -513,7 +525,8 @@ section { padding: 80px 48px; }
     border-radius: 12px;
   }
 
-  .hero-trust { gap: 16px; font-size: 13px; }
+  .hero-trust { gap: 10px 16px; font-size: 13px; }
+  .hero-trust .trust-dot { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -605,9 +618,11 @@ section { padding: 80px 48px; }
       </div>
     </div>
     <div class="hero-trust">
-      <span>&#10003; Free to browse</span>
-      <span>&#10003; No account needed</span>
-      <span>&#10003; Deal directly with hosts</span>
+      <span><i class="tick">&#10003;</i> Free to browse</span>
+      <span class="trust-dot">&middot;</span>
+      <span><i class="tick">&#10003;</i> No account needed</span>
+      <span class="trust-dot">&middot;</span>
+      <span><i class="tick">&#10003;</i> Deal directly with hosts</span>
     </div>
   </div>
 </section>
