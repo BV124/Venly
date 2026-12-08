@@ -2212,6 +2212,48 @@ function timeSince(isoString) {
   return new Date(isoString).toLocaleDateString('en-NZ', {day:'numeric',month:'short'});
 }
 
+// True if this account owns at least one LIVE venue. Matches the venue to the
+// user the same way the Venues host column does: by host_user_id first, then by
+// host_email. This is what makes someone a Host in practice.
+function userHasLiveVenue(user) {
+  if (!user) return false;
+  var venues = (typeof getAllVenues === 'function') ? getAllVenues() : [];
+  var email = (user.email || '').toLowerCase();
+  return venues.some(function(v) {
+    if (!v.isLive) return false;
+    if (v.hostUserId && String(v.hostUserId) === String(user.id)) return true;
+    if (email && v.hostEmail && v.hostEmail.toLowerCase() === email) return true;
+    return false;
+  });
+}
+
+// Remembers which profiles we've already written a Host promotion back to, so a
+// re-render doesn't fire the same DB update over and over.
+var _hostPromotedIds = {};
+
+// Returns the role to DISPLAY for a user: Admins stay Admin; anyone (User or
+// Host) who owns a live venue is shown as Host. When a stored 'User' is promoted
+// this way in live mode, we also persist role='Host' to the profiles table once,
+// so it sticks everywhere (permissions, CRM access, etc.). We never auto-demote.
+function effectiveUserRole(user) {
+  var stored = user.role || 'User';
+  if (stored === 'Admin' || stored === 'admin') return stored; // never touch admins
+  if (userHasLiveVenue(user)) {
+    // Persist the promotion once, in the background, for stored Users.
+    if (SUPABASE_READY && (stored === 'User' || stored === 'user') && !_hostPromotedIds[user.id]) {
+      _hostPromotedIds[user.id] = true;
+      try {
+        sb.from('profiles').update({ role: 'Host' }).eq('id', user.id).then(function(res) {
+          if (res && res.error) { _hostPromotedIds[user.id] = false; } // allow retry next render
+          else if (user) { user.role = 'Host'; } // keep the cached object in step
+        });
+      } catch (e) { _hostPromotedIds[user.id] = false; }
+    }
+    return 'Host';
+  }
+  return stored;
+}
+
 function buildUsersTable() {
   var users = getAllUsers();
   var tbody = document.getElementById('users-tbody');
@@ -2232,11 +2274,13 @@ function buildUsersTable() {
   if (!tbody) return;
   tbody.innerHTML = users.map(function(u, i) {
     var badgeClass = u.status === 'New' ? 'badge-new' : u.status === 'Active' ? 'badge-active' : 'badge-inactive';
-    var roleLabel = (u.role === 'Admin' && u.permissions && u.permissions.length)
+    // Role shown is the EFFECTIVE role — a user with a live venue reads as Host.
+    var effRole = effectiveUserRole(u);
+    var roleLabel = (effRole === 'Admin' && u.permissions && u.permissions.length)
       ? 'Admin <span style="color:var(--text-muted);font-weight:400">· Restricted</span>'
-      : (u.role || 'User');
-    var roleNorm = (u.role === 'Admin' || u.role === 'admin') ? 'admin'
-      : (u.role === 'Host' || u.role === 'host') ? 'host' : 'user';
+      : (effRole || 'User');
+    var roleNorm = (effRole === 'Admin' || effRole === 'admin') ? 'admin'
+      : (effRole === 'Host' || effRole === 'host') ? 'host' : 'user';
     return '<tr data-role="' + roleNorm + '">' +
       '<td><div class="cell-user"><div class="avatar-sm" style="background:' + u.color + '">' + u.initials + '</div>' +
       '<div><div class="cell-name">' + u.name + '</div><div class="cell-email">' + u.email + '</div></div></div></td>' +
