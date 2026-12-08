@@ -2640,7 +2640,7 @@ function buildRecentVenues() {
     return;
   }
   // getAllVenues() returns newest-first (ordered by created_at DESC from Supabase).
-  var recent = venues.slice(0, 5);
+  var recent = venues.slice(0, 6);
   tbody.innerHTML = recent.map(function(v) {
     var planClass = v.plan === 'Premium' ? 'badge-premium' : v.plan === 'Standard' ? 'badge-standard' : 'badge-basic';
     var statusClass = v.isLive ? 'badge-live' : 'badge-draft';
