@@ -779,6 +779,25 @@ nav {
         </div>
       </div>
     </div>
+
+    <!-- Guests / capacity — fixed range bands; a venue matches if its capacity range overlaps the band -->
+    <div class="filter-chip" id="chip-guests">
+      <button class="chip-btn" onclick="toggleChip('chip-guests')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span id="label-guests">Guests</span>
+        <svg class="chip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="chip-dropdown">
+        <div class="chip-options-scroll" id="guests-options">
+          <button class="chip-option selected" onclick="selectChip('chip-guests','filter-guests','','Guests',this)">Any size</button>
+          <button class="chip-option" onclick="selectChip('chip-guests','filter-guests','1-20','1 - 20 guests',this)">1 - 20 guests</button>
+          <button class="chip-option" onclick="selectChip('chip-guests','filter-guests','20-50','20 - 50 guests',this)">20 - 50 guests</button>
+          <button class="chip-option" onclick="selectChip('chip-guests','filter-guests','50-100','50 - 100 guests',this)">50 - 100 guests</button>
+          <button class="chip-option" onclick="selectChip('chip-guests','filter-guests','100-200','100 - 200 guests',this)">100 - 200 guests</button>
+          <button class="chip-option" onclick="selectChip('chip-guests','filter-guests','200-100000','200+ guests',this)">200+ guests</button>
+        </div>
+      </div>
+    </div>
 </div>
 
     <!-- Hidden real filter values for filterCards() to read -->
@@ -787,6 +806,7 @@ nav {
     <input type="hidden" id="filter-district" value="" />
     <input type="hidden" id="filter-suburb" value="" />
     <input type="hidden" id="filter-event" value="" />
+    <input type="hidden" id="filter-guests" value="" />
 
     <div class="filter-divider"></div>
     <button class="clear-filters" onclick="clearFilters()">
@@ -1383,7 +1403,7 @@ function updateFiltersTriggerBadge() {
   var badge = document.getElementById('filters-trigger-badge');
   if (!trigger || !badge) return;
   var f = currentFilters();
-  var count = ['type', 'region', 'district', 'suburb', 'event'].filter(function(k) { return f[k]; }).length;
+  var count = ['type', 'region', 'district', 'suburb', 'event', 'guests'].filter(function(k) { return f[k]; }).length;
   trigger.classList.toggle('active', count > 0);
   badge.style.display = count > 0 ? 'inline-flex' : 'none';
   badge.textContent = count;
@@ -1435,7 +1455,36 @@ function currentFilters() {
     district: document.getElementById('filter-district').value,
     suburb: document.getElementById('filter-suburb') ? document.getElementById('filter-suburb').value : '',
     event: document.getElementById('filter-event').value,
+    guests: document.getElementById('filter-guests') ? document.getElementById('filter-guests').value : '',
   };
+}
+
+// Capacity is stored as free-text ranges like "20 – 380", "1-100", "Up to 50"
+// or a single number. Pull out the min/max numbers so we can test overlap.
+function parseCapacityRange(cap) {
+  if (cap == null) return null;
+  var nums = String(cap).match(/\d[\d,]*/g);
+  if (!nums || !nums.length) return null;
+  nums = nums.map(function(n) { return parseInt(n.replace(/,/g, ''), 10); }).filter(function(n) { return !isNaN(n); });
+  if (!nums.length) return null;
+  var lo = Math.min.apply(null, nums);
+  var hi = Math.max.apply(null, nums);
+  return { min: lo, max: hi };
+}
+
+// A venue matches the chosen guest band ("min-max") if its capacity range
+// overlaps the band at all. Venues with no readable capacity are always shown
+// (we can't know their size, so we don't hide a real listing over missing data).
+function matchesGuests(s, band) {
+  if (!band) return true;
+  var b = band.split('-');
+  var bMin = parseInt(b[0], 10);
+  var bMax = parseInt(b[1], 10);
+  if (isNaN(bMin)) bMin = 0;
+  if (isNaN(bMax)) bMax = Infinity;
+  var cap = parseCapacityRange(s.capacity);
+  if (!cap) return true;
+  return cap.min <= bMax && cap.max >= bMin;
 }
 
 // Does a space match the selected price bucket? Venues with no numeric price
@@ -1450,7 +1499,8 @@ function spacesIgnoring(except) {
     const matchDistrict = except === 'district' || !f.district || s.district === f.district;
     const matchSuburb   = except === 'suburb'   || !f.suburb   || s.suburb === f.suburb;
     const matchEvent    = except === 'event'    || !f.event    || (s.events && s.events.includes(f.event));
-    return matchType && matchRegion && matchDistrict && matchSuburb && matchEvent;
+    const matchGuests   = except === 'guests'   || matchesGuests(s, f.guests);
+    return matchType && matchRegion && matchDistrict && matchSuburb && matchEvent && matchGuests;
   });
 }
 
@@ -1609,7 +1659,8 @@ function filterCards() {
     const matchDistrict = !f.district || s.district === f.district;
     const matchSuburb = !f.suburb || s.suburb === f.suburb;
     const matchEvent = !f.event || (s.events && s.events.includes(f.event));
-    return matchSearch && matchType && matchRegion && matchDistrict && matchSuburb && matchEvent;
+    const matchGuests = matchesGuests(s, f.guests);
+    return matchSearch && matchType && matchRegion && matchDistrict && matchSuburb && matchEvent && matchGuests;
   });
 
   updateChipAvailability();
@@ -1624,11 +1675,17 @@ function clearFilters() {
   document.getElementById('filter-district').value = '';
   if (document.getElementById('filter-suburb')) document.getElementById('filter-suburb').value = '';
   document.getElementById('filter-event').value = '';
+  if (document.getElementById('filter-guests')) document.getElementById('filter-guests').value = '';
   var subChip = document.getElementById('chip-suburb');
   if (subChip) subChip.style.display = 'none';
 
+  // Guests chip options aren't rebuilt by updateChipAvailability (static list),
+  // so reset its selected styling manually: first option (Any size) selected.
+  var guestsOpts = document.querySelectorAll('#guests-options .chip-option');
+  guestsOpts.forEach(function(o, i) { o.classList.toggle('selected', i === 0); });
+
   // Reset visible chip labels and active styling
-  var defaultLabels = { type: 'Space type', region: 'Region', district: 'District', suburb: 'Suburb', event: 'Event type', price: 'Price' };
+  var defaultLabels = { type: 'Space type', region: 'Region', district: 'District', suburb: 'Suburb', event: 'Event type', guests: 'Guests', price: 'Price' };
   Object.keys(defaultLabels).forEach(function(key) {
     var label = document.getElementById('label-' + key);
     if (label) label.textContent = defaultLabels[key];
@@ -1675,6 +1732,7 @@ updateChipAvailability();
   var type = params.get('type');
   var region = params.get('region');
   var eventParam = params.get('event');
+  var guestsParam = params.get('guests');
 
   if (type) {
     document.getElementById('filter-type').value = type;
@@ -1696,6 +1754,25 @@ updateChipAvailability();
     if (lbl3) lbl3.textContent = eventParam;
     var btn3 = document.querySelector('#chip-event .chip-btn');
     if (btn3) btn3.classList.add('active');
+  }
+  if (guestsParam) {
+    var GUEST_BAND_LABELS = {
+      '1-20': '1 - 20 guests', '20-50': '20 - 50 guests', '50-100': '50 - 100 guests',
+      '100-200': '100 - 200 guests', '200-100000': '200+ guests'
+    };
+    if (GUEST_BAND_LABELS[guestsParam]) {
+      document.getElementById('filter-guests').value = guestsParam;
+      var lbl4 = document.getElementById('label-guests');
+      if (lbl4) lbl4.textContent = GUEST_BAND_LABELS[guestsParam];
+      var btn4 = document.querySelector('#chip-guests .chip-btn');
+      if (btn4) btn4.classList.add('active');
+      // Mark the matching option selected in the static dropdown.
+      document.querySelectorAll('#guests-options .chip-option').forEach(function(o) {
+        o.classList.remove('selected');
+      });
+      var match = document.querySelector('#guests-options .chip-option[onclick*="\'' + guestsParam + '\'"]');
+      if (match) match.classList.add('selected');
+    }
   }
 })();
 
