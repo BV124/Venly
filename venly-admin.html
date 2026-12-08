@@ -4863,7 +4863,14 @@ function renderDistrictsForRegion() {
 
 // Works out the badge shown in the Status column, combining live-state and subscription
 function getVenueStatusBadge(v) {
-  if (v.isLive && v.subscriptionStatus === 'overridden') return '<span class="badge badge-live">Live (override)</span>';
+  if (v.isLive && v.subscriptionStatus === 'overridden') {
+    // Freemium: Basic is free, so a live Basic listing is legitimately "Live"
+    // with no subscription needed — the "override" label only makes sense for a
+    // PAID (Premium) plan being carried live without an active subscription.
+    var isFree = (typeof venlyIsFreePlan === 'function') ? venlyIsFreePlan(v.plan) : (v.plan === 'Basic' || !v.plan);
+    if (isFree) return '<span class="badge badge-live">Live</span>';
+    return '<span class="badge badge-live">Live (override)</span>';
+  }
   if (v.isLive) return '<span class="badge badge-live">Live</span>';
   if (v.subscriptionStatus === 'cancelled') return '<span class="badge badge-cancelled">Cancelled</span>';
   if (v.subscriptionStatus === 'none' && v.createdBy === 'admin') return '<span class="badge badge-pending">Pending setup</span>';
@@ -5432,9 +5439,18 @@ function renderVenueStatusBanner(venue) {
   if (!venue) { wrap.innerHTML = ''; return; }
 
   if (venue.isLive) {
+    var _isFreePlan = (typeof venlyIsFreePlan === 'function') ? venlyIsFreePlan(venue.plan) : (venue.plan === 'Basic' || !venue.plan);
+    var _liveSubtitle;
+    if (venue.subscriptionStatus === 'active') {
+      _liveSubtitle = 'Subscription is active.';
+    } else if (_isFreePlan) {
+      _liveSubtitle = 'On the free Basic plan — no subscription needed.';
+    } else {
+      _liveSubtitle = 'Currently live via admin override — no active subscription.';
+    }
     wrap.innerHTML =
       '<div class="venue-status-banner live">' +
-        '<div class="venue-status-banner-text"><strong>Live on the site</strong>' + (venue.subscriptionStatus === 'active' ? 'Subscription is active.' : 'Currently live via admin override — no active subscription.') + '</div>' +
+        '<div class="venue-status-banner-text"><strong>Live on the site</strong>' + _liveSubtitle + '</div>' +
         '<div class="venue-status-actions">' +
           '<button class="btn-cancel-sub" onclick="confirmCancelSubscription()">Cancel subscription</button>' +
         '</div>' +
