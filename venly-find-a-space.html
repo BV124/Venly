@@ -1733,6 +1733,12 @@ updateChipAvailability();
   var region = params.get('region');
   var eventParam = params.get('event');
   var guestsParam = params.get('guests');
+  var qParam = params.get('q');
+
+  if (qParam) {
+    var si = document.getElementById('search-input');
+    if (si) si.value = qParam;
+  }
 
   if (type) {
     document.getElementById('filter-type').value = type;

@@ -223,37 +223,47 @@ nav {
 .search-divider { width: 1px; height: 38px; background: var(--border); flex-shrink: 0; }
 
 .search-bar .btn-primary {
-  border-radius: 999px;
+  border-radius: 14px;
   padding: 16px 34px;
   font-size: 16px;
   font-weight: 600;
   flex-shrink: 0;
 }
 
-/* Trust line under the search bar */
-.hero-trust {
+/* Popular quick-search chips under the search bar */
+.hero-popular {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 14px;
-  margin-top: 22px;
+  gap: 12px;
+  margin-top: 24px;
+}
+.hero-popular-label {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.4);
+}
+.popular-chip {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(20,20,22,0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.18);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
-  text-shadow: 0 1px 10px rgba(0,0,0,0.35);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
-.hero-trust span { white-space: nowrap; }
-.hero-trust .tick {
-  color: var(--red);
-  font-style: normal;
-  font-weight: 800;
-  margin-right: 6px;
-  text-shadow: none;
-}
-.hero-trust .trust-dot {
-  color: rgba(255,255,255,0.6);
-  font-weight: 400;
+.popular-chip:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-1px);
 }
 
 /* SECTIONS */
@@ -455,7 +465,7 @@ section { padding: 80px 48px; }
   background: rgba(255,255,255,0.97);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-radius: 999px;
+  border-radius: 22px;
   box-shadow: 0 12px 48px rgba(0,0,0,0.22);
   width: 100%;
   max-width: 860px;
@@ -525,7 +535,7 @@ section { padding: 80px 48px; }
     border-radius: 12px;
   }
 
-  .hero-trust { display: none; }
+  .hero-popular { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -616,12 +626,12 @@ section { padding: 80px 48px; }
         <button class="btn btn-primary" onclick="doSearch()" aria-label="Search spaces">Search</button>
       </div>
     </div>
-    <div class="hero-trust">
-      <span><i class="tick">&#10003;</i> Free to browse</span>
-      <span class="trust-dot">&middot;</span>
-      <span><i class="tick">&#10003;</i> No account needed</span>
-      <span class="trust-dot">&middot;</span>
-      <span><i class="tick">&#10003;</i> Deal directly with hosts</span>
+    <div class="hero-popular">
+      <span class="hero-popular-label">Popular:</span>
+      <a class="popular-chip" href="venly-find-a-space.html?q=auckland%20rooftop">Rooftops in Auckland</a>
+      <a class="popular-chip" href="venly-find-a-space.html?type=Meeting+space&q=wellington%20boardroom">Boardrooms in Wellington</a>
+      <a class="popular-chip" href="venly-find-a-space.html?type=Shoot+Location&q=natural%20light%20studio">Natural-light studios</a>
+      <a class="popular-chip" href="venly-find-a-space.html?q=wedding">Wedding venues</a>
     </div>
   </div>
 </section>
