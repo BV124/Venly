@@ -698,6 +698,10 @@ section { padding: 80px 48px; }
   border-radius: 24px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
+  /* Fallback height for browsers where aspect-ratio doesn't give the card a
+     size (older mobile Safari) - without this the card can collapse to nothing
+     and only the text shows. */
+  min-height: 420px;
   text-decoration: none;
   background: #1a1a1c;
   box-shadow: 0 10px 30px rgba(0,0,0,0.14);
@@ -749,7 +753,7 @@ section { padding: 80px 48px; }
 
 @media (max-width: 920px) {
   .sts-grid { grid-template-columns: 1fr; gap: 22px; max-width: 460px; margin: 0 auto; }
-  .sts-card { aspect-ratio: 4 / 3; }
+  .sts-card { aspect-ratio: 4 / 3; min-height: 300px; }
 }
 @media (max-width: 560px) {
   .sts { padding: 40px 0 64px; }
