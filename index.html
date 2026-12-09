@@ -1184,6 +1184,101 @@ section { padding: 80px 48px; }
 </script>
 
 
+<!-- FOR VENUE OWNERS BAND -->
+<section class="vo">
+  <div class="vo-wrap">
+    <div class="vo-card">
+      <div class="vo-copy">
+        <span class="vo-eyebrow">For venue owners</span>
+        <h2 class="vo-title">Got a space? Get it booked<span class="vo-dot">.</span></h2>
+        <p class="vo-sub">List your venue and reach people planning events, meetings and shoots across NZ.</p>
+        <ul class="vo-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Event, meeting or shoot spaces</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Enquiries come straight to you</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Get paid directly by your guests</li>
+        </ul>
+        <a href="venly-listing-fees.html" class="vo-btn">List your space</a>
+      </div>
+      <div class="vo-media" id="vo-media"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vo { padding: 8px 0 72px; background: var(--white); }
+.vo-wrap { max-width: 1600px; margin: 0 auto; padding: 0 48px; }
+.vo-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #16161a;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.18);
+}
+.vo-copy { padding: 64px 56px; display: flex; flex-direction: column; align-items: flex-start; }
+.vo-eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--red); margin-bottom: 18px; }
+.vo-title { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; letter-spacing: -0.5px; color: #fff; line-height: 1.08; }
+.vo-dot { color: var(--red); }
+.vo-sub { font-size: clamp(16px, 1.5vw, 19px); color: rgba(255,255,255,0.72); line-height: 1.6; margin-top: 20px; max-width: 460px; }
+.vo-list { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.vo-list li { display: flex; align-items: center; gap: 14px; font-size: 16px; color: rgba(255,255,255,0.92); }
+.vo-list svg { width: 18px; height: 18px; color: var(--red); flex-shrink: 0; }
+.vo-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: 40px; padding: 16px 38px; border-radius: 999px;
+  background: var(--red); color: #fff; border: 2px solid var(--red);
+  font-size: 16px; font-weight: 700; text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.vo-btn:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-1px); }
+.vo-media {
+  background-size: cover; background-position: center;
+  min-height: 420px;
+}
+/* Shimmer until the photo loads */
+.vo-media:not([style*="background-image"]) {
+  background: linear-gradient(100deg, #26262b 30%, #313138 50%, #26262b 70%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+@media (max-width: 860px) {
+  .vo-wrap { padding: 0 20px; }
+  .vo-card { grid-template-columns: 1fr; }
+  .vo-media { order: -1; min-height: 240px; }
+  .vo-copy { padding: 40px 28px; }
+  .vo-btn { width: 100%; }
+}
+</style>
+
+<script>
+// Pull the venue-owners photo from a real live venue (first one with a photo)
+// so it matches the site's actual listings, with a stock fallback.
+(function() {
+  var FALLBACK = 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80';
+  var el = document.getElementById('vo-media');
+  if (!el) return;
+  function setBg(src) {
+    var pre = new Image();
+    pre.onload = function() { el.style.backgroundImage = 'url("' + src + '")'; };
+    pre.onerror = function() { if (src !== FALLBACK) setBg(FALLBACK); };
+    pre.src = src;
+  }
+  var done = false;
+  if (window.venlyReady && typeof getAllVenues === 'function') {
+    window.venlyReady.then(function() {
+      try {
+        var v = getAllVenues().filter(function(x) { return x.isLive && x.photos && x.photos[0]; })[0];
+        setBg(v ? v.photos[0] : FALLBACK);
+        done = true;
+      } catch (e) { setBg(FALLBACK); }
+    }).catch(function() { if (!done) setBg(FALLBACK); });
+  } else {
+    setBg(FALLBACK);
+  }
+  // Safety: ensure something loads even if venlyReady stalls.
+  setTimeout(function() { if (!el.style.backgroundImage) setBg(FALLBACK); }, 2500);
+})();
+</script>
 
 
 <!-- BOTTOM CTA (matches venly-how-it-works.html) -->
