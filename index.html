@@ -1270,27 +1270,44 @@ section { padding: 80px 48px; }
 <section class="hb" id="home-blog-section">
   <div class="hb-wrap">
     <div class="hb-header">
-      <h2 class="hb-title">From the Blog<span class="hb-dot" id="hb-dot">.</span></h2>
-      <p class="hb-sub">Tips, guides and news from the Venly team</p>
+      <div class="hb-header-text">
+        <span class="hb-eyebrow">From the Blog</span>
+        <h2 class="hb-title">Tips &amp; guides<span class="hb-dot" id="hb-dot">.</span></h2>
+      </div>
+      <a class="hb-viewall" href="venly-blog.html">Read the blog</a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px" id="home-blog-grid"></div>
   </div>
 </section>
 
 <style>
-.hb { padding: 32px 0 88px; background: var(--white); }
+.hb { padding: 72px 0 88px; background: #f4f3f1; }
 .hb-wrap { max-width: 1600px; margin: 0 auto; padding: 0 48px; }
-.hb-header { text-align: center; margin-bottom: 44px; }
-.hb-title { font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.5px; color: var(--text); margin-bottom: 8px; opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.hb-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
+.hb-header-text { display: flex; flex-direction: column; align-items: flex-start; }
+.hb-eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--red); margin-bottom: 8px; }
+.hb-title { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.5px; color: var(--text); line-height: 1.05; opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .hb-title.is-visible { opacity: 1; transform: translateY(0); }
 .hb-dot { display: inline-block; color: var(--red); transform: scale(0); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .hb-title.is-visible .hb-dot { transform: scale(1); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s; }
-.hb-sub { font-size: 15px; color: var(--text-muted); }
+.hb-viewall {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center;
+  padding: 14px 28px; border-radius: 999px;
+  border: 1.5px solid #d8d6d2; background: transparent;
+  font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.hb-viewall:hover { background: var(--red); border-color: var(--red); color: #fff; }
 
 #home-blog-grid .space-card:hover img { transform: scale(1.04); }
 @media (max-width: 860px) { #home-blog-grid { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 700px) {
+  .hb-header { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hb-viewall { padding: 12px 24px; font-size: 14px; }
+}
 @media (max-width: 560px) {
-  .hb { padding: 24px 0 64px; }
+  .hb { padding: 48px 0 64px; }
   .hb-wrap { padding: 0 20px; }
   #home-blog-grid { grid-template-columns: 1fr !important; }
 }
