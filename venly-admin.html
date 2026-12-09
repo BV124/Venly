@@ -1015,7 +1015,7 @@ tbody tr:last-child td { border-bottom: none; }
 </style>
   <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="venly-config.js?v=16"></script>
+  <script src="venly-config.js?v=17"></script>
   <script src="venly-shared.js"></script>
   <script>
     // ---- ADMIN AUTH GATE ----
@@ -1451,11 +1451,11 @@ tbody tr:last-child td { border-bottom: none; }
             <div class="publish-status-row">
               <div>
                 <span>For all occasions</span>
-                <div style="font-size:10px;color:#bbb;margin-top:2px" id="ven-occasion-slots-label">0 of 5 Event space slots used</div>
+                <div style="font-size:10px;color:#bbb;margin-top:2px" id="ven-occasion-slots-label">No image chosen yet</div>
               </div>
               <div class="toggle-switch" id="ven-occasion-toggle" onclick="toggleVenueOccasion(this)"></div>
             </div>
-            <div class="filter-card-note" style="margin-top:10px">"For all occasions" slots are counted separately per space type — up to 5 Event spaces, 5 Meeting spaces and 5 Shoot locations can be featured there at once.</div>
+            <div class="filter-card-note" style="margin-top:10px">The homepage "For all occasions" section shows one image per space type — only this venue's photo is used. Turning this on makes this venue the Event / Meeting / Shoot image (matching its type) and replaces whatever was chosen for that type before.</div>
           </div>
 
           <div class="editor-sidebar-actions">
@@ -4255,22 +4255,30 @@ function updateVenueOccasionLabel() {
   if (!label || !toggle || !typeSelect) return;
   var spaceType = typeSelect.value || 'Event space';
   var isOn = toggle.classList.contains('on');
-  var total = getOccasionCount(spaceType, currentEditingVenueId) + (isOn ? 1 : 0);
-  label.textContent = total + ' of ' + VENLY_MAX_OCCASION_PER_TYPE + ' ' + spaceType + ' slots used';
-  label.style.color = total >= VENLY_MAX_OCCASION_PER_TYPE ? 'var(--red)' : '#bbb';
+  // One image per type now. Show which venue currently holds the slot (if any).
+  var others = getAllVenues().filter(function(v) {
+    return v.featuredOccasion && v.type === spaceType && v.id !== currentEditingVenueId;
+  });
+  if (isOn) {
+    if (others.length) {
+      label.textContent = 'This will replace "' + others[0].name + '" as the ' + spaceType + ' image';
+      label.style.color = 'var(--red)';
+    } else {
+      label.textContent = 'This venue’s photo will be the ' + spaceType + ' image';
+      label.style.color = '#4a9e5c';
+    }
+  } else if (others.length) {
+    label.textContent = 'Current ' + spaceType + ' image: ' + others[0].name;
+    label.style.color = '#bbb';
+  } else {
+    label.textContent = 'No ' + spaceType + ' image chosen yet';
+    label.style.color = '#bbb';
+  }
 }
 
 function toggleVenueOccasion(toggleEl) {
-  var isCurrentlyOn = toggleEl.classList.contains('on');
-  var typeSelect = document.getElementById('ven-type');
-  var spaceType = typeSelect ? (typeSelect.value || 'Event space') : 'Event space';
-  if (!isCurrentlyOn) {
-    var count = getOccasionCount(spaceType, currentEditingVenueId);
-    if (count >= VENLY_MAX_OCCASION_PER_TYPE) {
-      showToast('Only ' + VENLY_MAX_OCCASION_PER_TYPE + ' ' + spaceType + ' venues can be featured in "For all occasions" at once — unfeature another first');
-      return;
-    }
-  }
+  // Single selection per type: turning this on just replaces the current pick
+  // on save, so there's nothing to block here.
   toggleEl.classList.toggle('on');
   updateVenueOccasionLabel();
 }
@@ -6595,15 +6603,33 @@ async function saveVenue() {
 
     var dbRow = _venueToDbRow(venueData);
     var saveRes;
+    var savedVenueId = currentEditingVenueId;
     if (currentEditingVenueId) {
       saveRes = await sb.from('venues').update(dbRow).eq('id', currentEditingVenueId);
     } else {
-      saveRes = await sb.from('venues').insert(dbRow);
+      // Return the new row so we know its id (needed to exclude it below).
+      saveRes = await sb.from('venues').insert(dbRow).select('id');
+      if (saveRes && saveRes.data && saveRes.data[0]) savedVenueId = saveRes.data[0].id;
     }
 
     if (saveRes.error) {
       showToast('Could not save venue: ' + saveRes.error.message);
       return;
+    }
+
+    // "For all occasions" now shows ONE image per space type, so it's a single
+    // selection: if this venue was just flagged, unflag every other venue of the
+    // same type. The admin can still pick which one — picking a new one simply
+    // replaces the previous choice instead of needing it unfeatured by hand.
+    if (venueData.featuredOccasion && venueData.type && savedVenueId) {
+      try {
+        var clearRes = await sb.from('venues')
+          .update({ featured_occasion: false })
+          .eq('type', venueData.type)
+          .eq('featured_occasion', true)
+          .neq('id', savedVenueId);
+        if (clearRes && clearRes.error) console.error('Could not clear other occasion flags:', clearRes.error);
+      } catch (e) { console.error('Could not clear other occasion flags:', e); }
     }
 
     venlyInvalidateCache(); await venlyBootstrapVenues(); // refresh the cache so every page reflects this change
@@ -6650,6 +6676,15 @@ async function saveVenue() {
     venueData.createdBy = 'admin'; // created via the admin panel, tagged to a host
     venueData.subscriptionStatus = isLive ? 'active' : 'none';
     venues.unshift(venueData);
+  }
+
+  // Single "For all occasions" image per type: unflag other same-type venues.
+  if (venueData.featuredOccasion && venueData.type) {
+    venues.forEach(function(v) {
+      if (v.id !== venueData.id && v.type === venueData.type && v.featuredOccasion) {
+        v.featuredOccasion = false;
+      }
+    });
   }
 
   if (saveAllVenues(venues)) {
