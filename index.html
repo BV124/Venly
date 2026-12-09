@@ -718,11 +718,13 @@ section { padding: 80px 48px; }
   text-decoration: none;
   background: #1a1a1c;
   box-shadow: 0 10px 30px rgba(0,0,0,0.14);
-  transform: translateY(16px);
-  opacity: 0;
   transition: transform 0.6s ease, opacity 0.6s ease, box-shadow 0.25s ease;
 }
-.sts-card.is-visible { transform: translateY(0); opacity: 1; }
+/* Cards are VISIBLE by default. The fade-in only applies once JS confirms it's
+   running by adding .js-reveal to the grid - so if JS is slow, errors, or a
+   stale file is cached, the cards still show instead of staying blank. */
+.sts-grid.js-reveal .sts-card { opacity: 0; transform: translateY(16px); }
+.sts-grid.js-reveal .sts-card.is-visible { opacity: 1; transform: translateY(0); }
 .sts-card:hover { box-shadow: 0 20px 48px rgba(0,0,0,0.26); }
 
 .sts-card-img {
@@ -819,34 +821,51 @@ section { padding: 80px 48px; }
 </script>
 
 <script>
-// Reveal-on-scroll for the header and cards.
+// Reveal-on-scroll for the "For all occasions" header and cards.
+// The cards are visible by default (see CSS). This only ADDS a fade-in, and
+// only if everything below runs - so no failure mode here can hide a card.
 (function() {
-  var header = document.querySelector('.sts-header');
-  var cards = document.querySelectorAll('.sts-card');
-  if (!header && !cards.length) return;
+  try {
+    var grid = document.querySelector('.sts-grid');
+    var header = document.querySelector('.sts-header');
+    var cards = grid ? grid.querySelectorAll('.sts-card') : [];
+    if (!grid || !cards.length) return;
 
-  // threshold:0 + a positive bottom rootMargin means an element counts as
-  // "in view" as soon as any part of it nears the viewport - so tall cards on
-  // mobile reliably reveal instead of getting stuck invisible.
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) entry.target.classList.add('is-visible');
+    // If the browser can't do IntersectionObserver, leave the cards visible.
+    if (!('IntersectionObserver' in window)) return;
+
+    // Opt into the hidden-then-fade-in behaviour now that we know JS is live.
+    grid.classList.add('js-reveal');
+
+    var revealAll = function() {
+      cards.forEach(function(card) { card.classList.add('is-visible'); });
+      if (header) header.classList.add('is-visible');
+    };
+
+    // threshold:0 + positive bottom rootMargin = counts as "in view" the moment
+    // any part nears the viewport, so tall mobile cards reveal reliably.
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0, rootMargin: '0px 0px 120px 0px' });
+
+    if (header) observer.observe(header);
+    cards.forEach(function(card, i) {
+      card.style.transitionDelay = (i * 0.08) + 's';
+      observer.observe(card);
     });
-  }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
 
-  if (header) observer.observe(header);
-  cards.forEach(function(card, i) {
-    card.style.transitionDelay = (i * 0.08) + 's';
-    observer.observe(card);
-  });
-
-  // Safety net: if IntersectionObserver never fires for a card (older mobile
-  // browsers, odd viewport math), reveal anything still hidden so a card can
-  // never be stuck at opacity:0.
-  setTimeout(function() {
-    cards.forEach(function(card) { card.classList.add('is-visible'); });
-    if (header) header.classList.add('is-visible');
-  }, 1200);
+    // Safety net: reveal everything after a moment even if the observer never
+    // fires (older browsers, odd viewport math, bfcache restores).
+    setTimeout(revealAll, 1000);
+    // Also reveal if the page is shown from the back/forward cache.
+    window.addEventListener('pageshow', function(e) { if (e.persisted) revealAll(); });
+  } catch (err) {
+    // Any error: make sure the cards are shown, not stuck hidden.
+    var g = document.querySelector('.sts-grid');
+    if (g) g.classList.remove('js-reveal');
+  }
 })();
 </script>
 
