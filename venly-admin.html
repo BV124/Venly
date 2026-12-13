@@ -1211,8 +1211,8 @@ tbody tr:last-child td { border-bottom: none; }
 
         <div class="venues-filter-bar">
           <select class="venues-filter-select" id="vf-status" onchange="applyVenueFilters()">
+            <option value="all" selected>Status: All</option>
             <option value="live">Status: Live only</option>
-            <option value="all">Status: All</option>
             <option value="draft">Status: Draft / pending</option>
             <option value="cancelled">Status: Cancelled</option>
           </select>
@@ -5888,7 +5888,7 @@ function applyVenueFilters() {
   // Highlight any dropdown that's actively filtering, so it's obvious at a glance
   ['vf-status', 'vf-type', 'vf-region', 'vf-event', 'vf-plan'].forEach(function(id) {
     var el = document.getElementById(id);
-    var isDefault = id === 'vf-status' ? el.value === 'live' : !el.value;
+    var isDefault = id === 'vf-status' ? el.value === 'all' : !el.value;
     el.classList.toggle('is-active', !isDefault);
   });
 
@@ -5897,7 +5897,7 @@ function applyVenueFilters() {
 
 function clearVenueFilters() {
   document.getElementById('venues-search-input').value = '';
-  document.getElementById('vf-status').value = 'live';
+  document.getElementById('vf-status').value = 'all';
   document.getElementById('vf-type').value = '';
   document.getElementById('vf-region').value = '';
   document.getElementById('vf-plan').value = '';
