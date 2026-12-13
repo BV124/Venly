@@ -554,7 +554,7 @@ section { padding: 80px 48px; }
       } catch(e) { /* config not ready yet — venlyBootstrap will run normally */ }
     })();
   </script>
-  <script src="venly-config.js?v=17"></script>
+  <script src="venly-config.js?v=18"></script>
   <script src="venly-shared.js?v=6"></script>
   <script>
     window.venlyReady = (typeof venlyBootstrap === 'function') ? venlyBootstrap() : Promise.resolve();
@@ -1259,7 +1259,10 @@ section { padding: 80px 48px; }
   if (window.venlyReady && typeof getAllVenues === 'function') {
     window.venlyReady.then(function() {
       try {
-        var v = getAllVenues().filter(function(x) { return x.isLive && x.photos && x.photos[0]; })[0];
+        var live = getAllVenues().filter(function(x) { return x.isLive && x.photos && x.photos[0]; });
+        // Prefer the venue the admin flagged for the "For venue owners" banner;
+        // fall back to the first live venue with a photo, then a stock image.
+        var v = live.filter(function(x) { return x.featuredOwner; })[0] || live[0];
         setBg(v ? v.photos[0] : FALLBACK);
         done = true;
       } catch (e) { setBg(FALLBACK); }

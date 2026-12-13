@@ -327,6 +327,7 @@ function _mapVenueFromDb(row) {
     eventTypes: row.event_types || [],
     featuredHome: row.featured_home,
     featuredOccasion: row.featured_occasion,
+    featuredOwner: row.featured_owner,
     discountPercent: row.discount_percent,
     discountCode: row.discount_code,
     lat: row.lat,
@@ -401,7 +402,7 @@ async function venlyBootstrapVenues() {
     }
     // 2. Use the early-fired promise if available, otherwise fire fresh.
     // Photos are now Storage URLs, so fetching the full photos array is cheap.
-    var cols = 'id,name,type,region,district,suburb,capacity,plan,hits,is_live,featured_home,featured_occasion,event_types,lat,lng,price_from,price_to,price_type,pricing_details,subscription_status,created_at,photos,host_user_id,host_email,host_name,discount_percent,discount_code';
+    var cols = 'id,name,type,region,district,suburb,capacity,plan,hits,is_live,featured_home,featured_occasion,featured_owner,event_types,lat,lng,price_from,price_to,price_type,pricing_details,subscription_status,created_at,photos,host_user_id,host_email,host_name,discount_percent,discount_code';
     var venuesPromise = window._venlyEarlyVenues
       ? window._venlyEarlyVenues
       : sb.from('venues').select(cols).order('created_at', { ascending: false });
@@ -565,6 +566,7 @@ function _venueToDbRow(v) {
     event_types: v.eventTypes || [],
     featured_home: !!v.featuredHome,
     featured_occasion: !!v.featuredOccasion,
+    featured_owner: !!v.featuredOwner,
     discount_percent: v.discountPercent || 0,
     discount_code: v.discountCode || '',
     lat: (v.lat !== '' && v.lat != null) ? Number(v.lat) : null,
@@ -667,7 +669,7 @@ async function venlyFetchVenueById(id) {
       'price_from','price_to','price_type','pricing_details','plan','hits',
       'host_user_id','host_email','host_name','host_phone','enquiry_email',
       'description','is_live','subscription_status','created_by',
-      'photos','features','event_types','featured_home','featured_occasion',
+      'photos','features','event_types','featured_home','featured_occasion','featured_owner',
       'discount_percent','discount_code','lat','lng','created_at'
     ].join(',');
     var promise = window._venlyEarlyVenue

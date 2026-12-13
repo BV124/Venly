@@ -1015,7 +1015,7 @@ tbody tr:last-child td { border-bottom: none; }
 </style>
   <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="venly-config.js?v=17"></script>
+  <script src="venly-config.js?v=18"></script>
   <script src="venly-shared.js"></script>
   <script>
     // ---- ADMIN AUTH GATE ----
@@ -1456,6 +1456,14 @@ tbody tr:last-child td { border-bottom: none; }
               <div class="toggle-switch" id="ven-occasion-toggle" onclick="toggleVenueOccasion(this)"></div>
             </div>
             <div class="filter-card-note" style="margin-top:10px">The homepage "For all occasions" section shows one image per space type — only this venue's photo is used. Turning this on makes this venue the Event / Meeting / Shoot image (matching its type) and replaces whatever was chosen for that type before.</div>
+            <div class="publish-status-row" style="margin-top:14px">
+              <div>
+                <span>For venue owners image</span>
+                <div style="font-size:10px;color:#bbb;margin-top:2px" id="ven-owner-slots-label">No image chosen yet</div>
+              </div>
+              <div class="toggle-switch" id="ven-owner-toggle" onclick="toggleVenueOwner(this)"></div>
+            </div>
+            <div class="filter-card-note" style="margin-top:10px">The homepage "For venue owners" banner shows one photo — only this venue's image is used. Turning this on makes this venue the banner image and replaces whatever was chosen before.</div>
           </div>
 
           <div class="editor-sidebar-actions">
@@ -4283,6 +4291,39 @@ function toggleVenueOccasion(toggleEl) {
   updateVenueOccasionLabel();
 }
 
+function updateVenueOwnerLabel() {
+  var label = document.getElementById('ven-owner-slots-label');
+  var toggle = document.getElementById('ven-owner-toggle');
+  if (!label || !toggle) return;
+  var isOn = toggle.classList.contains('on');
+  // One image for the whole "For venue owners" banner (not per type).
+  var others = getAllVenues().filter(function(v) {
+    return v.featuredOwner && v.id !== currentEditingVenueId;
+  });
+  if (isOn) {
+    if (others.length) {
+      label.textContent = 'This will replace "' + others[0].name + '" as the banner image';
+      label.style.color = 'var(--red)';
+    } else {
+      label.textContent = 'This venue’s photo will be the banner image';
+      label.style.color = '#4a9e5c';
+    }
+  } else if (others.length) {
+    label.textContent = 'Current banner image: ' + others[0].name;
+    label.style.color = '#bbb';
+  } else {
+    label.textContent = 'No image chosen yet';
+    label.style.color = '#bbb';
+  }
+}
+
+function toggleVenueOwner(toggleEl) {
+  // Single selection across the site: turning this on replaces the current pick
+  // on save, so nothing to block here.
+  toggleEl.classList.toggle('on');
+  updateVenueOwnerLabel();
+}
+
 function saveAllBlogPosts(posts) {
   try {
     localStorage.setItem('venly_blog_posts', JSON.stringify(posts));
@@ -6334,6 +6375,8 @@ async function openVenueEditor(venueId) {
     document.getElementById('ven-live-toggle').classList.toggle('on', !!venue.isLive);
     document.getElementById('ven-trending-toggle').classList.toggle('on', !!venue.featuredHome);
     document.getElementById('ven-occasion-toggle').classList.toggle('on', !!venue.featuredOccasion);
+    var ownerTog = document.getElementById('ven-owner-toggle');
+    if (ownerTog) ownerTog.classList.toggle('on', !!venue.featuredOwner);
 
     venuePhotoDataUrls = (venue.photos && venue.photos.length) ? venue.photos.slice() : [];
     venueCoverPhotoIndex = 0; // photos[0] is always saved as the cover photo
@@ -6389,6 +6432,7 @@ async function openVenueEditor(venueId) {
   updateVenueLiveHelper();
   updateVenueTrendingLabel();
   updateVenueOccasionLabel();
+  updateVenueOwnerLabel();
   updateEnquiryFallbackNote();
 }
 
@@ -6566,6 +6610,7 @@ async function saveVenue() {
     eventTypes: venueSelectedEventTypes.slice(),
     featuredHome: document.getElementById('ven-trending-toggle').classList.contains('on'),
     featuredOccasion: document.getElementById('ven-occasion-toggle').classList.contains('on'),
+    featuredOwner: (function(){ var t=document.getElementById('ven-owner-toggle'); return t ? t.classList.contains('on') : false; })(),
   };
 
   if (SUPABASE_READY) {
@@ -6632,6 +6677,18 @@ async function saveVenue() {
       } catch (e) { console.error('Could not clear other occasion flags:', e); }
     }
 
+    // "For venue owners" banner shows ONE image across the whole site, so it's a
+    // single selection too: if this venue was just flagged, unflag every other.
+    if (venueData.featuredOwner && savedVenueId) {
+      try {
+        var clearOwner = await sb.from('venues')
+          .update({ featured_owner: false })
+          .eq('featured_owner', true)
+          .neq('id', savedVenueId);
+        if (clearOwner && clearOwner.error) console.error('Could not clear other owner flags:', clearOwner.error);
+      } catch (e) { console.error('Could not clear other owner flags:', e); }
+    }
+
     venlyInvalidateCache(); await venlyBootstrapVenues(); // refresh the cache so every page reflects this change
     showToast('Venue saved');
     closeVenueEditor();
@@ -6684,6 +6741,13 @@ async function saveVenue() {
       if (v.id !== venueData.id && v.type === venueData.type && v.featuredOccasion) {
         v.featuredOccasion = false;
       }
+    });
+  }
+
+  // Single "For venue owners" banner image across the site: unflag all others.
+  if (venueData.featuredOwner) {
+    venues.forEach(function(v) {
+      if (v.id !== venueData.id && v.featuredOwner) { v.featuredOwner = false; }
     });
   }
 
