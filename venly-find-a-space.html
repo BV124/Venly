@@ -1459,8 +1459,11 @@ function currentFilters() {
   };
 }
 
-// Capacity is stored as free-text ranges like "20 – 380", "1-100", "Up to 50"
-// or a single number. Pull out the min/max numbers so we can test overlap.
+// Capacity is stored as free-text like "20 – 380", "1-100", "Up to 50" or a
+// single number. A SINGLE number ("30") means "holds up to 30" — so its real
+// minimum is 0 (any smaller group fits). Only when TWO+ numbers are given is the
+// first a genuine minimum ("25 – 30" = needs at least 25). We track that so the
+// guest filter can tell the two apart.
 function parseCapacityRange(cap) {
   if (cap == null) return null;
   var nums = String(cap).match(/\d[\d,]*/g);
@@ -1469,12 +1472,16 @@ function parseCapacityRange(cap) {
   if (!nums.length) return null;
   var lo = Math.min.apply(null, nums);
   var hi = Math.max.apply(null, nums);
-  return { min: lo, max: hi };
+  // Single value = a maximum, so the effective minimum a group must meet is 0.
+  var effectiveMin = (nums.length === 1) ? 0 : lo;
+  return { min: effectiveMin, max: hi };
 }
 
 // A venue matches the chosen guest band ("min-max") if its capacity range
-// overlaps the band at all. Venues with no readable capacity are always shown
-// (we can't know their size, so we don't hide a real listing over missing data).
+// overlaps the band at all. Because a single-number capacity reports min:0
+// (see above), a venue listed as just "30" now matches 1–20, 20–50, etc. —
+// anything up to 30 — while "25 – 30" only matches bands that reach 25+.
+// Venues with no readable capacity are always shown.
 function matchesGuests(s, band) {
   if (!band) return true;
   var b = band.split('-');
