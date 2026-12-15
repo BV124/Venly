@@ -311,7 +311,7 @@ function renderFooter() {
       box-sizing: border-box;
       width: 100%;
     }
-    .vf-copy { font-size: 12px; color: #fff; text-align: center; }
+    .vf-copy { font-size: 12px; color: rgba(255,255,255,0.25); text-align: center; }
     .vf-copy strong { color: #fff; }
 
     @media (max-width: 768px) {
