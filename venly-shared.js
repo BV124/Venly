@@ -279,7 +279,7 @@ function renderFooter() {
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.3);
+      color: #fff;
       margin-bottom: 20px;
       display: block;
     }
@@ -311,8 +311,8 @@ function renderFooter() {
       box-sizing: border-box;
       width: 100%;
     }
-    .vf-copy { font-size: 12px; color: rgba(255,255,255,0.25); text-align: center; }
-    .vf-copy strong { color: rgba(255,255,255,0.4); }
+    .vf-copy { font-size: 12px; color: #fff; text-align: center; }
+    .vf-copy strong { color: #fff; }
 
     @media (max-width: 768px) {
       .vf-grid {
