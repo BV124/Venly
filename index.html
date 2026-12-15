@@ -481,9 +481,9 @@ section { padding: 80px 48px; }
      that traps the nav dropdown panel even at z-index:9999 */
   /* Strip ALL stacking contexts from hero elements on mobile so the
      fixed nav panel (appended last in body) paints over them */
-  .hero { height:100vh; height:100svh; min-height:560px; max-height:none; padding:90px 20px 40px; }
+  .hero { height:100vh; height:100svh; min-height:560px; max-height:none; padding:20px; }
   .hero-bg img { object-position: 32% 42%; }
-  .hero-content { margin-top:0; }
+  .hero-content { margin-top:0; margin-bottom:0; }
   .nav-links { display: none !important; }
   .logo { font-size: 20px; }
   .nav-right { gap: 8px; }
@@ -504,21 +504,23 @@ section { padding: 80px 48px; }
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 6px;
+    padding: 10px;
   }
 
   .search-seg {
     width: 100%;
-    padding: 12px 12px;
+    padding: 12px 8px;
     border-bottom: 1px solid var(--border);
   }
+  /* No divider line directly above the button */
+  .search-seg:last-of-type { border-bottom: none; }
 
   .search-divider { display: none; }
 
   .search-bar .btn-primary {
     width: 100%;
-    margin-top: 8px;
-    padding: 15px 22px;
+    margin-top: 10px;
+    padding: 16px 22px;
     border-radius: 12px;
   }
 
