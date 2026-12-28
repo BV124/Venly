@@ -1409,7 +1409,7 @@ tbody tr:last-child td { border-bottom: none; }
             </div>
             <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px">Tip: choose several at once, or drag them all onto the boxes.</p>
             <div class="photo-upload-grid" id="ven-photo-grid" ondragover="event.preventDefault()" ondrop="dropVenuePhotos(event)"></div>
-            <!-- Find photos - NEW venues only, like Quick fill -->
+            <!-- Find photos - new and existing venues. Only ever fills empty boxes. -->
             <div id="photo-find-wrap" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
               <div class="editor-field">
                 <label>Find photos on the venue's own website</label>
@@ -5720,7 +5720,7 @@ function uploadVenuePhotoFile(file, slot) {
   reader.readAsDataURL(file);
 }
 
-// ---- Find photos on the venue's website (new venues only) ----
+// ---- Find photos on the venue's website (new and existing venues) ----
 async function callVenuePhotos(payload) {
   var sess = await sb.auth.getSession();
   var token = sess && sess.data && sess.data.session && sess.data.session.access_token;
@@ -5738,7 +5738,7 @@ async function callVenuePhotos(payload) {
 }
 
 async function findVenuePhotos() {
-  if (!_importOpen || currentEditingVenueId) return;
+  if (!_photoFindOpen) return;
   var session = _importSession;
   var out = document.getElementById('pf-result'), btn = document.getElementById('pf-find-btn');
   var url = document.getElementById('pf-url').value.trim() || document.getElementById('ven-website').value.trim();
@@ -5790,7 +5790,10 @@ function toggleFoundPhoto(tile) {
   if (i > -1) _foundChosen.splice(i, 1);
   else {
     var room = venuePhotoDataUrls.filter(function(u) { return !u; }).length;
-    if (_foundChosen.length >= room) { showToast(room ? 'You have room for ' + room + ' on this plan' : 'No empty photo boxes'); return; }
+    if (_foundChosen.length >= room) {
+      showToast(room ? 'You only have ' + room + ' empty photo ' + (room === 1 ? 'box' : 'boxes') : 'No empty photo boxes. Remove a photo above first', 5000);
+      return;
+    }
     _foundChosen.push(tile);
   }
   document.querySelectorAll('.pf-tile').forEach(function(t) {
@@ -5808,7 +5811,7 @@ function toggleFoundPhoto(tile) {
 }
 
 async function addFoundPhotos() {
-  if (!_importOpen || currentEditingVenueId) return;
+  if (!_photoFindOpen) return;
   if (!_foundChosen.length) { showToast('Click the photos you want first'); return; }
   if (!document.getElementById('pf-ok').checked) { showToast('Tick the box to confirm the venue is happy for you to use them', 5000); return; }
   var session = _importSession, chosen = _foundChosen.slice(), btn = document.getElementById('pf-add-btn'), failed = 0;
@@ -6567,6 +6570,7 @@ function updateVenueLiveHelper() {
 // It never saves, and it refuses to run while an existing venue is open.
 // ============================================================
 var _importOpen = false;  // true only while a brand-new venue form is open
+var _photoFindOpen = false; // true once a venue form (new or existing) is loaded
 var _importSession = 0;   // changes whenever any venue form is opened or closed
 
 function setImportAvailable(isNew) {
@@ -6574,7 +6578,10 @@ function setImportAvailable(isNew) {
   _importSession++;
   var card = document.getElementById('venue-import-card');
   if (card) card.style.display = isNew ? '' : 'none';
-  document.getElementById('photo-find-wrap').style.display = isNew ? '' : 'none';
+  // Find photos works on new AND existing venues, but only appears once the
+  // venue has finished loading (end of openVenueEditor).
+  _photoFindOpen = false;
+  document.getElementById('photo-find-wrap').style.display = 'none';
   document.getElementById('pf-result').innerHTML = '';
   _foundChosen = [];
   ['imp-url', 'imp-type', 'imp-answer', 'pf-url'].forEach(function(id) { document.getElementById(id).value = ''; });
@@ -6913,6 +6920,8 @@ async function openVenueEditor(venueId) {
   renderVenueFeatures();
   renderVenueEventTypes();
   updateVenueLiveHelper();
+  _photoFindOpen = true;
+  document.getElementById('photo-find-wrap').style.display = '';
   updateVenueTrendingLabel();
   updateVenueOccasionLabel();
   updateVenueOwnerLabel();
