@@ -1407,8 +1407,18 @@ tbody tr:last-child td { border-bottom: none; }
               <p>Upload up to <strong id="ven-photo-cap-label">4</strong> photos. Hover a photo and click "Set as cover" to choose which one shows first.</p>
               <span class="photo-count-badge" id="ven-photo-count-badge">0 / 4</span>
             </div>
-            <div class="photo-upload-grid" id="ven-photo-grid"></div>
-            <input type="file" id="ven-file-input" accept="image/*" style="display:none" onchange="handleVenuePhotoUpload(event)" />
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px">Tip: choose several at once, or drag them all onto the boxes.</p>
+            <div class="photo-upload-grid" id="ven-photo-grid" ondragover="event.preventDefault()" ondrop="dropVenuePhotos(event)"></div>
+            <!-- Find photos - NEW venues only, like Quick fill -->
+            <div id="photo-find-wrap" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+              <div class="editor-field">
+                <label>Find photos on the venue's own website</label>
+                <input type="url" id="pf-url" placeholder="https://..." />
+              </div>
+              <button class="btn-sm btn-red" type="button" id="pf-find-btn" onclick="findVenuePhotos()">Find photos</button>
+              <div id="pf-result" role="status" style="font-size:13px;margin-top:12px;line-height:1.6"></div>
+            </div>
+            <input type="file" id="ven-file-input" accept="image/*" multiple style="display:none" onchange="handleVenuePhotoUpload(event)" />
           </div>
 
           <div class="editor-card">
@@ -5657,25 +5667,161 @@ function triggerVenuePhotoUpload(slot) {
 }
 
 function handleVenuePhotoUpload(e) {
-  var file = e.target.files[0];
-  if (!file || !file.type.startsWith('image/')) { e.target.value = ''; return; }
+  var files = Array.prototype.slice.call(e.target.files);
+  e.target.value = '';
+  addVenuePhotoFiles(files, venueCurrentUploadSlot);
+}
 
-  var slot = venueCurrentUploadSlot;
+function dropVenuePhotos(e) {
+  e.preventDefault();
+  addVenuePhotoFiles(Array.prototype.slice.call(e.dataTransfer.files), null);
+}
+
+// Adds photos to the form. One photo goes in the box that was clicked. Several
+// fill the EMPTY boxes only, so they can never replace photos already there.
+function addVenuePhotoFiles(files, clickedSlot) {
+  files = files.filter(function(f) { return f.type.indexOf('image/') === 0; });
+  if (!files.length) return;
+  var slots;
+  if (files.length === 1 && clickedSlot != null) {
+    slots = [clickedSlot];
+  } else {
+    slots = [];
+    venuePhotoDataUrls.forEach(function(u, i) { if (!u) slots.push(i); });
+    if (files.length > slots.length) {
+      showToast(slots.length ? 'Only ' + slots.length + ' empty photo ' + (slots.length === 1 ? 'box' : 'boxes') + ', so the rest were skipped'
+        : 'No empty photo boxes. Remove a photo first', 5000);
+    }
+  }
+  files.slice(0, slots.length).forEach(function(file, n) { uploadVenuePhotoFile(file, slots[n]); });
+}
+
+function uploadVenuePhotoFile(file, slot) {
+  var session = _importSession; // so a slow upload can't land in another venue's form
+  var previous = venuePhotoDataUrls[slot];
+  var finish = function(url, problem) {
+    if (session !== _importSession) return;
+    venuePhotoDataUrls[slot] = url || previous || '';
+    if (problem) showToast(problem, 5000);
+    renderVenuePhotoGrid();
+  };
+  venuePhotoDataUrls[slot] = '__uploading__';
+  renderVenuePhotoGrid();
   var reader = new FileReader();
+  reader.onerror = function() { finish('', 'Could not read that image'); };
   reader.onload = function(ev) {
     compressImageToBlob(ev.target.result, 1400, 0.82, function(blob) {
-      if (!blob) { showToast('Could not process that image'); return; }
-      venuePhotoDataUrls[slot] = '__uploading__';
-      renderVenuePhotoGrid();
+      if (!blob) { finish('', 'Could not process that image'); return; }
       venlyUploadToStorage(blob, 'venue-photos', function(url) {
-        venuePhotoDataUrls[slot] = url || '';
-        if (!url) showToast('Photo upload failed — please try again');
-        renderVenuePhotoGrid();
+        finish(url, url ? '' : 'Photo upload failed. Please try again');
       });
     });
   };
   reader.readAsDataURL(file);
-  e.target.value = '';
+}
+
+// ---- Find photos on the venue's website (new venues only) ----
+async function callVenuePhotos(payload) {
+  var sess = await sb.auth.getSession();
+  var token = sess && sess.data && sess.data.session && sess.data.session.access_token;
+  if (!token) throw new Error('Your session expired. Please log in again');
+  var res = await fetch(VENLY_CONFIG.supabaseUrl + '/functions/v1/venue-photos', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + VENLY_CONFIG.supabaseKey },
+    body: JSON.stringify(Object.assign({ accessToken: token }, payload))
+  });
+  if (!res.ok) {
+    var err = await res.json().catch(function() { return {}; });
+    throw new Error(err.error || 'Could not get photos (' + res.status + ')');
+  }
+  return res;
+}
+
+async function findVenuePhotos() {
+  if (!_importOpen || currentEditingVenueId) return;
+  var session = _importSession;
+  var out = document.getElementById('pf-result'), btn = document.getElementById('pf-find-btn');
+  var url = document.getElementById('pf-url').value.trim() || document.getElementById('ven-website').value.trim();
+  if (!url) { showToast('Paste the venue\'s own website first'); return; }
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  document.getElementById('pf-url').value = url;
+  btn.disabled = true; btn.textContent = 'Looking…'; out.textContent = '';
+  try {
+    var data = await (await callVenuePhotos({ action: 'find', url: url })).json();
+    if (session !== _importSession) return;
+    if (!data.images.length) {
+      out.textContent = 'No photos found. Some websites load them in a way we can\'t read, so save them to your computer and drag them onto the boxes above.';
+      return;
+    }
+    out.innerHTML = '<div style="margin-bottom:8px">Click the ones you want, best one first. The first becomes the cover.</div>' +
+      '<div id="pf-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:420px;overflow-y:auto"></div>' +
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin:14px 0;font-size:13px;text-transform:none;letter-spacing:0;font-weight:500"><input type="checkbox" id="pf-ok" style="width:auto;margin-top:3px" /> The venue has said we can use these photos</label>' +
+      '<button class="btn-sm btn-red" type="button" id="pf-add-btn" onclick="addFoundPhotos()">Add chosen photos</button>';
+    var grid = document.getElementById('pf-grid');
+    data.images.forEach(function(src) {
+      var tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'pf-tile';
+      tile.setAttribute('aria-pressed', 'false');
+      tile.setAttribute('aria-label', 'Choose this photo');
+      tile.dataset.src = src;
+      tile.style.cssText = 'position:relative;padding:0;border:3px solid transparent;border-radius:8px;overflow:hidden;height:95px;background:#eee;cursor:pointer';
+      var img = document.createElement('img');
+      img.referrerPolicy = 'no-referrer';
+      img.alt = '';
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+      img.onload = function() { if (img.naturalWidth < 500 || img.naturalHeight < 300) tile.remove(); }; // too small to use
+      img.onerror = function() { tile.remove(); };
+      img.src = src;
+      tile.appendChild(img);
+      tile.onclick = function() { toggleFoundPhoto(tile); };
+      grid.appendChild(tile);
+    });
+  } catch (e) {
+    if (session === _importSession) out.textContent = e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Find photos';
+  }
+}
+
+var _foundChosen = [];
+function toggleFoundPhoto(tile) {
+  var i = _foundChosen.indexOf(tile);
+  if (i > -1) _foundChosen.splice(i, 1);
+  else {
+    var room = venuePhotoDataUrls.filter(function(u) { return !u; }).length;
+    if (_foundChosen.length >= room) { showToast(room ? 'You have room for ' + room + ' on this plan' : 'No empty photo boxes'); return; }
+    _foundChosen.push(tile);
+  }
+  document.querySelectorAll('.pf-tile').forEach(function(t) {
+    var n = _foundChosen.indexOf(t), badge = t.querySelector('span');
+    if (badge) badge.remove();
+    t.setAttribute('aria-pressed', String(n > -1));
+    t.style.borderColor = n > -1 ? 'var(--red)' : 'transparent';
+    if (n > -1) {
+      badge = document.createElement('span');
+      badge.textContent = n + 1;
+      badge.style.cssText = 'position:absolute;top:4px;left:4px;background:var(--red);color:#fff;border-radius:99px;min-width:22px;height:22px;line-height:22px;font-size:12px;font-weight:700';
+      t.appendChild(badge);
+    }
+  });
+}
+
+async function addFoundPhotos() {
+  if (!_importOpen || currentEditingVenueId) return;
+  if (!_foundChosen.length) { showToast('Click the photos you want first'); return; }
+  if (!document.getElementById('pf-ok').checked) { showToast('Tick the box to confirm the venue is happy for you to use them', 5000); return; }
+  var session = _importSession, chosen = _foundChosen.slice(), btn = document.getElementById('pf-add-btn'), failed = 0;
+  btn.disabled = true; btn.textContent = 'Adding…';
+  var blobs = await Promise.all(chosen.map(function(t) {
+    return callVenuePhotos({ action: 'fetch', url: t.dataset.src }).then(function(r) { return r.blob(); })
+      .catch(function(e) { console.error('Photo failed:', e); failed++; return null; });
+  }));
+  if (session !== _importSession) return;
+  addVenuePhotoFiles(blobs.filter(Boolean), null);
+  chosen.forEach(function(t) { toggleFoundPhoto(t); });
+  btn.disabled = false; btn.textContent = 'Add chosen photos';
+  if (failed) showToast(failed + (failed === 1 ? ' photo' : ' photos') + ' couldn\'t be copied. Save and upload by hand instead', 6000);
 }
 
 function removeVenuePhoto(e, slot) {
@@ -6428,7 +6574,10 @@ function setImportAvailable(isNew) {
   _importSession++;
   var card = document.getElementById('venue-import-card');
   if (card) card.style.display = isNew ? '' : 'none';
-  ['imp-url', 'imp-type', 'imp-answer'].forEach(function(id) { document.getElementById(id).value = ''; });
+  document.getElementById('photo-find-wrap').style.display = isNew ? '' : 'none';
+  document.getElementById('pf-result').innerHTML = '';
+  _foundChosen = [];
+  ['imp-url', 'imp-type', 'imp-answer', 'pf-url'].forEach(function(id) { document.getElementById(id).value = ''; });
   document.getElementById('imp-result').innerHTML = '';
   document.getElementById('imp-copy-note').textContent = '';
   document.querySelectorAll('.imp-filled').forEach(function(el) { el.classList.remove('imp-filled'); });
