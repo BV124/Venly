@@ -2296,7 +2296,7 @@ var _deleteUserTarget = null;
 function confirmDeleteUser(userId, email) {
   _deleteUserTarget = userId;
   var msg = 'Permanently delete this user?\n\n' + (email || '') +
-    '\n\nThis removes their account, their listings, their favourites, and their login, and cancels any Stripe subscriptions on their listings straight away (no refunds). This cannot be undone.';
+    '\n\nThis removes their account, their listings, their favourites, and their login, and cancels any Stripe subscriptions on their listings straight away (no refunds). To keep a venue, unlink it on the Venues page first. This cannot be undone.';
   if (typeof showConfirmModal === 'function') {
     showConfirmModal('Delete user', msg, function() { doDeleteUser(userId); });
   } else if (confirm(msg)) {
@@ -5852,6 +5852,41 @@ function confirmLinkHost(accountId) {
   document.getElementById('confirm-delete-modal').classList.remove('hidden');
 }
 
+// Takes a venue back from an account without deleting anything. Needed before
+// deleting a fake account, because deleting an account deletes its venues.
+function confirmUnlinkVenue(venueId) {
+  var v = getAllVenues().find(function(x) { return String(x.id) === String(venueId); });
+  if (!v) { showToast('Venue not found. Please refresh.'); return; }
+  document.getElementById('confirm-delete-title').textContent = 'Unlink ' + v.name + '?';
+  document.getElementById('confirm-delete-desc').textContent =
+    'This account will no longer be able to see or edit the venue. The venue itself is not deleted and stays ' +
+    (v.isLive ? 'live' : 'as a draft') + '. Afterwards, check its host email, enquiry email and phone are correct.';
+  var btn = document.getElementById('confirm-delete-btn');
+  btn.textContent = 'Unlink';
+  btn.onclick = async function() {
+    btn.disabled = true;
+    btn.textContent = 'Unlinking…';
+    try {
+      var res = await sb.from('venues').update({ host_user_id: null }).eq('id', v.id).select('id');
+      if (res.error) throw new Error(res.error.message);
+      if (!res.data || !res.data.length) throw new Error('the database blocked the change');
+      venlyInvalidateCache();
+      await venlyBootstrapVenues();
+      buildVenuesTable();
+      if (typeof buildAccountsTable === 'function') buildAccountsTable();
+      closeConfirmDelete();
+      showToast('Venue unlinked', 5000);
+    } catch (e) {
+      console.error('Unlink failed:', e);
+      showToast('NOT unlinked: ' + e.message, 8000);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Unlink';
+    }
+  };
+  document.getElementById('confirm-delete-modal').classList.remove('hidden');
+}
+
 function renderVenuesTable(venues, statusTotal, statusFilter) {
   renderLinkBanner();
   var tbody = document.getElementById('venues-tbody');
@@ -5884,7 +5919,8 @@ function renderVenuesTable(venues, statusTotal, statusFilter) {
   tbody.innerHTML = venues.map(function(v) {
     var hostInfo = resolveVenueHost(v);
     var linkNote = hostInfo.linked
-      ? '<div style="font-size:10px;color:#1a8a4a">✓ Linked to account</div>'
+      ? '<div style="font-size:10px;color:#1a8a4a">✓ Linked to account' + (v.hostUserId
+          ? ' <a href="#" onclick="confirmUnlinkVenue(\'' + v.id + '\');return false" style="color:var(--text-muted);text-decoration:underline">Unlink</a>' : '') + '</div>'
       : hostInfo.account
         ? '<div style="font-size:10px;color:#c2332a;font-weight:700">Signed up - not linked yet ' +
           '<a href="#" onclick="confirmLinkHost(\'' + hostInfo.account.id + '\');return false" style="color:inherit;text-decoration:underline">Link now</a></div>'
