@@ -1439,16 +1439,16 @@ section { padding: 80px 48px; }
 </section>
 
 <style>
-.cta-band { padding: 88px 24px; background: var(--white); text-align: center; }
-.cta-band-inner { max-width: 760px; margin: 0 auto; }
-.cta-band-title { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.5px; color: var(--text); line-height: 1.05; }
+.cta-band { padding: 80px 24px; background: var(--white); text-align: center; }
+.cta-band-inner { max-width: 580px; margin: 0 auto; }
+.cta-band-title { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); line-height: 1.2; }
 .cta-band-dot { color: var(--red); }
-.cta-band-sub { font-size: clamp(16px, 1.8vw, 20px); color: var(--text-muted); margin-top: 16px; }
-.cta-band-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 36px; }
+.cta-band-sub { font-size: 15px; color: var(--text-muted); margin-top: 12px; line-height: 1.7; }
+.cta-band-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 .cta-band-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 16px 38px; border-radius: 999px;
-  font-size: 16px; font-weight: 700; text-decoration: none;
+  padding: 10px 24px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 .cta-band-btn:hover { transform: translateY(-1px); }
@@ -1456,8 +1456,11 @@ section { padding: 80px 48px; }
 .cta-band-btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
 .cta-band-btn-ghost { background: #fff; color: var(--text); border: 2px solid var(--border); }
 .cta-band-btn-ghost:hover { border-color: var(--text); }
-@media (max-width: 560px) {
-  .cta-band { padding: 56px 20px; }
+@media (max-width: 860px) {
+  .cta-band { padding: 60px 24px; }
+}
+@media (max-width: 540px) {
+  .cta-band-title { font-size: 28px; }
   .cta-band-actions { flex-direction: column; }
   .cta-band-btn { width: 100%; }
 }
