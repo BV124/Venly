@@ -1426,44 +1426,33 @@ section { padding: 80px 48px; }
 })();
 </script>
 
-<!-- CLOSING CTA BAND -->
-<section class="cta-band">
-  <div class="cta-band-inner">
-    <h2 class="cta-band-title">Find the perfect space<span class="cta-band-dot">.</span></h2>
-    <p class="cta-band-sub">Free to browse. No account needed.</p>
-    <div class="cta-band-actions">
-      <a href="venly-find-a-space.html" class="cta-band-btn cta-band-btn-primary">Start searching</a>
-      <a href="venly-listing-fees.html" class="cta-band-btn cta-band-btn-ghost">List your space</a>
+<!-- CLOSING CTA - same wording and design as "Ready to go?" on venly-how-it-works.html -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Ready to go?</div>
+    <h2>Find your perfect space today</h2>
+    <p>Browse spaces across New Zealand for free. No account needed to search — just great venues waiting to be discovered.</p>
+    <div class="cta-btns">
+      <a href="venly-find-a-space.html" class="cta-btn cta-btn-primary">Find a space</a>
+      <a href="venly-listing-fees.html" class="cta-btn cta-btn-outline">List a space</a>
     </div>
   </div>
 </section>
 
 <style>
-.cta-band { padding: 80px 24px; background: var(--white); text-align: center; }
-.cta-band-inner { max-width: 580px; margin: 0 auto; }
-.cta-band-title { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); line-height: 1.2; }
-.cta-band-dot { color: var(--red); }
-.cta-band-sub { font-size: 15px; color: var(--text-muted); margin-top: 12px; line-height: 1.7; }
-.cta-band-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-.cta-band-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 10px 24px; border-radius: 999px;
-  font-size: 14px; font-weight: 600; text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-.cta-band-btn:hover { transform: translateY(-1px); }
-.cta-band-btn-primary { background: var(--red); color: #fff; border: 2px solid var(--red); }
-.cta-band-btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
-.cta-band-btn-ghost { background: #fff; color: var(--text); border: 2px solid var(--border); }
-.cta-band-btn-ghost:hover { border-color: var(--text); }
-@media (max-width: 860px) {
-  .cta-band { padding: 60px 24px; }
-}
-@media (max-width: 540px) {
-  .cta-band-title { font-size: 28px; }
-  .cta-band-actions { flex-direction: column; }
-  .cta-band-btn { width: 100%; }
-}
+.cta-section { padding: 80px 48px; background: var(--white); text-align: center; }
+.cta-inner { max-width: 580px; margin: 0 auto; }
+.cta-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.6; color: var(--red); margin-bottom: 14px; }
+.cta-inner h2 { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.6; color: var(--text); margin: 0 0 12px; }
+.cta-inner p { font-size: 15px; color: var(--text-muted); margin: 0 0 32px; line-height: 1.7; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cta-btn { border-radius: var(--radius-sm); padding: 10px 24px; font-size: 14px; font-weight: 600; line-height: 1.6; border: 2px solid var(--red); transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; }
+.cta-btn-primary { background: var(--red); color: #fff; }
+.cta-btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+.cta-btn-outline { background: transparent; color: var(--red); }
+.cta-btn-outline:hover { background: var(--red-light); }
+@media (max-width: 860px) { .cta-section { padding: 60px 24px; } }
+@media (max-width: 540px) { .cta-inner h2 { font-size: 28px; } }
 </style>
 
 <!-- FOOTER -->
