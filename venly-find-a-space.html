@@ -971,9 +971,12 @@ function goToPage(n) {
   var totalPages = Math.max(1, Math.ceil(_pagedList.length / VENUES_PER_PAGE));
   _currentPage = Math.min(Math.max(1, n), totalPages);
   renderCardGrid(_pagedList);
+  // The page itself is what scrolls. (cards-scroll is only a scrolling box in
+  // some layouts, so reset that too.) Jumps straight there: a smooth scroll
+  // past 60 cards is slow and can stop partway while photos load.
   var scroller = document.getElementById('cards-scroll');
-  if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
-  else window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (scroller) scroller.scrollTop = 0;
+  window.scrollTo(0, 0);
 }
 
 // Renders the Prev / Next pager with "Page X of Y". Hidden when there's only
