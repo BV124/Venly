@@ -477,7 +477,7 @@ section { padding: 80px 48px; }
     right: auto !important;
     z-index: 100;
   }
-  /* Disable backdrop-filter on mobile — it creates a stacking context
+  /* Disable backdrop-filter on mobile - it creates a stacking context
      that traps the nav dropdown panel even at z-index:9999 */
   /* Strip ALL stacking contexts from hero elements on mobile so the
      fixed nav panel (appended last in body) paints over them */
@@ -541,7 +541,7 @@ section { padding: 80px 48px; }
   <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Fire Supabase fetches THE INSTANT the CDN loads — before venly-config.js
+    // Fire Supabase fetches THE INSTANT the CDN loads - before venly-config.js
     // even parses. Stores raw promises on window so venlyBootstrap() (called
     // below after config loads) can await them instead of starting fresh.
     (function() {
@@ -553,7 +553,7 @@ section { padding: 80px 48px; }
         window._venlyEarlyVenues = _sb.from('venues').select(venuesCols).order('created_at', { ascending: false });
         window._venlyEarlyFilters = _sb.from('site_filters').select('*').eq('id', 1).maybeSingle();
         window._venlyEarlyBlog = _sb.from('blog_posts').select('id,title,slug,category,excerpt,cover_image,read_time,featured,created_at,views').eq('published', true).order('created_at', { ascending: false });
-      } catch(e) { /* config not ready yet — venlyBootstrap will run normally */ }
+      } catch(e) { /* config not ready yet - venlyBootstrap will run normally */ }
     })();
   </script>
   <script src="venly-config.js?v=18"></script>
@@ -1103,7 +1103,7 @@ section { padding: 80px 48px; }
   var TYPE_LABELS = { 'Event space': 'Event Space', 'Meeting space': 'Meeting Space', 'Shoot Location': 'Shoot Location' };
   var MAX = (typeof VENLY_MAX_TRENDING_HOME_VENUES === 'number') ? VENLY_MAX_TRENDING_HOME_VENUES : 8;
 
-  // Show ONLY venues explicitly toggled as "Trending" in the admin — no
+  // Show ONLY venues explicitly toggled as "Trending" in the admin - no
   // fallback to all live venues. This makes the section predictable: it shows
   // exactly what's been featured, and nothing when nothing is featured.
   var trendingSection = grid.closest ? grid.closest('section') : null;
@@ -1112,12 +1112,12 @@ section { padding: 80px 48px; }
   var venues = selected.slice(0, MAX);
 
   if (!venues.length) {
-    // Nothing featured — hide the whole Trending section rather than showing
+    // Nothing featured - hide the whole Trending section rather than showing
     // an empty grid or lingering skeletons.
     if (trendingSection) trendingSection.style.display = 'none';
     return;
   }
-  // Venues exist — make sure the section is visible (it may have been hidden
+  // Venues exist - make sure the section is visible (it may have been hidden
   // on an earlier render this session).
   if (trendingSection) trendingSection.style.display = '';
 
@@ -1431,7 +1431,7 @@ section { padding: 80px 48px; }
   <div class="cta-inner">
     <div class="cta-eyebrow">Ready to go?</div>
     <h2>Find your perfect space today</h2>
-    <p>Browse spaces across New Zealand for free. No account needed to search — just great venues waiting to be discovered.</p>
+    <p>Browse spaces across New Zealand for free. No account needed to search - just great venues waiting to be discovered.</p>
     <div class="cta-btns">
       <a href="venly-find-a-space.html" class="cta-btn cta-btn-primary">Find a space</a>
       <a href="venly-listing-fees.html" class="cta-btn cta-btn-outline">List a space</a>

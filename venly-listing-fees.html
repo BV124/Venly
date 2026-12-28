@@ -58,7 +58,7 @@ nav {
 .page-header h1 { font-size: clamp(32px, 4vw, 46px); font-weight: 800; color: var(--text); letter-spacing: -0.5px; margin-bottom: 18px; }
 .page-header p { font-size: 18px; color: var(--text-muted); max-width: 620px; margin: 0 auto 22px; line-height: 1.6; }
 
-/* SPACE TYPE TABS — one grey pill, active segment filled red */
+/* SPACE TYPE TABS - one grey pill, active segment filled red */
 .type-tabs {
   display: inline-flex; justify-content: center; gap: 4px;
   background: var(--bg); border-radius: 999px; padding: 5px;
@@ -95,7 +95,7 @@ nav {
   padding: 36px 34px 34px;
   transition: box-shadow 0.25s, border-color 0.25s;
 }
-/* Featured (Premium) — red outline + "Most visibility" badge, not a fill */
+/* Featured (Premium) - red outline + "Most visibility" badge, not a fill */
 .plan-card.featured {
   border-color: var(--red);
   box-shadow: 0 10px 40px rgba(224,58,47,0.10);
@@ -189,7 +189,7 @@ nav {
 .faq-item.open .faq-answer { max-height: 400px; padding: 4px 26px 24px; }
 
 /* ============================================================
-   MOBILE RESPONSIVE — covers all screen sizes
+   MOBILE RESPONSIVE - covers all screen sizes
    ============================================================ */
 
 /* Shared mobile nav */
@@ -252,7 +252,7 @@ nav {
   .page-header { padding: 24px 16px 14px; }
   .page-header p { font-size: 14px; }
 
-  /* Tabs — one pill, tighter padding so all 3 fit */
+  /* Tabs - one pill, tighter padding so all 3 fit */
   .type-tabs { display: inline-flex; width: auto; max-width: 100%; }
   .type-tab { font-size: 13px; padding: 10px 14px; white-space: nowrap; }
   .type-tagline { font-size: 14px; }
@@ -284,7 +284,7 @@ nav {
 }
 
 </style>
-  <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
+  <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="venly-config.js?v=18"></script>
   <script src="venly-shared.js?v=7"></script>
@@ -331,7 +331,7 @@ nav {
         <span class="faq-icon">+</span>
       </button>
       <div class="faq-answer">
-        Venly offers a range of plans designed to suit different space owners. Choose from our Basic and Premium plans, each offering different levels of visibility and features to help showcase your space. Prices vary depending on your space type — use the tabs above to explore the options available.
+        Venly offers a range of plans designed to suit different space owners. Choose from our Basic and Premium plans, each offering different levels of visibility and features to help showcase your space. Prices vary depending on your space type - use the tabs above to explore the options available.
       </div>
     </div>
 
@@ -341,7 +341,7 @@ nav {
         <span class="faq-icon">+</span>
       </button>
       <div class="faq-answer">
-        Sign up, choose your plan, and list your space. People browse Venly to find spaces that suit their needs and contact you directly through the platform. No commission on bookings — just a flat monthly fee.
+        Sign up, choose your plan, and list your space. People browse Venly to find spaces that suit their needs and contact you directly through the platform. No commission on bookings - just a flat monthly fee.
       </div>
     </div>
 
@@ -361,7 +361,7 @@ nav {
         <span class="faq-icon">+</span>
       </button>
       <div class="faq-answer">
-        You can manage your listing at any time from your account dashboard. To take a live listing down, go to My Listings, select the space, and choose Cancel subscription. You can either keep it live until the end of the period you've already paid for, or take it down straight away — either way it moves back into draft mode, so it's no longer visible on Venly and you won't be charged again.<br><br>
+        You can manage your listing at any time from your account dashboard. To take a live listing down, go to My Listings, select the space, and choose Cancel subscription. You can either keep it live until the end of the period you've already paid for, or take it down straight away - either way it moves back into draft mode, so it's no longer visible on Venly and you won't be charged again.<br><br>
         If you decide to list your space again in the future, simply return to your drafts and republish it. To permanently remove a listing, delete it from your drafts and it'll be removed from your account completely.
       </div>
     </div>
@@ -525,7 +525,7 @@ function closeAuthPopup() {
     });
     return;
   }
-  // Not in the DOM yet — wait for parsing to finish, then try again.
+  // Not in the DOM yet - wait for parsing to finish, then try again.
   document.addEventListener('DOMContentLoaded', function() {
     var el = document.getElementById('auth-popup');
     if (el) {
@@ -585,7 +585,7 @@ function selectPlan(btn) {
 // buttons are visible straight away, rather than landing on the page header
 // and making the host scroll to find them.
 //
-// Only fires for ?from=dashboard or a plan change — someone arriving from the
+// Only fires for ?from=dashboard or a plan change - someone arriving from the
 // nav or a direct link still gets the normal top-of-page intro.
 (function() {
   const params = new URLSearchParams(window.location.search);

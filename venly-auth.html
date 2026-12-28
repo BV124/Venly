@@ -150,7 +150,7 @@ nav { background: var(--white); border-bottom: 1px solid var(--border); display:
 }
 
 /* ============================================================
-   MOBILE RESPONSIVE — covers all screen sizes
+   MOBILE RESPONSIVE - covers all screen sizes
    ============================================================ */
 
 /* Shared mobile nav */
@@ -178,7 +178,7 @@ nav { background: var(--white); border-bottom: 1px solid var(--border); display:
 }
 
 </style>
-  <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
+  <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="venly-config.js?v=18"></script>
   <script src="venly-shared.js?v=7"></script>
@@ -343,14 +343,14 @@ nav { background: var(--white); border-bottom: 1px solid var(--border); display:
       </div>
 
       <!-- Shown instead of signup-success when Supabase's "Confirm email"
-           setting is off — signup returns a real session immediately, so
+           setting is off - signup returns a real session immediately, so
            there's nothing to click, just a normal welcome + redirect. -->
       <div class="auth-success" id="signup-success-instant" style="display:none">
         <div class="success-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
         <h3>You're all set!</h3>
-        <p>Welcome to Venly — redirecting you to your dashboard...</p>
+        <p>Welcome to Venly - redirecting you to your dashboard...</p>
       </div>
     </div>
 
@@ -372,7 +372,7 @@ nav { background: var(--white); border-bottom: 1px solid var(--border); display:
       </div>
     </div>
 
-    <!-- NEW PASSWORD — shown automatically after clicking the link in a
+    <!-- NEW PASSWORD - shown automatically after clicking the link in a
          password reset email (see the PASSWORD_RECOVERY listener below) -->
     <div id="panel-newpassword" style="display:none">
       <div class="auth-heading">Set a new password</div>
@@ -499,7 +499,7 @@ function handleLogin() {
   setLoading('login-btn','login-btn-text', true);
 
   if (SUPABASE_READY) {
-    // LIVE MODE — real Supabase auth
+    // LIVE MODE - real Supabase auth
     sb.auth.signInWithPassword({ email: email, password: password })
       .then(function(res) {
         setLoading('login-btn','login-btn-text', false);
@@ -520,12 +520,12 @@ function handleLogin() {
         setTimeout(function() { window.location.href = 'venly-dashboard.html'; }, 1500);
       });
   } else {
-    // DEMO MODE — simulates login
+    // DEMO MODE - simulates login
     setTimeout(function() {
       setLoading('login-btn','login-btn-text', false);
 
       // Look up the real account that was created at signup so we store a
-      // stable id — without this, nothing (like venues tagged by an admin)
+      // stable id - without this, nothing (like venues tagged by an admin)
       // can reliably link back to "this account" later.
       var users = JSON.parse(localStorage.getItem('venly_users') || '[]');
       var matched = users.find(function(u) { return u.email.toLowerCase() === email.toLowerCase(); });
@@ -564,9 +564,9 @@ function handleSignup() {
   var initials = fname.charAt(0).toUpperCase() + lname.charAt(0).toUpperCase();
 
   if (SUPABASE_READY) {
-    // LIVE MODE — real Supabase auth + profile creation (profile auto-created
+    // LIVE MODE - real Supabase auth + profile creation (profile auto-created
     // by the handle_new_user() DB trigger, which reads raw_user_meta_data.name
-    // and .phone — must match the keys sent here exactly).
+    // and .phone - must match the keys sent here exactly).
     sb.auth.signUp({
       email: email,
       password: pw,
@@ -580,7 +580,7 @@ function handleSignup() {
       setLoading('signup-btn','signup-btn-text', false);
       if (res.error) { showToast(res.error.message); return; }
 
-      // Send the welcome email (fire-and-forget — never block signup on it).
+      // Send the welcome email (fire-and-forget - never block signup on it).
       // Calls the resend-email Edge Function directly. Any failure is logged
       // but doesn't affect the user's signup.
       try {
@@ -597,24 +597,24 @@ function handleSignup() {
       document.getElementById('signup-form-wrap').style.display = 'none';
 
       if (res.data && res.data.session) {
-        // "Confirm email" is off in Supabase Auth settings — signUp()
+        // "Confirm email" is off in Supabase Auth settings - signUp()
         // returned a real session immediately, so the person is already
         // logged in. No link to click; just welcome them and move on.
-        // NOTE: this is the "instantly signed up" part — actually sending
+        // NOTE: this is the "instantly signed up" part - actually sending
         // a welcome email is separate, not-yet-built infrastructure (a DB
         // trigger or Edge Function calling Resend), not something Supabase
         // Auth does on its own.
         document.getElementById('signup-success-instant').style.display = 'block';
         setTimeout(function() { window.location.href = 'venly-dashboard.html'; }, 1200);
       } else {
-        // "Confirm email" is still on — fall back to the original flow so
+        // "Confirm email" is still on - fall back to the original flow so
         // nothing breaks if that setting hasn't been changed yet.
         document.getElementById('signup-email-confirm').textContent = email;
         document.getElementById('signup-success').style.display = 'block';
       }
     });
   } else {
-    // DEMO MODE — saves to localStorage so admin dashboard can read it
+    // DEMO MODE - saves to localStorage so admin dashboard can read it
     setTimeout(function() {
       setLoading('signup-btn','signup-btn-text', false);
       var users = JSON.parse(localStorage.getItem('venly_users') || '[]');
@@ -624,15 +624,15 @@ function handleSignup() {
         firstName: fname,
         lastName: lname,
         email: email,
-        phone: phone || '—',
+        phone: phone || '-',
         initials: initials,
         role: 'User',
         joined: new Date().toLocaleDateString('en-NZ', { day:'numeric', month:'short', year:'numeric' }),
         joinedRaw: new Date().toISOString(),
         status: 'New',
         venues: 0,
-        plan: '—',
-        monthlyValue: '—'
+        plan: '-',
+        monthlyValue: '-'
       };
       users.push(newUser);
       localStorage.setItem('venly_users', JSON.stringify(users));
@@ -663,7 +663,7 @@ function handleSocialLogin(provider) {
   if (SUPABASE_READY) {
     sb.auth.signInWithOAuth({ provider: provider.toLowerCase() });
   } else {
-    showToast(provider + ' login requires Supabase — add your keys to go live');
+    showToast(provider + ' login requires Supabase - add your keys to go live');
   }
 }
 
@@ -701,7 +701,7 @@ function handleReset() {
 // ---- SET NEW PASSWORD (after clicking the link in a reset email) ----
 // Supabase signs the person in with a temporary "recovery" session when
 // they land back here from the email link, and fires a PASSWORD_RECOVERY
-// auth event — that's our cue to show this panel instead of the normal
+// auth event - that's our cue to show this panel instead of the normal
 // login form. See the onAuthStateChange listener further down.
 function showNewPasswordPanel() {
   ['login','signup'].forEach(function(t) {
@@ -733,7 +733,7 @@ function handleNewPassword() {
       setTimeout(function() { window.location.href = 'venly-dashboard.html'; }, 1500);
     });
   } else {
-    // DEMO MODE — nothing to actually update without a real session
+    // DEMO MODE - nothing to actually update without a real session
     setTimeout(function() {
       setLoading('newpw-btn','newpw-btn-text', false);
       document.getElementById('newpw-form-wrap').style.display = 'none';
@@ -759,7 +759,7 @@ function showToast(msg) {
   toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3500);
 }
 
-// Check URL param — if ?tab=signup open signup tab directly
+// Check URL param - if ?tab=signup open signup tab directly
 (function() {
   var params = new URLSearchParams(window.location.search);
   if (params.get('tab') === 'signup') switchTab('signup');

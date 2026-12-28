@@ -8,7 +8,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Venly – Blog Post</title>
-<meta name="description" content="Read this article on Venly's blog — tips, guides, and news about event spaces, meeting rooms, and shoot locations in New Zealand." />
+<meta name="description" content="Read this article on Venly's blog - tips, guides, and news about event spaces, meeting rooms, and shoot locations in New Zealand." />
 <meta property="og:title" content="Venly Blog" />
 <meta property="og:description" content="Tips, guides, and news about event spaces and venues in New Zealand." />
 <meta property="og:type" content="article" />
@@ -194,13 +194,13 @@ footer { background: #111; color: #fff; }
 
 <script>
 // Converts a post's structured content blocks (paragraph/heading/quote/
-// list) into HTML — mirrors blocksToHtml() in venly-admin.html exactly,
+// list) into HTML - mirrors blocksToHtml() in venly-admin.html exactly,
 // so a post renders identically here and in the admin's live preview.
 function blocksToHtml(blocks) {
   if (!blocks || blocks.length === 0) return '';
   return blocks.map(function(b) {
     if (b.type === 'paragraph') {
-      // Use stored HTML (preserves bold/italic/underline) — fall back to escaped plain text
+      // Use stored HTML (preserves bold/italic/underline) - fall back to escaped plain text
       var content = b.html || (b.text ? escapeHtmlBlog(b.text).replace(/\n/g, '<br>') : '');
       return content ? '<p>' + content + '</p>' : '';
     }
@@ -235,7 +235,7 @@ function formatBlogDate(iso) {
   return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
 }
 
-// Demo posts — used until Supabase is connected, or as a fallback if the
+// Demo posts - used until Supabase is connected, or as a fallback if the
 // real fetch fails. Kept as the original mock data, just renamed and
 // given string ids (matching the format real UUID ids will have).
 const DEMO_POSTS = [
@@ -249,8 +249,8 @@ const DEMO_POSTS = [
     body: `
       <p>Finding the right venue can make or break an event. Whether you're planning a corporate function, a birthday celebration, or a product launch, the space you choose sets the tone for everything that follows.</p>
       <h2>Start with your guest count</h2>
-      <p>Before you look at a single venue, know your numbers. A space that's too large will feel empty and awkward. Too small and you'll have guests spilling out the door. Aim for a venue that fits your expected headcount comfortably — not a stretch.</p>
-      <blockquote>"The right venue should feel like it was built for your event — not the other way around."</blockquote>
+      <p>Before you look at a single venue, know your numbers. A space that's too large will feel empty and awkward. Too small and you'll have guests spilling out the door. Aim for a venue that fits your expected headcount comfortably - not a stretch.</p>
+      <blockquote>"The right venue should feel like it was built for your event - not the other way around."</blockquote>
       <h2>Location matters more than you think</h2>
       <p>Think about where your guests are coming from. Is parking available? Is it near public transport? A stunning venue that's impossible to get to will leave people frustrated before they even walk in.</p>
       <h2>Checklist before you book</h2>
@@ -263,9 +263,9 @@ const DEMO_POSTS = [
         <li>What does setup and pack-down time look like?</li>
       </ul>
       <h2>Visit in person before committing</h2>
-      <p>Photos are great but they can be deceiving. Natural light, ceiling height, acoustics — these things only reveal themselves in person. Always do a walkthrough before signing anything.</p>
+      <p>Photos are great but they can be deceiving. Natural light, ceiling height, acoustics - these things only reveal themselves in person. Always do a walkthrough before signing anything.</p>
       <h2>Use Venly to compare quickly</h2>
-      <p>Rather than trawling through dozens of websites, Venly brings all Auckland venues into one place. Filter by capacity, space type, location and event type — and enquire directly from the listing.</p>
+      <p>Rather than trawling through dozens of websites, Venly brings all Auckland venues into one place. Filter by capacity, space type, location and event type - and enquire directly from the listing.</p>
     `
   },
   {
@@ -282,7 +282,7 @@ const DEMO_POSTS = [
       <h2>2. What's actually included</h2>
       <p>Some venues include tables, chairs, AV equipment and staff. Others are a bare shell. Know exactly what you're getting before you compare prices.</p>
       <h2>3. Noise and neighbour restrictions</h2>
-      <p>Many venues — especially in residential or inner-city areas — have strict noise curfews. If you're planning live music or a DJ, this is non-negotiable to check upfront.</p>
+      <p>Many venues - especially in residential or inner-city areas - have strict noise curfews. If you're planning live music or a DJ, this is non-negotiable to check upfront.</p>
       <h2>4. Parking and accessibility</h2>
       <p>If your guests are driving, is parking available nearby? If you have guests with mobility requirements, is the venue wheelchair accessible? These details matter.</p>
       <h2>5. The cancellation policy</h2>
@@ -298,15 +298,15 @@ const DEMO_POSTS = [
     img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=80',
     body: `
       <p>Auckland's event space scene has exploded over the last few years. From waterfront warehouses to rooftop terraces, there's something for every occasion. Here's our pick of the best spaces on Venly right now.</p>
-      <h2>Brads Warehouse — Auckland City</h2>
+      <h2>Brads Warehouse - Auckland City</h2>
       <p>An industrial-chic event space with exposed brick, soaring ceilings and warm Edison lighting. Handles everything from intimate dinners to full-scale productions. Capacity 20–506.</p>
-      <h2>Okahu — Auckland City</h2>
+      <h2>Okahu - Auckland City</h2>
       <p>A versatile waterfront venue with stunning harbour views. Perfect for weddings, corporate events and product launches. Capacity 1–350.</p>
-      <h2>North Shore Event Space — North Shore</h2>
+      <h2>North Shore Event Space - North Shore</h2>
       <p>A bright, modern venue with easy motorway access and ample parking. Great for larger corporate events and galas. Capacity 40–500.</p>
       <blockquote>All of these spaces are listed on Venly with real pricing, photos and direct enquiry forms.</blockquote>
       <h2>How to find the right one for you</h2>
-      <p>Use the Venly search to filter by event type, capacity and location. Once you find a space you like, enquire directly through the listing — hosts typically respond within 24 hours.</p>
+      <p>Use the Venly search to filter by event type, capacity and location. Once you find a space you like, enquire directly through the listing - hosts typically respond within 24 hours.</p>
     `
   },
   {
@@ -319,7 +319,7 @@ const DEMO_POSTS = [
     body: `
       <p>You've been there. Crammed into a corner table at a busy café, trying to conduct a serious business conversation over the noise of a milk frother. It's time to upgrade.</p>
       <h2>Why coffee shops don't work</h2>
-      <p>They're noisy, you can't guarantee privacy, you can't use a projector, and frankly — it doesn't look great to clients. The unspoken message is that you don't have a proper setup.</p>
+      <p>They're noisy, you can't guarantee privacy, you can't use a projector, and frankly - it doesn't look great to clients. The unspoken message is that you don't have a proper setup.</p>
       <h2>What a proper meeting space gives you</h2>
       <ul>
         <li>Privacy for sensitive conversations</li>
@@ -329,14 +329,14 @@ const DEMO_POSTS = [
         <li>Catering options if needed</li>
       </ul>
       <h2>It's more affordable than you think</h2>
-      <p>Meeting spaces on Venly start from as little as $30/hr. Compare that to the awkwardness of a coffee shop and it's a no-brainer — especially for client-facing meetings.</p>
+      <p>Meeting spaces on Venly start from as little as $30/hr. Compare that to the awkwardness of a coffee shop and it's a no-brainer - especially for client-facing meetings.</p>
       <h2>Find a meeting room on Venly</h2>
       <p>Search by capacity, location and available amenities. Whether it's a 2-person interview room or a full boardroom for 20, Venly has options across Auckland.</p>
     `
   },
 ];
 
-// Real posts, once bootstrapped — mapped into the same {id, title, cat,
+// Real posts, once bootstrapped - mapped into the same {id, title, cat,
 // date, read, img, body} shape DEMO_POSTS already uses.
 function getPostsForDisplay() {
   var real = (typeof getVenlyBlogPosts === 'function') ? getVenlyBlogPosts() : null;
@@ -357,7 +357,7 @@ function getPostsForDisplay() {
     });
 }
 
-// Upgrade image quality for hero display — replaces low-res params
+// Upgrade image quality for hero display - replaces low-res params
 // with high-res ones for Unsplash URLs, or returns the URL as-is for
 // Supabase Storage URLs (which are already full quality).
 function upgradeImageUrl(url) {
@@ -423,7 +423,7 @@ function loadPost() {
   if (!post) {
     var fetchFailed = typeof venlyFetchFailed === 'function' && venlyFetchFailed('blog');
     if (fetchFailed && typeof venlyShowLoadError === 'function') venlyShowLoadError();
-    document.title = 'Venly — ' + (fetchFailed ? "Couldn't load this post" : 'Post not found');
+    document.title = 'Venly - ' + (fetchFailed ? "Couldn't load this post" : 'Post not found');
     document.getElementById('breadcrumb-title').textContent = fetchFailed ? 'Loading error' : 'Not found';
     document.getElementById('post-title').textContent = fetchFailed ? "Couldn't load this post" : 'Post not found';
     document.getElementById('post-cat').textContent = '';
@@ -435,7 +435,7 @@ function loadPost() {
     return;
   }
 
-  // Track this page view — fire-and-forget so it never blocks rendering.
+  // Track this page view - fire-and-forget so it never blocks rendering.
   // Uses an atomic increment (update with views = views + 1) so concurrent
   // views from different readers don't clobber each other.
   if (typeof sb !== 'undefined' && SUPABASE_READY && post.id) {
@@ -447,7 +447,7 @@ function loadPost() {
   document.title = (post.seo_title || post.title) + ' | Venly';
   // Update meta description
   var metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', post.meta_desc || post.excerpt || 'Read this article on the Venly blog — tips, guides, and news about event spaces, meeting rooms, and shoot locations in New Zealand.');
+  if (metaDesc) metaDesc.setAttribute('content', post.meta_desc || post.excerpt || 'Read this article on the Venly blog - tips, guides, and news about event spaces, meeting rooms, and shoot locations in New Zealand.');
   // Open Graph tags
   var ogTitle = document.querySelector('meta[property="og:title"]');
   if (ogTitle) ogTitle.setAttribute('content', post.seo_title || post.title);
@@ -462,7 +462,7 @@ function loadPost() {
   document.getElementById('post-read').textContent = post.read;
   document.getElementById('post-body').innerHTML = post.body;
 
-  // Sidebar "More posts" — real posts, excluding current, max 3
+  // Sidebar "More posts" - real posts, excluding current, max 3
   var sidebarPosts = posts.filter(function(p) { return String(p.id) !== String(post.id); }).slice(0, 3);
   document.getElementById('sidebar-posts').innerHTML = sidebarPosts.length === 0
     ? '<p style="font-size:13px;color:var(--text-muted)">No other posts yet.</p>'
@@ -473,7 +473,7 @@ function loadPost() {
       '</a>';
     }).join('');
 
-  // "Keep reading" grid at bottom — real posts, excluding current, max 3
+  // "Keep reading" grid at bottom - real posts, excluding current, max 3
   var others = posts.filter(function(p) { return String(p.id) !== String(post.id); }).slice(0, 3);
   document.getElementById('more-grid').innerHTML = others.map(function(p) {
     return '<div class="blog-card" onclick="window.location.href=\'' + blogPostUrl(p) + '\'">' +

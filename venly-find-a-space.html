@@ -202,7 +202,7 @@ nav {
 .results-count { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
 .results-count strong { color: var(--text); }
 
-/* Results header row — count + view toggle */
+/* Results header row - count + view toggle */
 .results-header {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 20px;
@@ -221,7 +221,7 @@ nav {
 .view-toggle button svg { width: 14px; height: 14px; }
 .view-toggle button.active { background: var(--white); color: var(--red); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
-/* Map view — toggled by adding .map-active to #map-split.
+/* Map view - toggled by adding .map-active to #map-split.
    Default: just the cards grid, map-container hidden, no special layout. */
 .map-container { display: none; }
 
@@ -368,12 +368,12 @@ nav {
   border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--border); background: var(--white);
   /* Flex column so cards of differing title length still align their meta row
-     (location + capacity) to the bottom — no more gap when a neighbour's name
+     (location + capacity) to the bottom - no more gap when a neighbour's name
      wraps to two lines and makes the row taller. */
   display: flex; flex-direction: column;
   cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
   /* Promote to its own compositing layer so the rounded clip is applied on
-     the GPU layer too — without this, a transformed child (the image zoom on
+     the GPU layer too - without this, a transformed child (the image zoom on
      hover) can bleed past the rounded corners at the top edge. */
   transform: translateZ(0);
   /* NOTE: no permanent `will-change` here. Setting it on every card forces the
@@ -390,7 +390,7 @@ nav {
 }
 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
 .space-card:hover .card-img img { transform: scale(1.04); }
-/* Placeholder shown when a venue has no listing photo — mirrors the "No image"
+/* Placeholder shown when a venue has no listing photo - mirrors the "No image"
    box used on the dashboard favourites list. */
 .card-img-empty {
   width: 100%; height: 100%;
@@ -446,7 +446,7 @@ nav {
 }
 
 /* ============================================================
-   MOBILE RESPONSIVE — covers all screen sizes
+   MOBILE RESPONSIVE - covers all screen sizes
    ============================================================ */
 
 /* Shared mobile nav */
@@ -466,7 +466,7 @@ nav {
     font-size: 12px !important;
   }
 
-  /* List-only on mobile — no point offering a map split-view on a small
+  /* List-only on mobile - no point offering a map split-view on a small
      screen, so hide the toggle entirely and make sure list view is forced */
   .view-toggle { display: none; }
   .map-container { display: none !important; }
@@ -632,7 +632,7 @@ nav {
   .chip-btn svg:not(.chip-arrow) { display: none; }
 }
 
-/* Map view disabled — list only mode */
+/* Map view disabled - list only mode */
 .map-container { display: none !important; }
 .view-toggle { display: none !important; }
 #map-split.map-active { display: block !important; }
@@ -640,7 +640,7 @@ nav {
 #map-split.map-active .cards-grid { grid-template-columns: repeat(4, 1fr) !important; }
 
 </style>
-  <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
+  <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function() {
@@ -720,7 +720,7 @@ nav {
       </div>
     </div>
 
-    <!-- Region — options are rebuilt from the admin's Filters data on load (updateChipAvailability) -->
+    <!-- Region - options are rebuilt from the admin's Filters data on load (updateChipAvailability) -->
     <div class="filter-chip" id="chip-region">
       <button class="chip-btn" onclick="toggleChip('chip-region')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -735,7 +735,7 @@ nav {
       </div>
     </div>
 
-    <!-- District — options are rebuilt from the admin's Filters data on load -->
+    <!-- District - options are rebuilt from the admin's Filters data on load -->
     <div class="filter-chip" id="chip-district">
       <button class="chip-btn" onclick="toggleChip('chip-district')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
@@ -750,7 +750,7 @@ nav {
       </div>
     </div>
 
-    <!-- Suburb — only shown once a district is chosen; options cascade from it -->
+    <!-- Suburb - only shown once a district is chosen; options cascade from it -->
     <div class="filter-chip" id="chip-suburb" style="display:none">
       <button class="chip-btn" onclick="toggleChip('chip-suburb')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
@@ -765,7 +765,7 @@ nav {
       </div>
     </div>
 
-    <!-- Event type — options are rebuilt from the admin's Filters data on load -->
+    <!-- Event type - options are rebuilt from the admin's Filters data on load -->
     <div class="filter-chip" id="chip-event">
       <button class="chip-btn" onclick="toggleChip('chip-event')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -780,7 +780,7 @@ nav {
       </div>
     </div>
 
-    <!-- Guests / capacity — fixed range bands; a venue matches if its capacity range overlaps the band -->
+    <!-- Guests / capacity - fixed range bands; a venue matches if its capacity range overlaps the band -->
     <div class="filter-chip" id="chip-guests">
       <button class="chip-btn" onclick="toggleChip('chip-guests')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -852,7 +852,7 @@ nav {
 <script>renderFooter(); trackPageView();</script>
 
 <script>
-// Demo listings — used until Supabase is connected, or as a fallback if
+// Demo listings - used until Supabase is connected, or as a fallback if
 // the real fetch fails. Kept as the original mock data, just renamed.
 const DEMO_SPACES = [
   { name: "Brads – Shoot Location", type: "Shoot Location", region: "Auckland", district: "Auckland City", capacity: "1 – 100", premium: true, img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80", events: ["Photography","Commercial","Content Creation"], lat: -36.8485, lng: 174.7633 },
@@ -868,7 +868,7 @@ const DEMO_SPACES = [
 // Real venues, mapped into the exact same shape as DEMO_SPACES above, so
 // none of the card/map/filter rendering code below needs to know or care
 // which source it's working with. Venues without lat/lng are deliberately
-// left with those keys OMITTED (not null) — drawMarkers() already checks
+// left with those keys OMITTED (not null) - drawMarkers() already checks
 // `s.lat !== undefined`, so they still show as cards, just without a pin.
 var spaces = [];
 var _venuesReady = false; // guard: don't filter until real data is loaded
@@ -878,7 +878,7 @@ function getSpacesForDisplay() {
   if (!SUPABASE_READY || !real) return [];
 
   // Public page: only ever show live venues. getAllVenues() is shared with the
-  // admin, so it deliberately returns drafts too — the live check has to happen
+  // admin, so it deliberately returns drafts too - the live check has to happen
   // here. RLS alone isn't enough: a logged-in host can read their OWN drafts
   // back from Supabase, which is exactly how a draft leaks onto this page.
   return real.filter(function(v) {
@@ -908,7 +908,7 @@ function getSpacesForDisplay() {
 }
 
 // Orders the results so paid tiers (Premium + Standard) always sit above
-// Basic listings, and — within each band — in a fresh random order rather
+// Basic listings, and - within each band - in a fresh random order rather
 // than by who listed last. Two bands: [Premium + Standard] then [Basic].
 function orderSpacesForDisplay(list) {
   function tierRank(s) {
@@ -1001,7 +1001,7 @@ function renderPager(totalItems) {
 function renderCardGrid(list, opts) {
   opts = opts || {};
   // When the user is browsing by panning/zooming the map, the caller has
-  // already drawn the pins for the visible area and must NOT be re-fit — so it
+  // already drawn the pins for the visible area and must NOT be re-fit - so it
   // passes managePins:false and we leave the map alone, only paging the cards.
   var managePins = opts.managePins !== false;
   const grid = document.getElementById('cards-grid');
@@ -1074,7 +1074,7 @@ function setView(view) {
     initLeafletMap();
   } else if (window.__lastFilteredList) {
     // Switching back to list shows the full filtered set, not whatever
-    // narrower subset the map's pan/zoom was showing — from page 1.
+    // narrower subset the map's pan/zoom was showing - from page 1.
     _currentPage = 1;
     renderCardGrid(window.__lastFilteredList);
   }
@@ -1088,7 +1088,7 @@ let programmaticMove = false;    // true while WE are moving the map (fitBounds/
 
 function initLeafletMap() {
   if (lMap) {
-    // Map already exists — just fix sizing in case the container was hidden when created
+    // Map already exists - just fix sizing in case the container was hidden when created
     setTimeout(() => lMap.invalidateSize(), 50);
     return;
   }
@@ -1099,7 +1099,7 @@ function initLeafletMap() {
     scrollWheelZoom: true,
   });
 
-  // CARTO Voyager — a clean, minimal map style built on OpenStreetMap data.
+  // CARTO Voyager - a clean, minimal map style built on OpenStreetMap data.
   // Free, no API key required, far less visual clutter than the raw OSM tiles.
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -1119,7 +1119,7 @@ function initLeafletMap() {
   });
 
   // Once the user has taken control, every map move should reveal ALL spaces
-  // in the currently visible area — not just the ones matching active filters.
+  // in the currently visible area - not just the ones matching active filters.
   lMap.on('moveend zoomend', function() {
     if (userHasInteracted) {
       showAllPinsInView();
@@ -1134,7 +1134,7 @@ function initLeafletMap() {
 
 // Show every space (ignoring active filters) that falls within the map's current visible bounds
 // When the user manually pans/zooms, location-based filters (region, district)
-// no longer make sense to enforce — they're exploring a new area on purpose.
+// no longer make sense to enforce - they're exploring a new area on purpose.
 // But "what" filters (space type, event type) reflect intent, not location,
 // so those stay applied even as the map view changes.
 function showAllPinsInView() {
@@ -1168,7 +1168,7 @@ function makePinIcon(premium) {
   const stroke = '#ffffff';
 
   // Premium pins get a small star baked into the head of the pin, so
-  // they're identifiable at a glance — not just by colour, which also
+  // they're identifiable at a glance - not just by colour, which also
   // helps anyone who has trouble distinguishing red from dark grey.
   const star = premium
     ? '<path d="M12,7.1 L13.1,9.9 L16,10.1 L13.7,12 L14.5,14.8 L12,13.2 L9.5,14.8 L10.3,12 L8,10.1 L10.9,9.9 Z" fill="#ffffff"/>'
@@ -1245,7 +1245,7 @@ function drawMarkers(list, opts) {
 // Highlights the single venue card matching this id. Keyed by the unique
 // venue id (not the name) so that venues sharing a name don't all activate
 // together when one is hovered or its map pin is clicked.
-// scrollToCard is only true when triggered by a map-pin click — then we bring
+// scrollToCard is only true when triggered by a map-pin click - then we bring
 // the matching card into view. On plain card hover we must NOT scroll (the card
 // is already under the cursor), which otherwise yanked the page around.
 function highlightVenueCard(id, scrollToCard) {
@@ -1300,10 +1300,10 @@ function goToVenueCard(card, evt) {
 
 // Draws map pins for the given list (now the CURRENT PAGE's venues). The full
 // filtered set lives in window.__lastFilteredList, set by renderCards(), so the
-// list/map toggle and pan-sync still know the whole result — this just controls
+// list/map toggle and pan-sync still know the whole result - this just controls
 // which pins are plotted.
 function renderMapPins(list) {
-  if (!lMap) { return; } // map not loaded yet — will render once initLeafletMap fires
+  if (!lMap) { return; } // map not loaded yet - will render once initLeafletMap fires
 
   // A fresh filter change always resets manual-browse mode and re-fits to the filtered results
   userHasInteracted = false;
@@ -1420,7 +1420,7 @@ function selectChip(chipId, inputId, value, label, optEl) {
   // Bidirectional region <-> district sync
   var key = inputId.replace('filter-','');
   if (key === 'region' || key === 'district') syncRegionDistrict(key, value);
-  // Changing region or district invalidates any chosen suburb — clear it so the
+  // Changing region or district invalidates any chosen suburb - clear it so the
   // suburb chip rebuilds (or hides) against the new district in updateChipAvailability.
   if (key === 'region' || key === 'district') {
     var subInput = document.getElementById('filter-suburb');
@@ -1443,7 +1443,7 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Filter options now come from the same shared Filters data the admin
-// manages (venly-config.js: getVenlyFilters()) — regions, districts, and
+// manages (venly-config.js: getVenlyFilters()) - regions, districts, and
 // event types (per space type). Space type itself stays a fixed 3-value
 // list since it isn't admin-editable anywhere else either.
 const EVENT_TYPE_GROUP_KEY = { 'Event space': 'event', 'Meeting space': 'meeting', 'Shoot Location': 'shoot' };
@@ -1460,7 +1460,7 @@ function currentFilters() {
 }
 
 // Capacity is stored as free-text like "20 – 380", "1-100", "Up to 50" or a
-// single number. A SINGLE number ("30") means "holds up to 30" — so its real
+// single number. A SINGLE number ("30") means "holds up to 30" - so its real
 // minimum is 0 (any smaller group fits). Only when TWO+ numbers are given is the
 // first a genuine minimum ("25 – 30" = needs at least 25). We track that so the
 // guest filter can tell the two apart.
@@ -1479,8 +1479,8 @@ function parseCapacityRange(cap) {
 
 // A venue matches the chosen guest band ("min-max") if its capacity range
 // overlaps the band at all. Because a single-number capacity reports min:0
-// (see above), a venue listed as just "30" now matches 1–20, 20–50, etc. —
-// anything up to 30 — while "25 – 30" only matches bands that reach 25+.
+// (see above), a venue listed as just "30" now matches 1–20, 20–50, etc. -
+// anything up to 30 - while "25 – 30" only matches bands that reach 25+.
 // Venues with no readable capacity are always shown.
 function matchesGuests(s, band) {
   if (!band) return true;
@@ -1495,7 +1495,7 @@ function matchesGuests(s, band) {
 }
 
 // Does a space match the selected price bucket? Venues with no numeric price
-// (Enquire, or unpriced) are ALWAYS shown — we don't know their number, so
+// (Enquire, or unpriced) are ALWAYS shown - we don't know their number, so
 // filtering them out over a value we can't see would hide real listings. The
 // Spaces that match all CURRENT filters except the one named in `except`
 function spacesIgnoring(except) {
@@ -1567,9 +1567,9 @@ function rebuildChipOptions(key, possibleValues, allLabel, clearLabel) {
 }
 
 // Recompute every chip's available options. Region/district/event-type
-// pull their full option lists from the admin's Filters data — district
+// pull their full option lists from the admin's Filters data - district
 // is scoped to the selected region, and event type is scoped to the
-// selected space type — rather than being derived only from whichever
+// selected space type - rather than being derived only from whichever
 // demo listings happen to exist, so what you see here always matches
 // what's configured in the admin, even if there's no matching listing yet.
 function updateChipAvailability() {
@@ -1613,7 +1613,7 @@ function updateChipAvailability() {
   rebuildChipOptions('event', eventOptions, 'Event type', 'All event types');
 }
 
-// Fold macrons/accents so search is diacritic-insensitive — essential for NZ
+// Fold macrons/accents so search is diacritic-insensitive - essential for NZ
 // place names: "waitakere" matches "Waitākere", "otahuhu" matches "Ōtāhuhu",
 // and vice versa. Normalizes to NFD then strips the combining marks.
 function foldText(str) {
@@ -1630,7 +1630,7 @@ function foldText(str) {
 // Multi-term AND match: the query is split into words and EVERY word must appear
 // somewhere in that combined text. So "auckland wedding space" matches a venue
 // whose region is Auckland, whose events include Wedding, and whose type is
-// "Event space" — even though no single field holds the whole phrase. Order and
+// "Event space" - even though no single field holds the whole phrase. Order and
 // extra spaces don't matter, and it's macron/accent-insensitive via foldText.
 //
 // Filler words ignored in a query: ordinary connectors, plus generic words that
@@ -1651,7 +1651,7 @@ function matchesSearch(s, search) {
   var terms = foldText(search).split(/\s+/).filter(function(t) {
     return t && !SEARCH_STOPWORDS[t];
   });
-  if (!terms.length) return true; // query was only filler words — show everything
+  if (!terms.length) return true; // query was only filler words - show everything
   return terms.every(function(t) { return hay.indexOf(t) !== -1; });
 }
 
@@ -1724,7 +1724,7 @@ function toggleFav(btn, venueId) {
 }
 
 // Initial chip build + read URL params from homepage search.
-// Show skeletons immediately — feels instant while Supabase loads
+// Show skeletons immediately - feels instant while Supabase loads
 renderSkeletons();
 
 // Deferred until venlyReady resolves, since both the filter options and

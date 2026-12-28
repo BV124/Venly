@@ -134,7 +134,7 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 }
 
 /* ============================================================
-   MOBILE RESPONSIVE — covers all screen sizes
+   MOBILE RESPONSIVE - covers all screen sizes
    ============================================================ */
 
 /* Shared mobile nav */
@@ -162,7 +162,7 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 }
 
 </style>
-  <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
+  <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="venly-config.js?v=18"></script>
   <script src="venly-shared.js?v=7"></script>
@@ -266,9 +266,9 @@ function categoryToPill(cat) {
   return known[upper] || cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
-// Display label for a pill code — inverse lookup
+// Display label for a pill code - inverse lookup
 function pillToLabel(pillCode, rawCategory) {
-  // Just use the original category as the label — no separate mapping needed
+  // Just use the original category as the label - no separate mapping needed
   return rawCategory || pillCode;
 }
 
@@ -277,7 +277,7 @@ var BLOG_CATEGORY_TO_PILL = new Proxy({}, {
   get: function(_, cat) { return categoryToPill(cat); }
 });
 
-// Demo posts — used until Supabase is connected, or as a fallback if the
+// Demo posts - used until Supabase is connected, or as a fallback if the
 // real fetch fails. Kept as the original mock data, just renamed.
 var DEMO_POSTS = [
   { cat: 'tips', title: '5 Things to Check Before Booking a Venue', excerpt: 'From parking to noise restrictions, these are the questions every event planner should ask before signing anything.', img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80', badge: 'HOSTING TIPS', id: 'demo-0' },
@@ -286,12 +286,12 @@ var DEMO_POSTS = [
   { cat: 'meeting', title: 'Stop Booking Coffee Shops for Meetings', excerpt: 'Noisy, cramped, and embarrassing to clients. It\'s time to upgrade to a proper meeting space. Here\'s how to find one fast.', img: 'https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=600&q=80', badge: 'MEETING SPACE', id: 'demo-3' },
   { cat: 'guides', title: 'How to List Your Space on Venly in 10 Minutes', excerpt: 'A step-by-step walkthrough of getting your space live, looking great, and in front of the right people as fast as possible.', img: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80', badge: 'GUIDE', id: 'demo-4' },
   { cat: 'news', title: 'Venly Launches in New Zealand', excerpt: 'We\'re live! Here\'s everything you need to know about what Venly is, who it\'s for, and where we\'re headed next.', img: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=600&q=80', badge: 'VENLY NEWS', id: 'demo-5' },
-  { cat: 'event', title: 'Planning a 21st? Here\'s What to Look For in a Venue', excerpt: 'It\'s one of the biggest nights of someone\'s life. Don\'t leave the venue to chance — here\'s your no-stress checklist.', img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80', badge: 'EVENT SPACE', id: 'demo-6' },
+  { cat: 'event', title: 'Planning a 21st? Here\'s What to Look For in a Venue', excerpt: 'It\'s one of the biggest nights of someone\'s life. Don\'t leave the venue to chance - here\'s your no-stress checklist.', img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80', badge: 'EVENT SPACE', id: 'demo-6' },
   { cat: 'tips', title: 'How Lighting Can Make or Break Your Event', excerpt: 'Harsh fluorescents or warm ambience? The difference is massive. A quick guide to getting the lighting right every time.', img: 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=600&q=80', badge: 'HOSTING TIPS', id: 'demo-7' },
   { cat: 'shoot', title: 'Natural Light vs Studio: What\'s Right for Your Shoot?', excerpt: 'Both have their place. Knowing which suits your brief can save you hours of editing and thousands of dollars in post.', img: 'https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=600&q=80', badge: 'SHOOT LOCATION', id: 'demo-8' },
 ];
 
-// Real posts, once bootstrapped — mapped into the same {cat, title,
+// Real posts, once bootstrapped - mapped into the same {cat, title,
 // excerpt, img, badge, id} shape DEMO_POSTS already uses, so renderPosts()
 // below doesn't need to know or care which source it's working with.
 function getPostsForDisplay() {
@@ -327,8 +327,8 @@ function renderPosts(filter) {
 
   if (filtered.length === 0) {
     grid.innerHTML = fetchFailed
-      ? `<div class="no-posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4M12 16h.01M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10z"/></svg><p>Couldn't load posts right now — please refresh, or try again shortly.</p></div>`
-      : `<div class="no-posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>No posts in this category yet — check back soon!</p></div>`;
+      ? `<div class="no-posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4M12 16h.01M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10z"/></svg><p>Couldn't load posts right now - please refresh, or try again shortly.</p></div>`
+      : `<div class="no-posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>No posts in this category yet - check back soon!</p></div>`;
     return;
   }
 

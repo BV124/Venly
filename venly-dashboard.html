@@ -287,7 +287,7 @@ tbody tr:last-child td { border-bottom: none; }
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .pay-input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(224,58,47,0.08); }
-/* Stripe injects its iframe in here — height must accommodate it */
+/* Stripe injects its iframe in here - height must accommodate it */
 .pay-card-mount { padding: 13px 14px; min-height: 46px; }
 .pay-card-mount.StripeElement--focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(224,58,47,0.08); }
 .pay-card-mount.StripeElement--invalid { border-color: var(--red); }
@@ -368,7 +368,7 @@ tbody tr:last-child td { border-bottom: none; }
   .page { padding: 16px 16px 60px; }
   .page-title { font-size: 20px; margin-bottom: 16px; }
   .layout { grid-template-columns: 1fr; gap: 16px; }
-  /* Sidebar becomes a full-width segmented tab bar — all 3 options
+  /* Sidebar becomes a full-width segmented tab bar - all 3 options
      visible at once, no horizontal scrolling required. */
   .sidebar {
     flex-direction: row;
@@ -417,7 +417,7 @@ tbody tr:last-child td { border-bottom: none; }
 }
 
 /* ============================================================
-   MOBILE RESPONSIVE — covers all screen sizes
+   MOBILE RESPONSIVE - covers all screen sizes
    ============================================================ */
 
 /* Shared mobile nav */
@@ -445,7 +445,7 @@ tbody tr:last-child td { border-bottom: none; }
 }
 
 </style>
-  <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
+  <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://js.stripe.com/v3/"></script>
   <script src="venly-config.js?v=18"></script>
@@ -573,7 +573,7 @@ tbody tr:last-child td { border-bottom: none; }
       </button>
     </div>
 
-    <!-- Step indicator — stationary, sits under the plan/type header so it
+    <!-- Step indicator - stationary, sits under the plan/type header so it
          stays visible while the step content below scrolls. -->
     <div class="step-indicator">
       <div class="step active" id="step-1" onclick="goToStep(1)" style="cursor:pointer"><div class="step-num">1</div><span>Venue info</span></div>
@@ -606,7 +606,7 @@ tbody tr:last-child td { border-bottom: none; }
               <input type="text" id="v-address" placeholder="Type your address, or just the area (e.g. Ponsonby, Auckland)" autocomplete="off" oninput="onDashAddressInput()" style="margin-top:5px" />
               <!-- Coordinates the map actually uses. Filled by picking a result
                    from the dropdown below; the plain address text alone can't
-                   place a pin — and that's fine: a host who'd rather not reveal
+                   place a pin - and that's fine: a host who'd rather not reveal
                    their exact spot can type whatever they like and simply not
                    pick a suggestion. No pin just means no precise map marker. -->
               <input type="hidden" id="v-lat" />
@@ -624,7 +624,7 @@ tbody tr:last-child td { border-bottom: none; }
               <button type="button" title="Bullet list" onclick="richCmd('insertUnorderedList')">• List</button>
               <button type="button" title="Clear formatting" onclick="richCmd('removeFormat')" style="font-size:11px">Aa</button>
             </div>
-            <div class="rich-editor" id="v-desc" contenteditable="true" data-placeholder="Describe your space — what makes it special, what it's great for..." style="min-height:120px"></div>
+            <div class="rich-editor" id="v-desc" contenteditable="true" data-placeholder="Describe your space - what makes it special, what it's great for..." style="min-height:120px"></div>
           </div>
           <div class="form-group" style="margin-bottom:16px">
             <label>Type of space</label>
@@ -726,7 +726,7 @@ tbody tr:last-child td { border-bottom: none; }
             </select>
           </div>
 
-          <!-- Numeric fields — shown/hidden and relabelled by price type.
+          <!-- Numeric fields - shown/hidden and relabelled by price type.
                v-price reuses the existing price_from column, v-price-to the
                price_to column, so their meaning changes with the type. -->
           <div class="form-row" id="price-fields-row" style="display:none">
@@ -741,7 +741,7 @@ tbody tr:last-child td { border-bottom: none; }
           </div>
 
           <div class="form-group" style="margin-top:4px">
-            <label>Pricing details <span style="font-weight:400;color:var(--text-muted)">(optional — anything the fields above can't capture)</span></label>
+            <label>Pricing details <span style="font-weight:400;color:var(--text-muted)">(optional - anything the fields above can't capture)</span></label>
             <textarea id="v-pricing-details" rows="2" placeholder="e.g. Adults $45, children under 12 $20 · Free hire with $2,000 bar minimum · Weekends +20%" oninput="markDirty()"></textarea>
           </div>
           <div id="price-preview" style="font-size:12px;color:var(--text-muted);margin-top:8px"></div>
@@ -767,12 +767,12 @@ tbody tr:last-child td { border-bottom: none; }
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
                 <div>
                   <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Current plan</div>
-                  <div style="font-size:20px;font-weight:800" id="sub-current-plan">—</div>
-                  <div style="font-size:13px;color:var(--text-muted);margin-top:4px" id="sub-current-price">—</div>
+                  <div style="font-size:20px;font-weight:800" id="sub-current-plan">-</div>
+                  <div style="font-size:13px;color:var(--text-muted);margin-top:4px" id="sub-current-price">-</div>
                 </div>
                 <div style="text-align:right">
                   <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Next payment</div>
-                  <div style="font-size:14px;font-weight:600" id="sub-next-date">—</div>
+                  <div style="font-size:14px;font-weight:600" id="sub-next-date">-</div>
                 </div>
               </div>
             </div>
@@ -794,7 +794,7 @@ tbody tr:last-child td { border-bottom: none; }
             <div style="font-size:13px;font-weight:700;margin-bottom:10px">Change plan</div>
             <div id="sub-plan-options" style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px"></div>
             <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:20px">
-              Upgrades start straight away — you'll only pay the difference for the rest of this month.
+              Upgrades start straight away - you'll only pay the difference for the rest of this month.
               Downgrades start at your next billing date, so you keep what you've already paid for.
             </div>
 
@@ -803,7 +803,7 @@ tbody tr:last-child td { border-bottom: none; }
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
                 <div>
                   <div style="font-size:13px;font-weight:700;margin-bottom:3px">Payment method</div>
-                  <div style="font-size:13px;color:var(--text-muted)" id="sub-card-line">—</div>
+                  <div style="font-size:13px;color:var(--text-muted)" id="sub-card-line">-</div>
                 </div>
                 <button type="button" onclick="openBillingPortalForEditing()"
                         style="padding:9px 16px;border:1.5px solid var(--border);border-radius:7px;background:var(--white);font-family:Inter,sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">
@@ -815,7 +815,7 @@ tbody tr:last-child td { border-bottom: none; }
         </div>
 
         <!-- NEW LISTING: normal checkout -->
-        <!-- FREE PUBLISH (Basic): no card, no Stripe — publishes instantly -->
+        <!-- FREE PUBLISH (Basic): no card, no Stripe - publishes instantly -->
         <div class="modal-section" id="free-publish-panel" style="display:none">
           <div class="modal-section-title" id="free-publish-title">Publish your free listing</div>
           <div style="border:1.5px solid var(--border);border-radius:12px;padding:20px;margin-top:8px">
@@ -824,7 +824,7 @@ tbody tr:last-child td { border-bottom: none; }
                 <svg viewBox="0 0 24 24" fill="none" stroke="#1a8a4a" stroke-width="2.5" width="20" height="20"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
               <div>
-                <div style="font-size:16px;font-weight:800">Basic — Free</div>
+                <div style="font-size:16px;font-weight:800">Basic - Free</div>
                 <div style="font-size:13px;color:var(--text-muted)">No card required. No monthly cost, ever.</div>
               </div>
             </div>
@@ -833,7 +833,7 @@ tbody tr:last-child td { border-bottom: none; }
               You can upgrade to Premium any time for homepage features, more photos and the Premium highlight.
             </div>
             <button class="btn-pay" id="btn-free-publish" type="button" onclick="publishFree()" style="width:100%;justify-content:center">
-              Publish my listing — Free
+              Publish my listing - Free
             </button>
             <button type="button" id="btn-free-upgrade" onclick="upgradeFreeToPremium()" style="display:none;width:100%;justify-content:center;align-items:center;gap:7px;margin-top:10px;padding:13px;border-radius:10px;border:1.5px solid var(--red);background:#fff;color:var(--red);font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
@@ -994,20 +994,20 @@ tbody tr:last-child td { border-bottom: none; }
       <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">Take it down straight away</div>
       <div style="font-size:13px;color:var(--text-muted);line-height:1.5">
         Removed from the site immediately and becomes a draft.
-        <strong style="color:var(--red)">You'll lose the remaining days you've paid for — these aren't refunded.</strong>
+        <strong style="color:var(--red)">You'll lose the remaining days you've paid for - these aren't refunded.</strong>
       </div>
     </button>
 
     <p style="font-size:12px;color:var(--text-muted);line-height:1.5;text-align:center;margin-bottom:16px">
       Either way your listing is kept as a draft, so you can publish it again whenever you like.
-      Any discount you had won't carry over — you'd re-subscribe at standard rates.
+      Any discount you had won't carry over - you'd re-subscribe at standard rates.
     </p>
 
     <button id="cancel-sub-back" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);font-family:Inter,sans-serif;font-size:14px;font-weight:600;cursor:pointer">
       Never mind, keep my subscription
     </button>
 
-    <!-- CONFIRM STEP — hidden until an option is chosen. Requires typing CONFIRM. -->
+    <!-- CONFIRM STEP - hidden until an option is chosen. Requires typing CONFIRM. -->
     <div id="cancel-sub-confirm-step" style="display:none">
       <div id="cancel-sub-confirm-summary" style="font-size:14px;color:var(--text);line-height:1.6;margin-bottom:18px;text-align:center;font-weight:600"></div>
       <label style="display:block;font-size:13px;color:var(--text-muted);margin-bottom:8px;text-align:center">Type <strong style="color:var(--text);letter-spacing:0.05em">CONFIRM</strong> to proceed</label>
@@ -1090,7 +1090,7 @@ tbody tr:last-child td { border-bottom: none; }
       <!-- Info box -->
       <div style="background:#f0f4ff;border:1px solid #c7d4f8;border-radius:var(--radius-sm);padding:14px 16px;margin-top:20px;font-size:12px;color:#3a4a8a;line-height:1.6" id="plan-change-info">
         <strong>How plan changes work:</strong><br>
-        <strong>Upgrades</strong> take effect immediately — you'll be charged the prorated difference for the remaining billing period.<br>
+        <strong>Upgrades</strong> take effect immediately - you'll be charged the prorated difference for the remaining billing period.<br>
         <strong>Downgrades</strong> take effect at the end of your current billing period. You keep your current plan features until then.
       </div>
     </div>
@@ -1103,13 +1103,13 @@ tbody tr:last-child td { border-bottom: none; }
   </div>
 </div>
 
-<!-- DRAFT PLAN CHANGE (free switch — no subscription yet) -->
+<!-- DRAFT PLAN CHANGE (free switch - no subscription yet) -->
 <div class="modal-overlay hidden" id="draft-plan-overlay" style="z-index:1200">
   <div class="modal" style="max-width:480px">
     <div class="modal-header" style="align-items:flex-start">
       <div class="modal-header-left">
         <h2>Choose your plan</h2>
-        <p style="font-size:13px;color:var(--text-muted);margin-top:4px">This listing isn't published yet, so you can switch freely — you'll pay for the plan you choose when you go live.</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:4px">This listing isn't published yet, so you can switch freely - you'll pay for the plan you choose when you go live.</p>
       </div>
       <button class="modal-close" style="margin-top:2px" onclick="document.getElementById('draft-plan-overlay').classList.add('hidden')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1160,12 +1160,12 @@ tbody tr:last-child td { border-bottom: none; }
 <script>
 
 // ---- LISTINGS DATA ----
-// Starts empty — loadUserListingsDemo() (called on page load, see bottom of
+// Starts empty - loadUserListingsDemo() (called on page load, see bottom of
 // this script) populates this from the real shared venue data, matched to
 // whoever's actually logged in. No more hardcoded placeholder listings.
 let listings = [];
 
-// allFeatures and eventTypes used to be hardcoded — they now read live from
+// allFeatures and eventTypes used to be hardcoded - they now read live from
 // the same shared filters the admin's Filters page manages, via the
 // getVenlyFilters() helper in venly-config.js. Calling them as functions
 // (rather than plain consts) means every render picks up the latest data,
@@ -1290,7 +1290,7 @@ function renderPlanOptions(currentPlan, spaceType) {
           <div style="font-size:12px;color:var(--text-muted)">
             ${caps.photos} photos · ${caps.features} features · ${caps.eventTypes} event types
           </div>
-          ${!isUpgrade ? '<div style="font-size:11px;color:#a06000;margin-top:4px">⏱ Takes effect at end of billing period</div>' : '<div style="font-size:11px;color:#1a8a4a;margin-top:4px">⚡ Takes effect immediately — prorated charge applies</div>'}
+          ${!isUpgrade ? '<div style="font-size:11px;color:#a06000;margin-top:4px">⏱ Takes effect at end of billing period</div>' : '<div style="font-size:11px;color:#1a8a4a;margin-top:4px">⚡ Takes effect immediately - prorated charge applies</div>'}
         </div>
         <div style="text-align:right">
           <div style="font-size:16px;font-weight:700;color:var(--red)">${price}</div>
@@ -1319,7 +1319,7 @@ function confirmPlanChange() {
     listings[managingListingIdx].plan = selectedNewPlan;
     buildTable();
     closeManagePlan();
-    showToast('⚡ Upgraded to ' + selectedNewPlan + ' — prorated charge applied');
+    showToast('⚡ Upgraded to ' + selectedNewPlan + ' - prorated charge applied');
   } else {
     closeManagePlan();
     showToast('⏱ Downgrade to ' + selectedNewPlan + ' scheduled for end of billing period');
@@ -1373,7 +1373,7 @@ function showUpgradeBanner(limitType, currentCap) {
 
   // Tailor the note + button to the situation. An existing paying listing gets
   // an immediate prorated charge via Stripe; a new listing simply pays the new
-  // plan's price at checkout — telling a not-yet-paying host they'll be
+  // plan's price at checkout - telling a not-yet-paying host they'll be
   // "charged the prorated difference" would be wrong.
   var editingNow = currentEditingListingId
     ? listings.find(function(l) { return l.id === currentEditingListingId; })
@@ -1416,7 +1416,7 @@ function confirmUpgrade() {
   var alreadySubscribed = !!(editing && editing.stripeSubscriptionId);
 
   if (alreadySubscribed) {
-    // Already paying — they can't "checkout" again. Jump to the Payment step,
+    // Already paying - they can't "checkout" again. Jump to the Payment step,
     // which for a subscribed listing shows the subscription panel, and kick
     // off the real prorated upgrade there (charges immediately via Stripe).
     activePlan = targetPlan; // so the UI caps update once the change lands
@@ -1436,7 +1436,7 @@ function confirmUpgrade() {
     return;
   }
 
-  // New listing — no charge yet. Switch the plan and let them keep editing;
+  // New listing - no charge yet. Switch the plan and let them keep editing;
   // they'll pay the new plan's price (incl. GST) when they reach Payment.
   activePlan = targetPlan;
   document.getElementById('modal-plan-tag').textContent = ((typeof venlyPlanLabel === 'function') ? venlyPlanLabel(activePlan) : activePlan) + ' Plan';
@@ -1445,7 +1445,7 @@ function confirmUpgrade() {
   updateDraftPlanControl();
   renderPhotoGrid();
   renderFeatures();
-  showToast('⚡ Switched to ' + activePlan + ' — keep adding your listing');
+  showToast('⚡ Switched to ' + activePlan + ' - keep adding your listing');
 }
 
 // Shows a clearer label for venues the admin set up on a host's behalf
@@ -1531,7 +1531,7 @@ function renderRowPrimaryAction(l, i) {
       '</button>';
   }
   if (isInGracePeriod(l)) {
-    return '<button class="icon-btn" title="Resume subscription — keep this listing live" style="color:#0a7d3c" onclick="resumeSubscription(' + i + ')">' +
+    return '<button class="icon-btn" title="Resume subscription - keep this listing live" style="color:#0a7d3c" onclick="resumeSubscription(' + i + ')">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.36 2.64L3 8"/><polyline points="3 3 3 8 8 8"/></svg>' +
       '</button>';
   }
@@ -1544,7 +1544,7 @@ function renderRowPrimaryAction(l, i) {
     // Live but no Stripe subscription (free Basic, admin-published, or pre-dates
     // the subscription id column). Nothing to cancel - just take it down. Uses
     // the same circle-X icon as Cancel subscription so the two read consistently.
-    return '<button class="icon-btn" title="Unlist — take this listing down" onclick="unlistListing(' + i + ')">' +
+    return '<button class="icon-btn" title="Unlist - take this listing down" onclick="unlistListing(' + i + ')">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>' +
       '</button>';
   }
@@ -1728,7 +1728,7 @@ function cancelSubscription(i) {
 
   // Option A - schedule cancellation, stay live until the period boundary.
   graceBtn.onclick = function() {
-    showConfirmStep('Cancel subscription — stay live until your period ends?', async function() {
+    showConfirmStep('Cancel subscription - stay live until your period ends?', async function() {
       try {
         var res = await callStripeFn('cancel_subscription', { venueId: listing.id });
         var end = (res && res.currentPeriodEnd) || listing.currentPeriodEnd;
@@ -1737,13 +1737,13 @@ function cancelSubscription(i) {
         if (typeof venlyInvalidateCache === 'function') venlyInvalidateCache();
         buildTable();
         showToast(end
-          ? 'Subscription cancelled — your listing stays live until ' +
+          ? 'Subscription cancelled - your listing stays live until ' +
             new Date(end).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long' })
-          : 'Subscription cancelled — your listing stays live until the end of your paid period');
+          : 'Subscription cancelled - your listing stays live until the end of your paid period');
         setTimeout(function() { loadUserListings(); }, 2500);
       } catch (e) {
         console.error('cancel_subscription failed:', e);
-        showToast('Could not cancel — please try again');
+        showToast('Could not cancel - please try again');
       }
     });
   };
@@ -1758,11 +1758,11 @@ function cancelSubscription(i) {
         listing.currentPeriodEnd = null;
         if (typeof venlyInvalidateCache === 'function') venlyInvalidateCache();
         buildTable();
-        showToast('Listing removed — it\'s saved as a draft');
+        showToast('Listing removed - it\'s saved as a draft');
         setTimeout(function() { loadUserListings(); }, 2500);
       } catch (e) {
         console.error('unlist_now failed:', e);
-        showToast('Could not remove — please try again');
+        showToast('Could not remove - please try again');
       }
     });
   };
@@ -1779,11 +1779,11 @@ async function resumeSubscription(i) {
     listing.status = 'live';
     buildTable();
 
-    showToast('Subscription resumed — your listing stays live');
+    showToast('Subscription resumed - your listing stays live');
     setTimeout(function() { loadUserListings(); }, 2500);
   } catch (e) {
     console.error('resume_subscription failed:', e);
-    showToast(e.message || 'Could not resume — please try again');
+    showToast(e.message || 'Could not resume - please try again');
   }
 }
 
@@ -1798,7 +1798,7 @@ async function openBillingPortal(i) {
     if (data && data.url) window.location.href = data.url;
   } catch (e) {
     console.error('billing_portal failed:', e);
-    showToast('Could not open billing — please try again');
+    showToast('Could not open billing - please try again');
   }
 }
 
@@ -1842,7 +1842,7 @@ function unlistListing(i) {
   document.getElementById('cancel-sub-name').textContent = listing.name || 'this venue';
   document.getElementById('cancel-sub-title').textContent = 'Unlist this venue';
 
-  // Hide every option/explanatory element — a free listing has no choices to
+  // Hide every option/explanatory element - a free listing has no choices to
   // weigh, so the modal opens directly on the confirm panel.
   document.getElementById('cancel-sub-grace').style.display = 'none';
   document.getElementById('cancel-sub-now').style.display = 'none';
@@ -1893,12 +1893,12 @@ function unlistListing(i) {
     close();
     try {
       if (hasSubscription(listing)) {
-        // Live but with a (non-active) Stripe sub id — let the backend tidy up.
+        // Live but with a (non-active) Stripe sub id - let the backend tidy up.
         await callStripeFn('unlist_now', { venueId: listing.id });
       } else if (SUPABASE_READY) {
         // Free listing: no Stripe involved, just draft it directly.
         var upd = await sb.from('venues').update({ is_live: false }).eq('id', listing.id);
-        if (upd.error) { showToast('Could not unlist — please try again'); return; }
+        if (upd.error) { showToast('Could not unlist - please try again'); return; }
       }
 
       // Optimistic update: live -> draft, immediately.
@@ -1909,11 +1909,11 @@ function unlistListing(i) {
       if (typeof venlyInvalidateCache === 'function') venlyInvalidateCache();
       buildTable();
 
-      showToast('Listing removed — it\'s saved as a draft');
+      showToast('Listing removed - it\'s saved as a draft');
       setTimeout(function() { loadUserListings(); }, 2500);
     } catch (e) {
       console.error('unlist failed:', e);
-      showToast('Could not remove — please try again');
+      showToast('Could not remove - please try again');
     }
   };
 }
@@ -1998,7 +1998,7 @@ async function loadSubscriptionPanel(listing) {
         '</span></div>' +
         (endingSoon
           ? '<div style="font-size:12px;color:#a06000;margin-top:7px;line-height:1.5">' +
-              'Your discount ends before your next payment — you\'ll be charged $' +
+              'Your discount ends before your next payment - you\'ll be charged $' +
               (info.amount * GST).toFixed(2) + ' (incl. GST) on ' +
               pEnd.toLocaleDateString('en-NZ', { day: 'numeric', month: 'long' }) + '.</div>'
           : '');
@@ -2012,7 +2012,7 @@ async function loadSubscriptionPanel(listing) {
 
     document.getElementById('sub-next-date').textContent = info.currentPeriodEnd
       ? new Date(info.currentPeriodEnd).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' })
-      : '—';
+      : '-';
 
     // If the subscription is cancelling, there's no "next payment" - say so.
     if (info.cancelAtPeriodEnd) {
@@ -2103,17 +2103,17 @@ async function loadSubscriptionPanel(listing) {
 
 // Switch a paid listing down to the FREE Basic plan. This cancels the paid
 // Stripe subscription (at the end of the period they've already paid for) and
-// sets the venue to Basic — the listing STAYS LIVE the whole time, just on the
+// sets the venue to Basic - the listing STAYS LIVE the whole time, just on the
 // free tier with Basic limits. No refund, no immediate unlist.
 async function downgradeToFree(targetPlanName) {
   var listing = _subPanelVenue;
-  if (!listing) { showToast('Could not find this listing — please reopen.'); return; }
+  if (!listing) { showToast('Could not find this listing - please reopen.'); return; }
 
   var ok = await showPlanChangeConfirm({
     direction: 'downgrade',
     planName: 'Basic (Free)',
     body: 'Your listing stays live, but moves to the free Basic plan (up to 4 ' +
-          'photos, 6 features). Your paid subscription will be cancelled — you ' +
+          'photos, 6 features). Your paid subscription will be cancelled - you ' +
           'won\'t be charged again, and you keep what you\'ve already paid for ' +
           'until the end of this period.'
   });
@@ -2121,7 +2121,7 @@ async function downgradeToFree(targetPlanName) {
 
   try {
     // 1. Cancel the paid subscription in Stripe (grace: stays paid through the
-    //    current period, no new charge). Best-effort — if there's no live sub
+    //    current period, no new charge). Best-effort - if there's no live sub
     //    the function just no-ops.
     try { await callStripeFn('cancel_subscription', { venueId: listing.id }); }
     catch (e) { console.warn('downgradeToFree: cancel_subscription returned an error (continuing):', e); }
@@ -2132,7 +2132,7 @@ async function downgradeToFree(targetPlanName) {
       var upd = await sb.from('venues')
         .update({ plan: 'Basic', is_live: true, subscription_status: 'active' })
         .eq('id', listing.id);
-      if (upd.error) { showToast('Could not switch to Free — please try again.'); return; }
+      if (upd.error) { showToast('Could not switch to Free - please try again.'); return; }
     }
 
     listing.plan = 'Basic';
@@ -2141,7 +2141,7 @@ async function downgradeToFree(targetPlanName) {
 
     // Close the editor modal (which holds the subscription panel) and refresh.
     if (typeof closeModal === 'function') closeModal();
-    showToast('Switched to Free — your listing stays live on the Basic plan.');
+    showToast('Switched to Free - your listing stays live on the Basic plan.');
     await loadUserListings();
   } catch (e) {
     console.error('downgradeToFree failed:', e);
@@ -2250,7 +2250,7 @@ async function changePlan(planName, newPriceId, direction, monthly) {
                      ', so this is the full price from then on.</div>'
                  : '') +
                '<div style="color:var(--text-muted);font-size:12px;margin-top:9px;line-height:1.5">' +
-                 'Includes 15% GST. Estimate only — Stripe works out the exact ' +
+                 'Includes 15% GST. Estimate only - Stripe works out the exact ' +
                  'prorated amount, including any discount on your account.</div>';
     }
   } else if (currentAmount != null) {
@@ -2293,11 +2293,11 @@ async function changePlan(planName, newPriceId, direction, monthly) {
     });
 
     if (res && res.applied === 'immediately') {
-      showToast('Upgraded to ' + planName + ' — active now');
+      showToast('Upgraded to ' + planName + ' - active now');
       _subPanelVenue.plan = planName;
       activePlan = planName;
     } else {
-      showToast('Change scheduled — ' + planName + ' starts ' +
+      showToast('Change scheduled - ' + planName + ' starts ' +
         (res && res.startsAt
           ? new Date(res.startsAt).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long' })
           : 'at the end of this period'));
@@ -2307,7 +2307,7 @@ async function changePlan(planName, newPriceId, direction, monthly) {
     setTimeout(function() { loadUserListings(); }, 2500);
   } catch (e) {
     console.error('change_plan failed:', e);
-    showToast(e.message || 'Could not change plan — please try again');
+    showToast(e.message || 'Could not change plan - please try again');
   }
 }
 
@@ -2315,11 +2315,11 @@ async function cancelPlanChange() {
   if (!_subPanelVenue) return;
   try {
     await callStripeFn('cancel_plan_change', { venueId: _subPanelVenue.id });
-    showToast('Scheduled change cancelled — staying on your current plan');
+    showToast('Scheduled change cancelled - staying on your current plan');
     await loadSubscriptionPanel(_subPanelVenue);
   } catch (e) {
     console.error('cancel_plan_change failed:', e);
-    showToast('Could not cancel the change — please try again');
+    showToast('Could not cancel the change - please try again');
   }
 }
 
@@ -2333,7 +2333,7 @@ async function openBillingPortalForEditing() {
     if (data && data.url) window.location.href = data.url;
   } catch (e) {
     console.error('billing_portal failed:', e);
-    showToast('Could not open billing — please try again');
+    showToast('Could not open billing - please try again');
   }
 }
 
@@ -2435,7 +2435,7 @@ function confirmDraftPlanChange() {
   // If moving to a smaller plan, trim selections down to the new caps so the
   // host never has more selected than they're paying for. They can reselect
   // within the new limit. (Photos are handled by renderPhotoGrid, which keeps
-  // the data but only shows up to the cap — but features/event types are a
+  // the data but only shows up to the cap - but features/event types are a
   // hard deselect here, per how hosts expect a downgrade to work.)
   if (selectedFeatures.length > newCaps.features) {
     selectedFeatures = selectedFeatures.slice(0, newCaps.features);
@@ -2477,7 +2477,7 @@ function deleteListing(i) {
       var { error } = await sb.from('venues').delete().eq('id', listing.id);
       if (error) {
         console.error('Delete failed:', error);
-        showToast('Could not delete — please try again');
+        showToast('Could not delete - please try again');
         return;
       }
     }
@@ -2497,11 +2497,11 @@ function deleteListing(i) {
 // Opens the venue's real page in the same tab. The page itself renders
 // straight from the venue's stored data regardless of live/draft status,
 // so this doubles as an accurate "what it will look like" preview for
-// drafts — no separate preview mode needed, it's the same page either way.
+// drafts - no separate preview mode needed, it's the same page either way.
 function previewListing(i) {
   var listing = listings[i];
   if (!listing || !listing.id) {
-    showToast('Unable to preview — listing has no id yet');
+    showToast('Unable to preview - listing has no id yet');
     return;
   }
   window.location.href = 'venly-venue.html?id=' + encodeURIComponent(listing.id);
@@ -2530,7 +2530,7 @@ function openEditListing(i) {
   // Update the draft/save button label based on live status
   var draftBtn = document.getElementById('btn-draft');
   if (draftBtn) {
-    // Always reset to a clean, enabled state on open — guards against a button
+    // Always reset to a clean, enabled state on open - guards against a button
     // left disabled/"Saving…" by an earlier save.
     draftBtn.disabled = false;
     draftBtn.style.opacity = '';
@@ -2540,7 +2540,7 @@ function openEditListing(i) {
   _saveInProgress = false;
 
   // openModal() already resets photos/features/event types to empty and
-  // populates region options — now load the real saved values on top.
+  // populates region options - now load the real saved values on top.
   document.getElementById('v-title').value = (venue && venue.name) || listing.name || '';
   document.getElementById('v-type').value = listing.type;
   document.getElementById('v-address').value = (venue && venue.address) || '';
@@ -2607,7 +2607,7 @@ function openModal() {
   document.getElementById('modal-plan-tag').textContent = ((typeof venlyPlanLabel === 'function') ? venlyPlanLabel(activePlan) : activePlan) + ' Plan';
   document.getElementById('modal-type-tag').textContent = activeType;
   updateDraftPlanControl();
-  // Set and lock the type dropdown — the user already chose this on the
+  // Set and lock the type dropdown - the user already chose this on the
   // listing fees page, and a venue's type can never change afterwards (the
   // Stripe price is tied to it).
   var typeDropdown = document.getElementById('v-type');
@@ -2617,7 +2617,7 @@ function openModal() {
   typeDropdown.style.cursor = 'not-allowed';
 
   // When EDITING an existing listing, hide the field entirely rather than
-  // showing a greyed-out control the host can't use — the type is already
+  // showing a greyed-out control the host can't use - the type is already
   // displayed in the header tag above. The <select> itself stays in the DOM
   // (just hidden) because several places read its .value; removing it would
   // make all of them fall back to activeType instead.
@@ -2643,7 +2643,7 @@ function openModal() {
 
   // Safety net: if the modal is opened before the filters have arrived, the
   // dropdowns and feature/event-type lists would render empty. Fetch them and
-  // redraw. Cheap — venlyBootstrapFilters() is a single row lookup, and this
+  // redraw. Cheap - venlyBootstrapFilters() is a single row lookup, and this
   // only fires when they're genuinely missing.
   (function ensureFiltersLoaded() {
     if (typeof getVenlyFilters !== 'function' || typeof venlyBootstrapFilters !== 'function') return;
@@ -2799,7 +2799,7 @@ function updateStepUI() {
     // Existing subscriber -> manage their subscription. New listing -> checkout.
     // We decide on whether this venue already has an ACTIVE Stripe subscription.
     // A venue with a stripeSubscriptionId but status='cancelled' (immediate cancel)
-    // has no live sub in Stripe — show checkout so they can re-list.
+    // has no live sub in Stripe - show checkout so they can re-list.
     var editing = currentEditingListingId
       ? listings.find(function(l) { return l.id === currentEditingListingId; })
       : null;
@@ -2812,7 +2812,7 @@ function updateStepUI() {
     var planInfoNow = getCurrentPlanInfo();
     var isFreePlan = !alreadySubscribed && !!(planInfoNow && planInfoNow.free);
     // Is this a free listing that's ALREADY live? Then there's nothing to
-    // publish — editing it just saves changes.
+    // publish - editing it just saves changes.
     var freeAlreadyLive = isFreePlan && !!(editing && editing.status === 'live');
 
     document.getElementById('sub-manage-panel').style.display = alreadySubscribed ? '' : 'none';
@@ -2833,14 +2833,14 @@ function updateStepUI() {
       if (fpBtn) {
         fpBtn.disabled = false;
         if (freeAlreadyLive) {
-          // Already live — this button just saves edits, doesn't "publish".
+          // Already live - this button just saves edits, doesn't "publish".
           fpBtn.textContent = 'Save changes';
           fpBtn.setAttribute('onclick', 'saveFreeEdits()');
           if (fpTitle) fpTitle.textContent = 'Your listing is live';
-          if (fpDesc) fpDesc.textContent = 'This free Basic listing is already live. Make your changes above and save — it stays live on the free plan.';
+          if (fpDesc) fpDesc.textContent = 'This free Basic listing is already live. Make your changes above and save - it stays live on the free plan.';
           if (fpUpgrade) fpUpgrade.style.display = 'flex'; // offer the upgrade
         } else {
-          fpBtn.textContent = 'Publish my listing — Free';
+          fpBtn.textContent = 'Publish my listing - Free';
           fpBtn.setAttribute('onclick', 'publishFree()');
           if (fpTitle) fpTitle.textContent = 'Publish your free listing';
           if (fpDesc) fpDesc.textContent = 'Your listing goes live straight away with up to 4 photos and 6 features. You can upgrade to Premium any time for homepage features, more photos and the Premium highlight.';
@@ -2885,7 +2885,7 @@ function flagRequiredField(inputId, evtName) {
   // Clear on the next edit. 'change' for selects, 'input' for text fields.
   var clear = function() {
     var v = (el.value || '').trim();
-    if (!v) return; // still empty — keep the flag
+    if (!v) return; // still empty - keep the flag
     clearRequiredField(inputId);
     el.removeEventListener(evtName || 'input', clear);
   };
@@ -2989,7 +2989,7 @@ function prevStep() {
   if (currentStep > 1) { currentStep--; updateStepUI(); }
 }
 
-// Shows what email enquiries will go to — either what's typed, or (if left
+// Shows what email enquiries will go to - either what's typed, or (if left
 // blank) the email the host originally signed up with.
 function updateHostEnquiryNote() {
   const note = document.getElementById('h-enquiry-note');
@@ -3005,14 +3005,14 @@ function updateHostEnquiryNote() {
   }
 }
 
-// Shared by both "Save as draft" and "Pay & publish" — the only difference
+// Shared by both "Save as draft" and "Pay & publish" - the only difference
 // between them is whether isLive ends up true or false. This writes a real
 // record to the same venly_venues storage the admin reads/writes, in the
 // exact same shape, so it shows up in the admin's Venues table and (once
 // live) on the public venue page.
 // Set to true ONLY by the payment flow (handlePayment) right before it saves,
 // so a plan UPGRADE to a paid tier can be written. Any other save of a live
-// listing must NOT be able to change the plan onto a paid tier — otherwise a
+// listing must NOT be able to change the plan onto a paid tier - otherwise a
 // host could pick Premium in the editor and "Save changes" into it for free.
 var _allowPaidPlanChange = false;
 
@@ -3032,13 +3032,13 @@ async function saveListing(isLive, silent) {
   var _planToWrite = activePlan;
   if (_editingNow && _editingNow.status === 'live' && !_targetFree && !_allowPaidPlanChange) {
     // Block a free-to-paid (or any paid) plan change sneaking through a plain
-    // save on a live listing — revert to the stored plan.
+    // save on a live listing - revert to the stored plan.
     _planToWrite = _storedPlan;
   }
 
   // Enforce the caps of the plan we're ACTUALLY writing. Clicking "Upgrade" in
   // the over-cap prompt loosens the in-editor caps (activePlan becomes Premium)
-  // so the host can pick more features — but if they never pay, _planToWrite
+  // so the host can pick more features - but if they never pay, _planToWrite
   // falls back to the free/stored plan above. Without this clamp they'd save
   // Premium-count features/event-types/photos onto a free Basic listing. Clamp
   // to the written plan's caps so a free listing can never exceed free limits.
@@ -3047,10 +3047,10 @@ async function saveListing(isLive, silent) {
   var _eventTypesToWrite = selectedEventTypes.slice(0, _writeCaps.eventTypes);
   var _photosToWrite = getOrderedPhotos().slice(0, _writeCaps.photos);
 
-  // Don't save while a photo is still uploading to Storage — the slot holds a
+  // Don't save while a photo is still uploading to Storage - the slot holds a
   // '__uploading__' placeholder that must resolve to a real URL first.
   if (photoDataUrls.indexOf('__uploading__') !== -1) {
-    showToast('Please wait — photos are still uploading');
+    showToast('Please wait - photos are still uploading');
     return;
   }
 
@@ -3082,7 +3082,7 @@ async function saveListing(isLive, silent) {
       features: _featuresToWrite,
       eventTypes: _eventTypesToWrite,
     });
-    if (!saved) { showToast('Could not save — please try again'); return null; }
+    if (!saved) { showToast('Could not save - please try again'); return null; }
     if (typeof venlyInvalidateCache === 'function') venlyInvalidateCache();
     await loadUserListings();
     // silent = true when called from handlePayment(): keep the modal open and
@@ -3096,8 +3096,8 @@ async function saveListing(isLive, silent) {
       closeModal();
       showToast(
         isLive
-          ? (wasAlreadyLive ? '✓ Changes saved — your listing is updated' : '🎉 Your listing is now live!')
-          : '✓ Saved as draft — you can publish it anytime'
+          ? (wasAlreadyLive ? '✓ Changes saved - your listing is updated' : '🎉 Your listing is now live!')
+          : '✓ Saved as draft - you can publish it anytime'
       );
       switchToPanel('listings');
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -3115,7 +3115,7 @@ async function saveListing(isLive, silent) {
   if (!user) { showToast('Please log in to save a listing'); return; }
 
   if (typeof getAllVenues !== 'function' || typeof saveAllVenues !== 'function') {
-    showToast('Could not save — please refresh and try again');
+    showToast('Could not save - please refresh and try again');
     return;
   }
 
@@ -3183,8 +3183,8 @@ async function saveListing(isLive, silent) {
   closeModal();
   showToast(
     isLive
-      ? (wasAlreadyLiveDemo ? '✓ Changes saved — your listing is updated' : '🎉 Your listing is now live!')
-      : '✓ Saved as draft — you can publish it anytime'
+      ? (wasAlreadyLiveDemo ? '✓ Changes saved - your listing is updated' : '🎉 Your listing is now live!')
+      : '✓ Saved as draft - you can publish it anytime'
   );
   switchToPanel('listings');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -3196,7 +3196,7 @@ var _saveInProgress = false;
 async function saveDraft() {
   // Guard against double-clicks / overlapping saves. Without this, clicking
   // again while a save's async calls (getCurrentUser, the update, then
-  // loadUserListings) are still resolving fired a second racing request — one
+  // loadUserListings) are still resolving fired a second racing request - one
   // could error or return stale data, so the save "didn't work" until a retry.
   if (_saveInProgress) return;
   _saveInProgress = true;
@@ -3206,7 +3206,7 @@ async function saveDraft() {
   if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; btn.style.cursor = 'wait'; btn.textContent = 'Saving…'; }
 
   try {
-    // When editing a live listing "Save changes" keeps it live — don't demote to draft
+    // When editing a live listing "Save changes" keeps it live - don't demote to draft
     if (_isEditingLive && currentEditingListingId) {
       await saveListing(true);
     } else {
@@ -3214,12 +3214,12 @@ async function saveDraft() {
     }
   } catch (e) {
     console.error('saveDraft failed:', e);
-    showToast('Could not save — please try again');
+    showToast('Could not save - please try again');
   } finally {
     _saveInProgress = false;
     // Always restore the button. The modal usually closes on a successful
     // save, but the button element persists and is reused next time the modal
-    // opens — so if we skip the reset here it stays stuck on "Saving…" and
+    // opens - so if we skip the reset here it stays stuck on "Saving…" and
     // disabled forever. (Previously this only reset when the modal was still
     // open, which is exactly the case that DIDN'T need it.)
     if (btn) {
@@ -3278,7 +3278,7 @@ function getCurrentPlanInfo() {
 }
 
 // Recalculate the total with any applied discount and repaint the summary
-var GST_RATE = 0.15; // NZ GST — prices are GST-exclusive, so this is added on top
+var GST_RATE = 0.15; // NZ GST - prices are GST-exclusive, so this is added on top
 
 function refreshPaymentTotals() {
   var planInfo = getCurrentPlanInfo();
@@ -3298,7 +3298,7 @@ function refreshPaymentTotals() {
   }
 
   // GST is charged on the discounted amount, matching how Stripe applies a
-  // tax rate — tax comes after the coupon, not before.
+  // tax rate - tax comes after the coupon, not before.
   var gst = subtotal * GST_RATE;
   var total = subtotal + gst;
 
@@ -3395,7 +3395,7 @@ function removeCoupon() {
 
 // ---- Publish free (Basic) ----
 // Free listings skip Stripe entirely: save the venue, mark it live with the
-// Basic plan, and promote the host — no subscription, no card.
+// Basic plan, and promote the host - no subscription, no card.
 async function publishFree() {
   var btn = document.getElementById('btn-free-publish');
   var errEl = document.getElementById('free-publish-error');
@@ -3410,7 +3410,7 @@ async function publishFree() {
   // Save the listing first (silent: keep the modal open, no draft toast).
   var saved = await saveListing(false, true);
   if (!saved) {
-    if (btn) { btn.disabled = false; btn.textContent = 'Publish my listing — Free'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Publish my listing - Free'; }
     return;
   }
   var venueIdStr = (typeof saved === 'object' && saved.id) ? saved.id : saved;
@@ -3419,13 +3419,13 @@ async function publishFree() {
   try {
     if (SUPABASE_READY) {
       // Free listings reuse 'active' so they show everywhere a live listing
-      // does. No stripe_subscription_id — there is no subscription.
+      // does. No stripe_subscription_id - there is no subscription.
       var upd = await sb.from('venues')
         .update({ plan: 'Basic', is_live: true, subscription_status: 'active' })
         .eq('id', venueIdStr);
       if (upd.error) {
-        if (errEl) errEl.textContent = 'Could not publish — please try again.';
-        if (btn) { btn.disabled = false; btn.textContent = 'Publish my listing — Free'; }
+        if (errEl) errEl.textContent = 'Could not publish - please try again.';
+        if (btn) { btn.disabled = false; btn.textContent = 'Publish my listing - Free'; }
         return;
       }
     }
@@ -3444,7 +3444,7 @@ async function publishFree() {
   } catch (e) {
     console.error('publishFree failed:', e);
     if (errEl) errEl.textContent = 'Something went wrong. Please try again.';
-    if (btn) { btn.disabled = false; btn.textContent = 'Publish my listing — Free'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Publish my listing - Free'; }
   }
 }
 
@@ -3453,7 +3453,7 @@ async function publishFree() {
 // Premium subscription. The listing stays live throughout.
 function upgradeFreeToPremium() {
   // Move the in-editor plan to Premium (same trims as a normal plan change, so
-  // nothing is selected beyond the new caps — Premium's caps are larger, so in
+  // nothing is selected beyond the new caps - Premium's caps are larger, so in
   // practice nothing gets trimmed going up).
   var newCaps = planCaps['Premium'];
   if (newCaps) {
@@ -3473,10 +3473,10 @@ function upgradeFreeToPremium() {
   // Re-render step 4: now that the plan is Premium (not free), updateStepUI
   // will show the card/checkout panel instead of the free-publish panel.
   updateStepUI();
-  showToast('Switched to Premium — complete payment to upgrade.');
+  showToast('Switched to Premium - complete payment to upgrade.');
 }
 
-// Save edits to a free listing that's ALREADY live — just persist the changes
+// Save edits to a free listing that's ALREADY live - just persist the changes
 // (it stays live on Basic), no re-publish, no Stripe.
 async function saveFreeEdits() {
   var btn = document.getElementById('btn-free-publish');
@@ -3492,7 +3492,7 @@ async function saveFreeEdits() {
   if (typeof venlyInvalidateCache === 'function') venlyInvalidateCache();
   await loadUserListings();
   closeModal();
-  showToast('Changes saved — your listing stays live.');
+  showToast('Changes saved - your listing stays live.');
   switchToPanel('listings');
 }
 
@@ -3512,7 +3512,7 @@ async function handlePayment() {
   var errEl = document.getElementById('card-error');
   errEl.textContent = '';
 
-  // Work out whether this is a $0 charge (100% off) — no card needed then
+  // Work out whether this is a $0 charge (100% off) - no card needed then
   var total = planInfo.monthly;
   if (appliedCoupon) {
     if (appliedCoupon.percentOff) total = total - (total * appliedCoupon.percentOff / 100);
@@ -3522,7 +3522,7 @@ async function handlePayment() {
 
   if (!isFree) {
     if (!nameOnCard) { errEl.textContent = 'Please enter the name on the card'; return; }
-    if (!cardElement) { errEl.textContent = 'Card field not ready — please refresh and try again'; return; }
+    if (!cardElement) { errEl.textContent = 'Card field not ready - please refresh and try again'; return; }
   }
 
   var payBtn = document.getElementById('btn-pay');
@@ -3531,7 +3531,7 @@ async function handlePayment() {
   payBtnText.textContent = 'Processing...';
 
   // Save the listing first (silent: keeps the modal open, no "draft saved" toast).
-  // If editing an existing listing this UPDATES it — it never creates a copy.
+  // If editing an existing listing this UPDATES it - it never creates a copy.
   // This is the ONE place a paid-tier plan change is allowed to be written,
   // because it's gated behind the payment that happens below.
   _allowPaidPlanChange = true;
@@ -3674,7 +3674,7 @@ function renderPhotoGrid() {
     if (_hasPhoto) clearPhotosRequired();
   }
 
-  // IMPORTANT: never truncate photoDataUrls to the cap — that permanently
+  // IMPORTANT: never truncate photoDataUrls to the cap - that permanently
   // discards photos, so downgrading then upgrading lost them. photoDataUrls is
   // the SOURCE OF TRUTH and keeps every photo the host has added. The cap only
   // limits how many slots we DISPLAY. On upgrade the extra photos are still
@@ -3709,7 +3709,7 @@ function renderPhotoGrid() {
     // Photos in slots beyond the cap are over-limit: kept, but greyed with a
     // note so the host understands they won't show publicly until they upgrade.
     const overCap = i >= cap;
-    // Slot currently uploading to Storage — show a spinner placeholder.
+    // Slot currently uploading to Storage - show a spinner placeholder.
     if (url === '__uploading__') {
       return '<div class="photo-slot" id="photo-slot-' + i + '" style="display:flex;align-items:center;justify-content:center;pointer-events:none">'
         + '<div class="photo-uploading-spinner"></div>'
@@ -3800,7 +3800,7 @@ function setCoverPhoto(e, slot) {
   showToast('Cover photo updated');
 }
 
-// Returns the filled photos with the chosen cover moved to the front —
+// Returns the filled photos with the chosen cover moved to the front -
 // this is the order that actually gets saved against the listing.
 //
 // Safety net: if the grid is empty but the listing being edited DOES have
@@ -3834,7 +3834,7 @@ function updatePhotoCount() {
   const badge = document.getElementById('photo-count-badge');
   if (badge) {
     if (filled > cap) {
-      // Over cap after a downgrade — all kept, only `cap` shown publicly.
+      // Over cap after a downgrade - all kept, only `cap` shown publicly.
       badge.textContent = filled + ' saved · ' + cap + ' shown';
       badge.style.color = '#a06000';
     } else {
@@ -3986,13 +3986,13 @@ function handleFileUpload(e) {
   });
 
   if (!pairs.length) {
-    showToast('No empty photo slots — remove a photo first');
+    showToast('No empty photo slots - remove a photo first');
     e.target.value = '';
     return;
   }
 
   // Process each file with compression, then upload to Supabase Storage.
-  // We store the returned public URL (not base64) — this keeps the venues
+  // We store the returned public URL (not base64) - this keeps the venues
   // table tiny and makes every page load fast. Compression still runs first
   // so we upload a reasonably-sized image, not the raw multi-MB original.
   var remaining = pairs.length;
@@ -4001,7 +4001,7 @@ function handleFileUpload(e) {
     const reader = new FileReader();
     reader.onload = function(ev) {
       compressImageToBlob(ev.target.result, 1400, 0.82, function(blob) {
-        if (!blob) { // compression failed — skip this one
+        if (!blob) { // compression failed - skip this one
           remaining--;
           if (remaining === 0) finishUpload();
           return;
@@ -4027,7 +4027,7 @@ function handleFileUpload(e) {
   function finishUpload() {
     markDirty();
     renderPhotoGrid();
-    if (anyError) showToast('Some photos failed to upload — please try again');
+    if (anyError) showToast('Some photos failed to upload - please try again');
   }
 
   e.target.value = '';
@@ -4040,7 +4040,7 @@ function handleFileUpload(e) {
 // works correctly.
 async function uploadPhotoToStorage(blob, callback) {
   if (typeof sb === 'undefined' || !SUPABASE_READY) {
-    // No Supabase (demo mode) — fall back to base64 so the flow still works.
+    // No Supabase (demo mode) - fall back to base64 so the flow still works.
     var r = new FileReader();
     r.onload = function(e) { callback(e.target.result); };
     r.onerror = function() { callback(null); };
@@ -4054,7 +4054,7 @@ async function uploadPhotoToStorage(blob, callback) {
     var filename = uid + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 10) + '.jpg';
     var up = await sb.storage.from('venue-photos').upload(filename, blob, {
       contentType: 'image/jpeg',
-      cacheControl: '31536000', // 1 year — images are immutable once uploaded
+      cacheControl: '31536000', // 1 year - images are immutable once uploaded
       upsert: false,
     });
     if (up.error) {
@@ -4145,7 +4145,7 @@ function onPriceTypeChange() {
   markDirty();
 
   if (!type || !cfg || (!cfg.from && !cfg.showTo)) {
-    // No type, or "enquire" — no numeric fields. CLEAR them so a stale number
+    // No type, or "enquire" - no numeric fields. CLEAR them so a stale number
     // from a previous type isn't saved (e.g. switching hourly→enquire must not
     // leave price_from = 150 behind, which would then display as "$150/hr").
     row.style.display = 'none';
@@ -4232,7 +4232,7 @@ function tidyCapacity(el) {
 
 // ─── end capacity input ───────────────────────────────────────────────────
 // Ported from the admin dashboard, which already does this. The plain address
-// text can't place a map pin on the venue page — that needs lat/lng. As the
+// text can't place a map pin on the venue page - that needs lat/lng. As the
 // host types, we look the address up (NZ-filtered), they pick the right match,
 // and we store the coordinates in the hidden v-lat / v-lng fields, which then
 // save to the venue row and drive the mini-map on the public page.
@@ -4244,7 +4244,7 @@ function onDashAddressInput() {
   clearTimeout(_dashAddressTimer);
   markDirty();
 
-  // Any edit to the address invalidates the previously-picked pin — including
+  // Any edit to the address invalidates the previously-picked pin - including
   // clearing the field entirely. Do this BEFORE the length check, otherwise
   // deleting the address leaves a stale "✓ Map pin set" with no address.
   document.getElementById('v-lat').value = '';
@@ -4284,7 +4284,7 @@ async function searchDashAddress(query) {
     var res = await fetch(url, { headers: { 'Accept': 'application/json' } });
     var results = await res.json();
 
-    // The field changed while we were waiting — this response is stale, drop it.
+    // The field changed while we were waiting - this response is stale, drop it.
     if (addrEl.value.trim() !== query) return;
     _dashAddressResults = results;
 
@@ -4294,12 +4294,12 @@ async function searchDashAddress(query) {
     var keepTypedRow = '<div onclick="keepTypedDashAddress()" ' +
       'style="padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text-muted);display:flex;align-items:center;gap:8px" ' +
       'onmouseover="this.style.background=\'var(--red-light)\'" onmouseout="this.style.background=\'transparent\'">' +
-      '✏️ Use what I typed <span style="font-weight:400">— no map pin</span>' +
+      '✏️ Use what I typed <span style="font-weight:400">- no map pin</span>' +
     '</div>';
 
     if (!_dashAddressResults.length) {
       dropdown.innerHTML = keepTypedRow +
-        '<div style="padding:11px 14px;font-size:12px;color:var(--text-muted)">No map matches — your typed address will still be used.</div>';
+        '<div style="padding:11px 14px;font-size:12px;color:var(--text-muted)">No map matches - your typed address will still be used.</div>';
       dropdown.style.display = 'block';
       return;
     }
@@ -4317,7 +4317,7 @@ async function searchDashAddress(query) {
 
   } catch (e) {
     console.error('Address search error:', e);
-    dropdown.innerHTML = '<div style="padding:12px 14px;font-size:13px;color:var(--red)">Search failed — please try again</div>';
+    dropdown.innerHTML = '<div style="padding:12px 14px;font-size:13px;color:var(--red)">Search failed - please try again</div>';
     dropdown.style.display = 'block';
   }
 }
@@ -4444,7 +4444,7 @@ async function saveProfile() {
     showToast('Changes saved');
   } catch (e) {
     console.error('saveProfile failed:', e);
-    showToast('Could not save — please try again');
+    showToast('Could not save - please try again');
   } finally {
     _editMode = false;
     btn.disabled = false;
@@ -4476,10 +4476,10 @@ async function sendPasswordReset() {
       });
       if (error) throw error;
     }
-    showToast('Password reset email sent — check your inbox');
+    showToast('Password reset email sent - check your inbox');
   } catch (e) {
     console.error('sendPasswordReset failed:', e);
-    showToast('Could not send reset email — please try again');
+    showToast('Could not send reset email - please try again');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Change password';
@@ -4550,7 +4550,7 @@ async function loadUserProfile() {
     } catch (e2) {}
   }
 
-  // Hover hint — only visible and functional in edit mode
+  // Hover hint - only visible and functional in edit mode
   var pic = document.getElementById('profile-pic');
   var hint = document.getElementById('avatar-hover-hint');
   pic.addEventListener('mouseenter', function() { if (_editMode) hint.style.opacity = '1'; });
@@ -4571,7 +4571,7 @@ async function handleAvatarUpload(input) {
 
     // Upload to venue-photos bucket (reuse existing bucket)
     var { error: uploadErr } = await sb.storage.from('venue-photos').upload(filePath, file, { upsert: true });
-    if (uploadErr) { showToast('Upload failed — please try again'); console.error(uploadErr); return; }
+    if (uploadErr) { showToast('Upload failed - please try again'); console.error(uploadErr); return; }
 
     var { data: urlData } = sb.storage.from('venue-photos').getPublicUrl(filePath);
     var publicUrl = urlData.publicUrl + '?t=' + Date.now(); // cache-bust
@@ -4587,7 +4587,7 @@ async function handleAvatarUpload(input) {
     showToast('Profile photo updated');
   } catch (e) {
     console.error('Avatar upload failed:', e);
-    showToast('Upload failed — please try again');
+    showToast('Upload failed - please try again');
   }
 }
 
@@ -4654,11 +4654,11 @@ function loadUserListingsDemo() {
   if (!user || !user.email) return;
   if (typeof getAllVenues !== 'function') return; // venly-config.js not loaded
 
-  // getAllVenues() is shared with the admin — same seed data, same stored
-  // overrides — so "my listings" here always matches what the admin sees.
+  // getAllVenues() is shared with the admin - same seed data, same stored
+  // overrides - so "my listings" here always matches what the admin sees.
   const allVenues = getAllVenues();
 
-  // Match by the stable account id first — this is what actually survives a
+  // Match by the stable account id first - this is what actually survives a
   // host using a different display name per listing, or any small mismatch
   // in how their email was typed when the admin tagged the venue. Email match
   // is kept only as a fallback for older venue records saved before hostUserId existed.
@@ -4764,7 +4764,7 @@ async function loadFavourites() {
 
     var venueIds = favRes.data.map(function(f) { return f.venue_id; });
 
-    // Step 2: fetch the actual venue data — only live venues.
+    // Step 2: fetch the actual venue data - only live venues.
     // Deleted venues won't be in the table at all; drafts and unlisted ones
     // are excluded by the is_live filter so stale favourites silently hide.
     var venueRes = await sb.from('venues').select('*').in('id', venueIds).eq('is_live', true);
@@ -4834,13 +4834,13 @@ async function removeFavourite(venueId, btn) {
 }
 
 // ── Auth guard ──────────────────────────────────────────────────────
-// The dashboard is a signed-in-only page. If there's no valid session — e.g.
-// the user's session has expired/timed out since they last visited — we must
+// The dashboard is a signed-in-only page. If there's no valid session - e.g.
+// the user's session has expired/timed out since they last visited - we must
 // NOT sit here showing a blank profile (the old bug). Instead, sign them out
 // cleanly and send them to the login page. Only once a real session is
 // confirmed do we load the profile, listings and favourites.
 async function guardDashboardAuth() {
-  // In demo mode (no Supabase) there's nothing to guard — just load.
+  // In demo mode (no Supabase) there's nothing to guard - just load.
   if (typeof SUPABASE_READY === 'undefined' || !SUPABASE_READY) {
     loadUserProfile();
     loadUserListings();
@@ -4863,7 +4863,7 @@ async function guardDashboardAuth() {
     window.location.replace('venly-auth.html');
     return;
   }
-  // Valid session — safe to load the account.
+  // Valid session - safe to load the account.
   loadUserProfile();
   loadUserListings();
   loadFavourites();
@@ -4877,7 +4877,7 @@ guardDashboardAuth();
 // that the admin's Filters page manages.
 //
 // This page reads them through getVenlyFilters(), which serves an in-memory
-// cache — and on a live site that cache deliberately returns EMPTY arrays
+// cache - and on a live site that cache deliberately returns EMPTY arrays
 // rather than demo defaults when it hasn't loaded yet. Nothing else on this
 // page was populating it, so whether the dropdowns had any options came down
 // to timing. Fetch them explicitly, then re-populate anything already
@@ -4908,7 +4908,7 @@ guardDashboardAuth();
     var sessionId = params.get('session_id');
     window.history.replaceState({}, '', 'venly-dashboard.html');
 
-    // Verify the session actually paid before marking the venue live —
+    // Verify the session actually paid before marking the venue live -
     // don't trust the URL alone.
     (async function() {
       try {
@@ -4921,15 +4921,15 @@ guardDashboardAuth();
           await sb.from('venues')
             .update({ is_live: true, subscription_status: 'active' })
             .eq('id', venueId);
-          showToast('🎉 Payment successful — your listing is now live!');
+          showToast('🎉 Payment successful - your listing is now live!');
           await loadUserListings();
         } else {
-          showToast('Payment not completed — your listing is saved as a draft');
+          showToast('Payment not completed - your listing is saved as a draft');
           await loadUserListings();
         }
       } catch (e) {
         console.error('Could not verify payment:', e);
-        showToast('Could not confirm payment — please check your listing status');
+        showToast('Could not confirm payment - please check your listing status');
       }
     })();
     switchToPanel('listings');

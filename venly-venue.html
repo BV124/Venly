@@ -8,7 +8,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Venly – View Venue</title>
-<meta name="description" content="View venue details, photos, amenities and pricing. Send an enquiry directly to the host on Venly — New Zealand's venue marketplace." />
+<meta name="description" content="View venue details, photos, amenities and pricing. Send an enquiry directly to the host on Venly - New Zealand's venue marketplace." />
 <link rel="canonical" href="https://venly.co.nz/venly-venue.html" />
 <meta property="og:title" content="View Venue | Venly" />
 <meta property="og:description" content="View venue details, photos, amenities and pricing on Venly." />
@@ -64,7 +64,7 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 .gallery-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background 0.2s; }
 .gallery-main:hover .gallery-overlay, .gallery-thumb:hover .gallery-overlay { background: rgba(0,0,0,0.06); }
 
-/* Prominent "View all photos" button, bottom-right of the last thumb —
+/* Prominent "View all photos" button, bottom-right of the last thumb -
    reads as a clear call to action rather than a subtle count pill. */
 .gallery-viewall {
   position: absolute; bottom: 14px; right: 78px;
@@ -247,7 +247,7 @@ textarea { resize: none; min-height: 90px; }
 }
 
 /* ============================================================
-   MOBILE RESPONSIVE — covers all screen sizes
+   MOBILE RESPONSIVE - covers all screen sizes
    ============================================================ */
 
 /* Shared mobile nav */
@@ -275,11 +275,11 @@ textarea { resize: none; min-height: 90px; }
 }
 
 </style>
-  <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
+  <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Fire the single-venue fetch (full record, all photos) immediately from
-    // the URL id, before any other script parses — this is the one the page
+    // the URL id, before any other script parses - this is the one the page
     // actually renders, so it must not wait. Also pre-fire the list fetch for
     // the "other spaces" section.
     (function() {
@@ -402,13 +402,13 @@ textarea { resize: none; min-height: 90px; }
     </div>
   </div>
 
-  <!-- RIGHT — ENQUIRY CARD -->
+  <!-- RIGHT - ENQUIRY CARD -->
   <div class="enquiry-sticky">
     <div class="enquiry-card">
       <div id="enquiry-form">
         <div class="enquiry-price" id="enquiry-price-wrap">
           <div class="enquiry-price-label" id="enquiry-price-label">Starting from</div>
-          <div class="enquiry-price-val" id="enquiry-price-val">—</div>
+          <div class="enquiry-price-val" id="enquiry-price-val">-</div>
         </div>
         <div class="enquiry-divider"></div>
 
@@ -426,7 +426,7 @@ textarea { resize: none; min-height: 90px; }
         </div>
         <div class="form-group">
           <label class="form-label">Message</label>
-          <textarea id="eq-message" placeholder="Tell the host about your event — date, number of guests, type of event..."></textarea>
+          <textarea id="eq-message" placeholder="Tell the host about your event - date, number of guests, type of event..."></textarea>
         </div>
 
         <button class="btn-enquire" onclick="submitEnquiry()">
@@ -502,7 +502,7 @@ textarea { resize: none; min-height: 90px; }
 <div class="toast" id="toast"></div>
 
 <script>
-// photos/currentPhoto stay as the gallery's working state — populated from
+// photos/currentPhoto stay as the gallery's working state - populated from
 // the real venue's saved photos once loadVenue() runs, instead of a fixed list.
 let photos = [];
 let currentPhoto = 0;
@@ -562,7 +562,7 @@ function escapeHtmlVenue(str) {
 // name match for older links that only pass ?name=.
 //
 // Plan caps are applied HERE, at the single point every render path takes
-// its venue from — so the gallery, amenities grid and event-type chips are
+// its venue from - so the gallery, amenities grid and event-type chips are
 // all trimmed together. Capping is display-only: the database keeps every
 // photo and feature the host has ever added, so a downgrade hides content
 // rather than destroying it, and upgrading brings it all straight back.
@@ -577,7 +577,7 @@ async function findVenueFromUrl() {
     ? venlyApplyPlanCaps
     : function(v) { return v; };
 
-  // Preferred path: fetch the single full venue by id directly — this is the
+  // Preferred path: fetch the single full venue by id directly - this is the
   // fast, complete record (all photos, description, host contact). The early
   // fetch (see head script) already started this before config.js parsed.
   if (id && typeof venlyFetchVenueById === 'function') {
@@ -588,7 +588,7 @@ async function findVenueFromUrl() {
   // Fallback: wait for the full list to load, then look in the shared cache.
   // Covers name-based links and the case where the direct fetch returned
   // nothing. loadVenue() runs before venlyReady resolves, so the cache may
-  // still be empty on the direct path above — awaiting it here fixes that.
+  // still be empty on the direct path above - awaiting it here fixes that.
   if (window.venlyReady && typeof window.venlyReady.then === 'function') {
     try { await window.venlyReady; } catch(e) {}
   }
@@ -612,9 +612,9 @@ async function loadVenue() {
   if (!loadedVenue) {
     var fetchFailed = typeof venlyFetchFailed === 'function' && venlyFetchFailed('venues');
     if (fetchFailed && typeof venlyShowLoadError === 'function') {
-      venlyShowLoadError("This venue couldn't be loaded — please refresh the page, or try again shortly.");
+      venlyShowLoadError("This venue couldn't be loaded - please refresh the page, or try again shortly.");
     }
-    // No matching venue — show a clear not-found state rather than fake content
+    // No matching venue - show a clear not-found state rather than fake content
     document.getElementById('venue-title').textContent = fetchFailed ? "Couldn't load this venue" : 'Venue not found';
     document.getElementById('breadcrumb-current').textContent = fetchFailed ? 'Loading error' : 'Not found';
     document.getElementById('venue-desc').innerHTML = fetchFailed
@@ -632,7 +632,7 @@ async function loadVenue() {
 
   var v = loadedVenue;
 
-  // Count this page load as a view — including reloads, which are treated
+  // Count this page load as a view - including reloads, which are treated
   // as genuine new views the same as any first-time visit. A venue page
   // load counts both as a venue view (via hits) and a sitewide page view.
   if (typeof incrementVenueViews === 'function') {
@@ -670,7 +670,7 @@ async function loadVenue() {
   }
   // Always use the shared formatter. If it's somehow unavailable (a stale
   // cached venly-config.js), fall back to a NEUTRAL label rather than the old
-  // "/hr" assumption — a fixed price must never be shown as hourly.
+  // "/hr" assumption - a fixed price must never be shown as hourly.
   var priceLabel = '';
   if (typeof venlyFormatPrice === 'function') {
     priceLabel = venlyFormatPrice(v);
@@ -682,7 +682,7 @@ async function loadVenue() {
   }
   document.getElementById('meta-pills').innerHTML = pillsHtml;
 
-  // Amenities — generic checkmark icon since features are now admin-editable
+  // Amenities - generic checkmark icon since features are now admin-editable
   // and open-ended, rather than a fixed icon-per-feature map that would go
   // stale every time a new feature is added via the Filters page.
   var amenitiesSection = document.getElementById('amenities-section');
@@ -722,7 +722,7 @@ async function loadVenue() {
     document.getElementById('host-email-val').textContent = hostContactEmail;
   }
 
-  // Enquiry price box — shows the structured price (including "Free hire" and
+  // Enquiry price box - shows the structured price (including "Free hire" and
   // "Enquire for pricing") plus any free-text details. Resilient to a stale
   // venly-config.js: if the formatter is missing we build a neutral label from
   // the raw fields rather than hiding the price or assuming "/hr".
@@ -784,7 +784,7 @@ function setGalleryImg(imgEl, src, alt) {
   imgEl.onerror = function() { imgEl.classList.add('is-loaded'); }; // still reveal, don't leave it invisible
   imgEl.alt = alt || '';
   imgEl.src = src;
-  // If it's already complete (cached), onload may not fire — reveal now.
+  // If it's already complete (cached), onload may not fire - reveal now.
   if (imgEl.complete && imgEl.naturalWidth > 0) imgEl.classList.add('is-loaded');
 }
 
@@ -836,7 +836,7 @@ function renderGallery() {
     setGalleryImg(thumb2Img, photos[2], (loadedVenue ? loadedVenue.name : 'Venue') + ' photo 3');
   }
 
-  // "View all photos" button — always shown when there's more than one photo
+  // "View all photos" button - always shown when there's more than one photo
   // (so people know a gallery exists). Appends the extra count beyond the 3
   // visible when there are more.
   if (n > 1) {
@@ -865,7 +865,7 @@ function renderSimilarSpaces() {
 
   var others = all.filter(function(v) { return v.id !== currentId; });
 
-  // Shuffle each tier randomly so the same 3 don't always show —
+  // Shuffle each tier randomly so the same 3 don't always show -
   // hosts with 10 listings get varied exposure across page views.
   function shuffle(arr) {
     var a = arr.slice();
@@ -939,7 +939,7 @@ function renderSimilarSpaces() {
   }).join('');
 }
 
-// Load the main venue immediately from its own fast single-row fetch — don't
+// Load the main venue immediately from its own fast single-row fetch - don't
 // wait on venlyReady (which is the full list for "similar spaces"). The detail
 // content renders the instant the single venue arrives.
 var _venueLoaded = loadVenue();
@@ -1066,7 +1066,7 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
-// Swipe support for the lightbox on touch devices — swipe left for next,
+// Swipe support for the lightbox on touch devices - swipe left for next,
 // right for previous. A minimum horizontal distance avoids treating a tap
 // or a vertical scroll as a swipe.
 (function() {
@@ -1133,7 +1133,7 @@ async function submitEnquiry() {
   if (!msg) { showToast('Please add a message for the host'); return; }
 
   if (SUPABASE_READY) {
-    if (!loadedVenue) { showToast('Could not load this venue — please refresh and try again'); return; }
+    if (!loadedVenue) { showToast('Could not load this venue - please refresh and try again'); return; }
     var res = await sb.from('enquiries').insert({
       venue_id: loadedVenue.id,
       venue_name: loadedVenue.name,
@@ -1145,7 +1145,7 @@ async function submitEnquiry() {
       status: 'open'
     });
     if (res.error) {
-      showToast('Could not send your enquiry — please try again');
+      showToast('Could not send your enquiry - please try again');
       return;
     }
   } else if (loadedVenue) {
@@ -1168,7 +1168,7 @@ async function submitEnquiry() {
     localStorage.setItem('venly_enquiries', JSON.stringify(enquiries));
   }
 
-  // Only reached on success — both branches above return early on error
+  // Only reached on success - both branches above return early on error
   document.getElementById('enquiry-form').style.display = 'none';
   document.getElementById('enquiry-success').style.display = 'block';
   document.getElementById('enquiry-note').textContent = 'No commitment - the host will get back to you shortly.';

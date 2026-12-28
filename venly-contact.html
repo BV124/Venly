@@ -8,10 +8,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Contact Us | Venly</title>
-<meta name="description" content="Get in touch with the Venly team. Whether you have a question about listing your venue, finding a space, or anything else — we'd love to hear from you." />
+<meta name="description" content="Get in touch with the Venly team. Whether you have a question about listing your venue, finding a space, or anything else - we'd love to hear from you." />
 <link rel="canonical" href="https://venly.co.nz/venly-contact.html" />
 <meta property="og:title" content="Contact Us | Venly" />
-<meta property="og:description" content="Get in touch with the Venly team — we'd love to hear from you." />
+<meta property="og:description" content="Get in touch with the Venly team - we'd love to hear from you." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -139,7 +139,7 @@ textarea { min-height: 160px; }
 }
 
 /* ============================================================
-   MOBILE RESPONSIVE — covers all screen sizes
+   MOBILE RESPONSIVE - covers all screen sizes
    ============================================================ */
 
 /* Shared mobile nav */
@@ -167,7 +167,7 @@ textarea { min-height: 160px; }
 }
 
 </style>
-  <!-- VENLY SHARED — loads config, Supabase, nav & footer -->
+  <!-- VENLY SHARED - loads config, Supabase, nav & footer -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="venly-config.js?v=18"></script>
   <script src="venly-shared.js?v=7"></script>
@@ -179,7 +179,7 @@ textarea { min-height: 160px; }
 
 <div class="page-header">
   <h1>Contact Us<span style="color:var(--red)">.</span></h1>
-  <p>Can't find what you're looking for? Get in touch with the team at Venly — we're here to help and would love to hear from you.</p>
+  <p>Can't find what you're looking for? Get in touch with the team at Venly - we're here to help and would love to hear from you.</p>
 </div>
 
 <div class="contact-wrap">
@@ -250,7 +250,7 @@ textarea { min-height: 160px; }
           Is it free to search and enquire about spaces?
           <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer">Yes — browsing and sending enquiries is completely free.</div>
+        <div class="faq-answer">Yes - browsing and sending enquiries is completely free.</div>
       </div>
 
       <div class="faq-item">
@@ -266,7 +266,7 @@ textarea { min-height: 160px; }
           Can I visit a space before booking?
           <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer">That's between you and the host — most are happy to arrange a walkthrough first. Just mention it in your enquiry.</div>
+        <div class="faq-answer">That's between you and the host - most are happy to arrange a walkthrough first. Just mention it in your enquiry.</div>
       </div>
 
       <div class="faq-item">
@@ -290,7 +290,7 @@ textarea { min-height: 160px; }
           How do enquiries reach me as a host?
           <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer">Enquiries go straight to your email — no middleman, no delays. You can also view and manage them from your dashboard.</div>
+        <div class="faq-answer">Enquiries go straight to your email - no middleman, no delays. You can also view and manage them from your dashboard.</div>
       </div>
 
       <div class="faq-item">
@@ -298,7 +298,7 @@ textarea { min-height: 160px; }
           Can I list more than one space?
           <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-answer">Yes — you can list as many spaces as you like under one account. Each space gets its own listing page.</div>
+        <div class="faq-answer">Yes - you can list as many spaces as you like under one account. Each space gets its own listing page.</div>
       </div>
 
 
@@ -339,12 +339,12 @@ async function sendMessage() {
       name: name, email: email, subject: subject, message: message, status: 'open'
     });
     if (res.error) {
-      showToast('Could not send your message — please try again');
+      showToast('Could not send your message - please try again');
       return;
     }
   } else {
     // DEMO MODE: save to localStorage so the admin's Messages inbox can
-    // actually show it — same pattern as venue enquiries (venly-venue.html).
+    // actually show it - same pattern as venue enquiries (venly-venue.html).
     var messages = JSON.parse(localStorage.getItem('venly_contact_messages') || '[]');
     messages.unshift({
       id: 'msg-' + Date.now(),
