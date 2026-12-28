@@ -514,6 +514,44 @@ var FALLBACK_PHOTOS = [
   'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1400&q=85',
 ];
 
+// Venue descriptions are formatted text written by hosts, so they can't simply
+// be escaped. This keeps ordinary formatting and drops everything that could
+// run code: scripts, event handlers, embeds, unsafe links and page-covering
+// styles. (DOMParser documents are inert - nothing in them runs or loads.)
+function cleanDescriptionHtml(html) {
+  var KEEP = { P:1, BR:1, B:1, STRONG:1, I:1, EM:1, U:1, S:1, UL:1, OL:1, LI:1, DIV:1, SPAN:1, A:1, H1:1, H2:1, H3:1, H4:1, BLOCKQUOTE:1, HR:1 };
+  var DROP = { SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, SVG:1, MATH:1, TEMPLATE:1, NOSCRIPT:1, FORM:1, INPUT:1, BUTTON:1, TEXTAREA:1, SELECT:1, LINK:1, META:1, BASE:1, IMG:1, VIDEO:1, AUDIO:1, TITLE:1, XMP:1, PLAINTEXT:1, NOEMBED:1, NOFRAMES:1 };
+  var STYLES = ['text-align', 'font-weight', 'font-style', 'text-decoration'];
+  var src = new DOMParser().parseFromString('<body>' + String(html == null ? '' : html) + '</body>', 'text/html');
+  var out = document.implementation.createHTMLDocument('');
+  function copy(from, to) {
+    Array.prototype.forEach.call(from.childNodes, function(n) {
+      if (n.nodeType === 3) { to.appendChild(out.createTextNode(n.nodeValue)); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.nodeName.toUpperCase();
+      if (DROP[tag]) return;
+      if (!KEEP[tag] || n.namespaceURI !== 'http://www.w3.org/1999/xhtml') { copy(n, to); return; }
+      var el = out.createElement(tag);
+      STYLES.forEach(function(p) {
+        var val = n.style && n.style.getPropertyValue(p);
+        if (val && /^[a-z0-9 -]+$/i.test(val)) el.style.setProperty(p, val);
+      });
+      if (tag === 'A') {
+        var href = (n.getAttribute('href') || '').trim();
+        if (/^(https?:\/\/|mailto:|tel:)/i.test(href)) {
+          el.setAttribute('href', href);
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer nofollow');
+        }
+      }
+      copy(n, el);
+      to.appendChild(el);
+    });
+  }
+  copy(src.body, out.body);
+  return out.body.innerHTML;
+}
+
 function escapeHtmlVenue(str) {
   var div = document.createElement('div');
   div.textContent = str == null ? '' : String(str);
@@ -607,7 +645,7 @@ async function loadVenue() {
   document.title = 'Venly – ' + v.name;
   document.getElementById('venue-title').textContent = v.name || 'Untitled venue';
   document.getElementById('breadcrumb-current').textContent = v.name || 'Untitled venue';
-  document.getElementById('venue-desc').innerHTML = v.description || 'No description provided yet.';
+  document.getElementById('venue-desc').innerHTML = cleanDescriptionHtml(v.description) || 'No description provided yet.';
 
   // Reflect any previously-saved favourite state for this venue
   if (typeof isVenueFavourited === 'function' && isVenueFavourited(v.id)) {
