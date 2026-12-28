@@ -1236,6 +1236,8 @@ tbody tr:last-child td { border-bottom: none; }
           </button>
         </div>
 
+        <div id="venues-link-banner" style="display:none;background:#fdf0ef;border:1px solid #f5c4c0;border-radius:8px;padding:14px 16px;margin-bottom:16px;font-size:13px"></div>
+
         <table id="venues-table">
           <thead><tr><th>Venue name</th><th>Host</th><th>Type</th><th>Region</th><th>Plan</th><th>Status</th><th></th></tr></thead>
           <tbody id="venues-tbody"></tbody>
@@ -5755,8 +5757,10 @@ function toggleVenueEventType(name) {
 // regardless of status.
 // Resolve a venue's host for display by cross-referencing the accounts cache:
 // match by host_user_id first, then by host_email. If an account exists we show
-// it AND mark it linked, even when the venue row never stored the id — so linked
-// hosts stop showing "Awaiting signup". Returns { label, linked }.
+// it, but it only counts as LINKED when the venue has the account's id saved:
+// that id is what the host's own dashboard looks for. A matching email alone
+// comes back as linked:false with the account, so admin can offer to link it.
+// Returns { label, linked, account }.
 function resolveVenueHost(v) {
   var accounts = (typeof _adminUsersCache !== 'undefined' && _adminUsersCache) ? _adminUsersCache : [];
   if (v.hostUserId) {
@@ -5765,14 +5769,91 @@ function resolveVenueHost(v) {
     return { label: label, linked: true };
   }
   if (v.hostEmail) {
-    var byEmail = accounts.find(function(a) { return a.email && a.email.toLowerCase() === v.hostEmail.toLowerCase(); });
-    if (byEmail) return { label: byEmail.name || byEmail.email, linked: true };
+    var byEmail = accounts.find(function(a) { return normEmail(a.email) && normEmail(a.email) === normEmail(v.hostEmail); });
+    if (byEmail) return { label: byEmail.name || byEmail.email, linked: false, account: byEmail };
     return { label: v.hostName || v.hostEmail, linked: false };
   }
   return { label: v.hostName || '—', linked: false };
 }
 
+function normEmail(e) { return String(e || '').trim().toLowerCase(); }
+
+// Venues waiting to be linked to this account (same email, no account id yet).
+function unlinkedVenuesFor(account) {
+  return getAllVenues().filter(function(v) {
+    return !v.hostUserId && normEmail(v.hostEmail) && normEmail(v.hostEmail) === normEmail(account.email);
+  });
+}
+
+// Notice above the venues table when hosts have signed up but can't see their
+// venues yet. One line per host, whatever filters are on.
+function renderLinkBanner() {
+  var el = document.getElementById('venues-link-banner');
+  if (!el) return;
+  var seen = {}, rows = [];
+  getAllVenues().forEach(function(v) {
+    var info = resolveVenueHost(v);
+    if (info.linked || !info.account || seen[info.account.id]) return;
+    seen[info.account.id] = true;
+    var n = unlinkedVenuesFor(info.account).length;
+    rows.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0">' +
+      '<span><strong>' + escapeHtml(info.account.name || info.account.email) + '</strong> (' + escapeHtml(info.account.email) + ') - ' +
+      n + (n === 1 ? ' venue' : ' venues') + '</span>' +
+      '<button class="btn-sm btn-red" onclick="confirmLinkHost(\'' + info.account.id + '\')">Link now</button></div>');
+  });
+  el.style.display = rows.length ? 'block' : 'none';
+  el.innerHTML = rows.length
+    ? '<div style="font-weight:700;margin-bottom:4px">Signed up, but can\'t see their venues yet</div>' + rows.join('')
+    : '';
+}
+
+// Links every waiting venue with this account's email, after a check that it
+// really is the host: sign-ups don't prove they own the email they type.
+function confirmLinkHost(accountId) {
+  var account = (_adminUsersCache || []).find(function(a) { return String(a.id) === String(accountId); });
+  if (!account) { showToast('Account not found. Please refresh.'); return; }
+  var waiting = unlinkedVenuesFor(account);
+  if (!waiting.length) { showToast('Nothing left to link for this host'); renderLinkBanner(); return; }
+
+  document.getElementById('confirm-delete-title').textContent = 'Link to ' + (account.name || account.email) + '?';
+  document.getElementById('confirm-delete-desc').textContent =
+    'They will be able to see and edit: ' + waiting.map(function(v) { return v.name; }).join(', ') +
+    '. Only link if you know this is really the host (for example, you have spoken to them), as anyone can sign up with an email they don\'t own.';
+  var btn = document.getElementById('confirm-delete-btn');
+  btn.textContent = 'Link venues';
+  btn.onclick = async function() {
+    btn.disabled = true;
+    btn.textContent = 'Linking…';
+    try {
+      var res = await sb.from('venues').update({ host_user_id: account.id })
+        .in('id', waiting.map(function(v) { return v.id; }))
+        .is('host_user_id', null)
+        .select('id');
+      if (res.error) throw new Error(res.error.message);
+      if (!res.data || !res.data.length) throw new Error('the database blocked the change');
+      if (String(account.role || '').toLowerCase() !== 'admin') {
+        var roleRes = await sb.from('profiles').update({ role: 'Host' }).eq('id', account.id);
+        if (roleRes.error) console.error('Could not set host role:', roleRes.error);
+      }
+      venlyInvalidateCache();
+      await venlyBootstrapVenues();
+      buildVenuesTable();
+      if (typeof buildAccountsTable === 'function') buildAccountsTable();
+      closeConfirmDelete();
+      showToast(res.data.length + (res.data.length === 1 ? ' venue' : ' venues') + ' linked. Ask them to refresh and open My Listings.', 6000);
+    } catch (e) {
+      console.error('Link failed:', e);
+      showToast('NOT linked: ' + e.message, 8000);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Link venues';
+    }
+  };
+  document.getElementById('confirm-delete-modal').classList.remove('hidden');
+}
+
 function renderVenuesTable(venues, statusTotal, statusFilter) {
+  renderLinkBanner();
   var tbody = document.getElementById('venues-tbody');
   var title = document.getElementById('venues-table-title');
   var allCount = getAllVenues().length;
@@ -5804,7 +5885,10 @@ function renderVenuesTable(venues, statusTotal, statusFilter) {
     var hostInfo = resolveVenueHost(v);
     var linkNote = hostInfo.linked
       ? '<div style="font-size:10px;color:#1a8a4a">✓ Linked to account</div>'
-      : '<div style="font-size:10px;color:#c2632a">Awaiting signup</div>';
+      : hostInfo.account
+        ? '<div style="font-size:10px;color:#c2332a;font-weight:700">Signed up - not linked yet ' +
+          '<a href="#" onclick="confirmLinkHost(\'' + hostInfo.account.id + '\');return false" style="color:inherit;text-decoration:underline">Link now</a></div>'
+        : '<div style="font-size:10px;color:#c2632a">Awaiting signup</div>';
     var homePills = '';
     if (v.featuredHome) {
       homePills += '<span class="featured-home-pill" title="Shown in the homepage Trending Spaces grid">' +
