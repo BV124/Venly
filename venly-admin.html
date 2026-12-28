@@ -1261,7 +1261,7 @@ tbody tr:last-child td { border-bottom: none; }
       <!-- Quick fill - NEW venues only. Hidden and locked while editing. -->
       <div id="venue-import-card" class="editor-card" style="display:none;margin-bottom:20px;border:1px solid #f5c4c0">
         <h4>Quick fill from a website</h4>
-        <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px">Claude reads the page and fills in the form below. Nothing is saved until you click save, so check it first.</p>
+        <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px">Use Claude or ChatGPT to read a venue's page and fill in the form below. Nothing is saved until you click save, so check it first.</p>
         <div class="editor-row">
           <div class="editor-field">
             <label>1. Link to the venue</label>
@@ -1277,10 +1277,10 @@ tbody tr:last-child td { border-bottom: none; }
             </select>
           </div>
         </div>
-        <button class="btn-sm btn-red" type="button" onclick="copyImportRequest()">Copy request and open Claude</button>
+        <button class="btn-sm btn-red" type="button" id="imp-copy-btn" onclick="copyImportRequest()">Copy request</button>
         <div id="imp-copy-note" style="font-size:12px;color:var(--text-muted);margin-top:8px"></div>
         <div class="editor-field" style="margin-top:16px">
-          <label>2. Paste Claude's answer here</label>
+          <label>2. Paste the answer here</label>
           <textarea id="imp-answer" rows="3" placeholder="Paste the whole answer" style="resize:vertical"></textarea>
         </div>
         <button class="btn-sm btn-red" type="button" onclick="fillFromImport()">Fill in the form</button>
@@ -6416,7 +6416,7 @@ function updateVenueLiveHelper() {
 // ── Open / close / save ──────────────────────────────────────
 // ============================================================
 // QUICK FILL (new venues only)
-// Admin copies a request, Claude reads the venue's page and answers with one
+// Admin copies a request, Claude or ChatGPT reads the page and answers with one
 // block of data, and that block is pasted back to fill the EMPTY form.
 // It never saves, and it refuses to run while an existing venue is open.
 // ============================================================
@@ -6486,8 +6486,11 @@ function copyImportRequest() {
   var note = document.getElementById('imp-copy-note');
   var text = buildImportRequest(url, document.getElementById('imp-type').value);
   navigator.clipboard.writeText(text).then(function() {
-    note.textContent = 'Copied. In Claude, paste it and send. Then copy the whole answer and come back here.';
-    window.open('https://claude.ai/new', '_blank', 'noopener');
+    note.textContent = 'Paste it into Claude or ChatGPT and send. Then copy the whole answer and paste it below.';
+    var btn = document.getElementById('imp-copy-btn');
+    btn.textContent = 'Copied ✓';
+    clearTimeout(btn._reset);
+    btn._reset = setTimeout(function() { btn.textContent = 'Copy request'; }, 3000);
   }).catch(function() {
     // Clipboard blocked: show the text so it can be copied by hand.
     note.innerHTML = 'Your browser blocked copying. Select this text and copy it:<textarea rows="4" readonly style="width:100%;margin-top:6px"></textarea>';
@@ -6514,7 +6517,7 @@ async function fillFromImport(ignoreDuplicate) {
 
   var data = parseImportAnswer(document.getElementById('imp-answer').value);
   if (!data || !data.name) {
-    out.innerHTML = '<span style="color:var(--red)">That doesn\'t look like a full answer from Claude. Copy the whole answer, including the { } brackets, and try again.</span>';
+    out.innerHTML = '<span style="color:var(--red)">That doesn\'t look like a full answer. Copy the whole answer, including the { } brackets, and try again.</span>';
     return;
   }
   var str = function(k) { return (typeof data[k] === 'string' || typeof data[k] === 'number') ? String(data[k]).trim() : ''; };
@@ -6637,7 +6640,7 @@ async function fillFromImport(ignoreDuplicate) {
     line('Filled in (yellow boxes, please check):', filled) +
     line('Left blank:', blank) +
     line('Kept what you had typed:', kept) +
-    line('Claude says to check:', list('please_check')) +
+    line('Worth checking:', list('please_check')) +
     '<div style="margin-top:6px">Still to do: photos, map pin and host email. <strong>Nothing is saved yet.</strong></div></div>';
 }
 
