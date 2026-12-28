@@ -1602,9 +1602,21 @@ function buildTable() {
 // itself, the next webhook would just overwrite it with whatever Stripe
 // still believed, and the two would drift.
 
+// The signed-in host's login token. stripe-checkout uses it to confirm who is
+// really asking - it ignores any user id we send. It goes in the request body
+// so the Authorization header (which gets us through Supabase's gateway) stays
+// as it always was. Returns null if they're signed out.
+async function getStripeAccessToken() {
+  if (!SUPABASE_READY) return null;
+  var res = await sb.auth.getSession();
+  var session = res && res.data && res.data.session;
+  return session ? session.access_token : null;
+}
+
 async function callStripeFn(action, payload) {
   var user = await getCurrentUser();
-  if (!user) { showToast('Please sign in again'); return null; }
+  var accessToken = await getStripeAccessToken();
+  if (!user || !accessToken) { showToast('Please sign in again'); return null; }
 
   var res = await fetch(VENLY_CONFIG.supabaseUrl + '/functions/v1/stripe-checkout', {
     method: 'POST',
@@ -1612,7 +1624,7 @@ async function callStripeFn(action, payload) {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + VENLY_CONFIG.supabaseKey
     },
-    body: JSON.stringify(Object.assign({ action: action, userId: user.id }, payload))
+    body: JSON.stringify(Object.assign({ action: action, userId: user.id, accessToken: accessToken }, payload))
   });
   var data = await res.json();
   if (!res.ok || data.error) {
@@ -3544,6 +3556,7 @@ async function handlePayment() {
       },
       body: JSON.stringify({
         action: 'create_subscription',
+        accessToken: await getStripeAccessToken(),
         priceId: planInfo.stripePriceId,
         couponCode: appliedCoupon ? appliedCoupon.code : null,
         venueId: venueIdStr,
@@ -3592,7 +3605,11 @@ async function handlePayment() {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + VENLY_CONFIG.supabaseKey
       },
-      body: JSON.stringify({ action: 'verify_payment', subscriptionId: activeSubscriptionId })
+      body: JSON.stringify({
+        action: 'verify_payment',
+        accessToken: await getStripeAccessToken(),
+        subscriptionId: activeSubscriptionId
+      })
     });
     var verify = await verifyRes.json();
 
