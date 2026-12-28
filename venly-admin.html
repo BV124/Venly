@@ -2294,7 +2294,7 @@ var _deleteUserTarget = null;
 function confirmDeleteUser(userId, email) {
   _deleteUserTarget = userId;
   var msg = 'Permanently delete this user?\n\n' + (email || '') +
-    '\n\nThis removes their account, their listings, their favourites, and their login. This cannot be undone.';
+    '\n\nThis removes their account, their listings, their favourites, and their login, and cancels any Stripe subscriptions on their listings straight away (no refunds). This cannot be undone.';
   if (typeof showConfirmModal === 'function') {
     showConfirmModal('Delete user', msg, function() { doDeleteUser(userId); });
   } else if (confirm(msg)) {
@@ -2326,7 +2326,7 @@ async function doDeleteUser(userId) {
 
     if (!res.ok || !data.ok) {
       console.error('Delete failed:', data);
-      showToast(data.error || 'Could not delete user');
+      showToast(data.error || 'Could not delete user', 8000);
       return;
     }
 
@@ -6096,19 +6096,56 @@ function overrideVenueLive() {
   showToast('Venue will go live once you save');
 }
 
+// Cancels a venue's Stripe subscription for real, via the stripe-checkout Edge
+// Function (which checks we're an admin). Throws if Stripe didn't confirm, so
+// callers must NOT carry on and say "cancelled" when billing is still running.
+// Returns { cancelled: how many were stopped just now, found: how many exist }.
+async function adminStopBilling(venueId) {
+  var sess = await sb.auth.getSession();
+  var token = sess && sess.data && sess.data.session && sess.data.session.access_token;
+  if (!token) throw new Error('Your session expired — please log in again');
+  var res = await fetch(VENLY_CONFIG.supabaseUrl + '/functions/v1/stripe-checkout', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + VENLY_CONFIG.supabaseKey
+    },
+    body: JSON.stringify({ action: 'admin_stop_billing', venueId: venueId, accessToken: token })
+  });
+  var data = await res.json();
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Could not reach Stripe');
+  return data;
+}
+
 function confirmCancelSubscription() {
   document.getElementById('confirm-delete-title').textContent = 'Cancel this subscription?';
   document.getElementById('confirm-delete-desc').textContent =
-    'This will take the listing offline immediately and mark the subscription as cancelled. The host can be re-subscribed later, or you can override it live again.';
+    'This will take the listing offline and cancel the Stripe subscription immediately, so the host is not charged again. It does not refund past payments. The host can re-subscribe later.';
   var confirmBtn = document.getElementById('confirm-delete-btn');
   confirmBtn.textContent = 'Cancel subscription';
   confirmBtn.onclick = async function() {
+    var billing = null;
+    if (currentEditingVenueId && SUPABASE_READY) {
+      // Stripe first. If it fails, change nothing here.
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Cancelling…';
+      try {
+        billing = await adminStopBilling(currentEditingVenueId);
+      } catch (e) {
+        console.error('Stop billing failed:', e);
+        showToast('NOT cancelled — ' + e.message, 8000);
+        return;
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Cancel subscription';
+      }
+    }
     document.getElementById('ven-live-toggle').classList.remove('on');
     updateVenueLiveHelper();
     if (currentEditingVenueId) {
       if (SUPABASE_READY) {
         var res = await sb.from('venues').update({ subscription_status: 'cancelled', is_live: false }).eq('id', currentEditingVenueId);
-        if (res.error) { showToast('Could not cancel subscription: ' + res.error.message); return; }
+        if (res.error) { showToast('Billing is stopped, but the listing could not be updated: ' + res.error.message, 8000); return; }
         venlyInvalidateCache(); await venlyBootstrapVenues();
         var v2 = getAllVenues().find(function(x) { return x.id === currentEditingVenueId; });
         if (v2) renderVenueStatusBanner(v2);
@@ -6132,7 +6169,9 @@ function confirmCancelSubscription() {
     }
     closeConfirmDelete();
     confirmBtn.textContent = 'Remove'; // restore default label for the delete-item flow
-    showToast('Subscription cancelled — listing taken offline');
+    showToast(!billing || billing.cancelled ? 'Subscription cancelled — listing taken offline'
+      : billing.found ? 'Listing taken offline — the Stripe subscription had already ended'
+      : 'Listing taken offline — no Stripe subscription found for it', 5000);
   };
   document.getElementById('confirm-delete-modal').classList.remove('hidden');
 }
@@ -6676,17 +6715,34 @@ function deleteVenueWithConfirm(venueId) {
 
   confirmBtn.onclick = async function() {
     if (SUPABASE_READY) {
+      // Stop Stripe billing FIRST, whatever status we have on record (a
+      // past_due or due-to-cancel venue still has a subscription). If it
+      // fails, keep the venue: deleting it would hide a host still being charged.
+      var billing;
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Deleting…';
+      try {
+        billing = await adminStopBilling(venueId);
+      } catch (e) {
+        console.error('Stop billing failed:', e);
+        showToast('Venue NOT deleted — ' + e.message, 8000);
+        return;
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Delete';
+      }
+
       // .select() returns the rows that were actually deleted. If RLS blocks
       // the delete, Postgres reports no error but removes 0 rows — so an empty
       // result means the delete silently did nothing, which we must surface
       // rather than claim success.
       var delRes = await sb.from('venues').delete().eq('id', venueId).select();
       if (delRes.error) {
-        showToast('Could not delete venue: ' + delRes.error.message);
+        showToast((billing.cancelled ? 'Subscription cancelled, but the venue could not be deleted: ' : 'Could not delete venue: ') + delRes.error.message, 8000);
         return;
       }
       if (!delRes.data || delRes.data.length === 0) {
-        showToast('Venue was not deleted — the database blocked it (likely a permissions/RLS rule). Nothing was changed.');
+        showToast('Venue was not deleted — the database blocked it (likely a permissions/RLS rule).' + (billing.cancelled ? ' Its subscription WAS cancelled.' : ' Nothing was changed.'), 8000);
         return;
       }
       // Log the deletion event itself — once the row above is gone, there's
@@ -6705,7 +6761,7 @@ function deleteVenueWithConfirm(venueId) {
       if (typeof buildAnalyticsVenuesTable === 'function') buildAnalyticsVenuesTable();
       closeConfirmDelete();
       confirmBtn.textContent = 'Remove';
-      showToast(isPaying ? 'Venue deleted — subscription cancelled' : 'Venue deleted');
+      showToast(billing.cancelled ? 'Venue deleted — subscription cancelled' : 'Venue deleted');
       return;
     }
 
@@ -7713,12 +7769,12 @@ async function saveUserModal(id) {
 
 // ---- TOAST ----
 var toastTimer;
-function showToast(msg) {
+function showToast(msg, duration) {
   var t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3000);
+  toastTimer = setTimeout(function() { t.classList.remove('show'); }, duration || 3000);
 }
 
 // Link admin button from dashboard
